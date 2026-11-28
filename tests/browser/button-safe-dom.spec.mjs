@@ -33,7 +33,8 @@ test("Button and ButtonGroup render untrusted content as data", async ({ page })
   await expect(control).toHaveClass(/outline/);
   await expect(page.locator("uif-button-group > div")).toHaveAttribute("aria-label", 'Group" data-injected="yes');
   await expect(page.locator("uif-button-group > div")).toHaveAttribute("data-orientation", "vertical");
-  await expect(page.locator("uif-button-group .uif-button-group")).toHaveCount(0);
+  await expect(page.locator("uif-button-group .uif-button-group")).toHaveCount(1);
+  await expect(page.locator("uif-button-group .uif-button-group .uif-button-group")).toHaveCount(0);
   await expect(page.locator("img, [data-injected], uif-button .uif-icon")).toHaveCount(0);
   expect(await page.evaluate(() => window.originalButton === document.querySelector("uif-button"))).toBe(true);
   await page.evaluate(() => document.querySelector("uif-button").setAttribute("start-icon", "search"));
