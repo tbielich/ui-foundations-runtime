@@ -8,9 +8,10 @@ import { UIElement, define } from "./base.js";
  */
 class UIAccordion extends UIElement {
   render() {
-    // Wrap children in accordion container, preserving inner content
-    const children = this.innerHTML;
-    this.innerHTML = `<div class="uif-accordion">${children}</div>`;
+    const root = document.createElement("div");
+    root.className = "uif-accordion";
+    root.append(...Array.from(this.childNodes));
+    this.replaceChildren(root);
   }
 }
 
@@ -34,18 +35,19 @@ class UIAccordionItem extends UIElement {
     const title = this.getAttr("title");
     const open = this.getBool("open");
     const disabled = this.getBool("disabled");
-    const content = this.innerHTML;
-
-    const classes = ["uif-accordion-item"];
-    if (disabled) classes.push("is-disabled");
-
-    const detailsAttrs = [`class="${classes.join(" ")}"`];
-    if (open) detailsAttrs.push("open");
-
-    this.innerHTML = `<details ${detailsAttrs.join(" ")}>
-  <summary>${title}</summary>
-  <div class="uif-accordion-item-content">${content}</div>
-</details>`;
+    if (!this._details) {
+      this._details = document.createElement("details");
+      this._summary = document.createElement("summary");
+      this._content = document.createElement("div");
+      this._content.className = "uif-accordion-item-content";
+      this._content.append(...Array.from(this.childNodes));
+      this._details.append(this._summary, this._content);
+      this.replaceChildren(this._details);
+    }
+    this._details.className = "uif-accordion-item";
+    this._details.classList.toggle("is-disabled", disabled);
+    this._details.open = open;
+    this._summary.textContent = title;
   }
 }
 
