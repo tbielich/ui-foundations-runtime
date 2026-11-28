@@ -29,25 +29,28 @@ class UICheckbox extends UIElement {
       this.warnDev("[ui-foundations] <uif-checkbox> should have a label or aria-label.");
     }
 
-    const inputAttrs = ['type="checkbox"', 'class="uif-checkbox"'];
-    if (checked) inputAttrs.push("checked");
-    if (disabled) inputAttrs.push("disabled");
-    if (name) inputAttrs.push(`name="${name}"`);
-    if (value) inputAttrs.push(`value="${value}"`);
-    if (!label && ariaLabel) inputAttrs.push(`aria-label="${ariaLabel}"`);
+    const input = document.createElement("input");
+    input.type = "checkbox";
+    input.className = "uif-checkbox";
+    input.defaultChecked = checked;
+    input.checked = checked;
+    input.disabled = disabled;
+    if (name) input.name = name;
+    if (value) input.value = value;
+    if (!label && ariaLabel) input.setAttribute("aria-label", ariaLabel);
 
     if (!label) {
-      this.innerHTML = `<input ${inputAttrs.join(" ")} />`;
+      this.replaceChildren(input);
       return;
     }
-
-    const wrapperClasses = ["uif-checkbox-field"];
-    if (disabled) wrapperClasses.push("is-disabled");
-
-    this.innerHTML = `<label class="${wrapperClasses.join(" ")}">
-  <input ${inputAttrs.join(" ")} />
-  <span class="uif-checkbox-field-text">${label}</span>
-</label>`;
+    const wrapper = document.createElement("label");
+    wrapper.className = "uif-checkbox-field";
+    if (disabled) wrapper.classList.add("is-disabled");
+    const text = document.createElement("span");
+    text.className = "uif-checkbox-field-text";
+    text.textContent = label;
+    wrapper.append(input, text);
+    this.replaceChildren(wrapper);
   }
 }
 
