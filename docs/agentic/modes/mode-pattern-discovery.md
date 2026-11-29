@@ -9,7 +9,7 @@ across the codebase.
 
 - Read-only — do not create new files
 - Analyse existing components for shared structure
-- Compare against current pattern rules in `.kiro/steering/pattern-rules/`
+- Compare against current pattern rules in `docs/patterns/rules/`
 - Identify candidates for new pattern rules or pattern consolidation
 
 ## Output
