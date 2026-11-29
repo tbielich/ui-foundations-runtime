@@ -113,4 +113,4 @@ When given text to review:
 
 Use this prompt shape when applying the skill:
 
-> Review the following text according to the rules above, accessibility standards, formatting conventions, and the tone of voice of tui.com: "[text to review]"
+> Review the following text according to the rules above, accessibility standards, formatting conventions, and the explicitly supplied customer tone of voice (use neutral language if none is supplied): "[text to review]"
