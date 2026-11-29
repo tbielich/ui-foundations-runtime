@@ -59,8 +59,8 @@ test("Tooltip Web Component maintains a stable accessible description relationsh
     element,
     /return \["text", "placement", "tooltip-id", "show-delay", "hide-delay"\];/,
   );
-  assert.match(element, /const tooltipId = explicitId \|\| this\._tooltipId;/);
-  assert.match(element, /tooltip\.id = tooltipId;/);
+  assert.match(element, /const tooltipId = this\.getAttr\("tooltip-id"\)\.trim\(\) \|\| this\._tooltipId;/);
+  assert.match(element, /this\._tooltip\.id = tooltipId;/);
   assert.match(element, /trigger\.getAttribute\("aria-describedby"\)/);
   assert.match(element, /describedBy\.add\(tooltipId\);/);
   assert.match(
@@ -84,8 +84,8 @@ test("Tooltip exposes bounded delay and pointer behavior across Runtime surfaces
     ]);
 
   assert.match(element, /"show-delay", "hide-delay"/);
-  assert.match(element, /--uif-tooltip-show-delay: \$\{showDelay\}ms/);
-  assert.match(element, /--uif-tooltip-hide-delay: \$\{hideDelay\}ms/);
+  assert.match(element, /style\.setProperty\("--uif-tooltip-show-delay", showDelay \+ "ms"\)/);
+  assert.match(element, /style\.setProperty\("--uif-tooltip-hide-delay", hideDelay \+ "ms"\)/);
   assert.match(css, /\.uif-tooltip, \.tooltip\)::after/);
   assert.match(css, /var\(--size-spacing-200\)/);
   assert.match(css, /--uif-tooltip-show-delay, 300ms/);
