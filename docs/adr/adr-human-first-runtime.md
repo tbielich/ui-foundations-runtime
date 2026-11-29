@@ -22,6 +22,14 @@ This decision extends the Runtime/Vault documentation architecture ADR with expl
 
 Runtime implements canonical knowledge without redefining it. Versioned local snapshots or generated documentation are permitted where necessary for independent maintenance; their provenance and update procedure must be explicit. A network fetch of Vault or Intelligence must not be required for ordinary verification. Preserve existing token layering, semantics, accessibility requirements and approved governance contracts.
 
+## Core and ecosystem boundary
+
+Runtime is the primary product; Vault and Intelligence are supporting core responsibilities (knowledge and optional execution). Studio, Drawpad, E-Ink and Connectors are optional ecosystem applications, consumers or experiments, not additional core pillars. Consumers may depend on core contracts; the core must never require these consumers to build, test, release or operate. Experiments need no shared release cycle, mandatory synchronisation or blanket governance beyond the core contracts they actually consume or change.
+
+Separate responsibilities do not require separate repositories. Retain existing repository boundaries by default; consolidate only when measured maintenance costs, actual consumers, deployment and access constraints justify it. Studio, Drawpad and E-Ink remain untouched by this initiative. Connectors may be integrated into Intelligence if a real implementation need arises; no speculative migration is authorised.
+
+Optimise for single-maintainer viability: no new infrastructure, no mandatory cross-repository builds, one canonical owner per rule, and local-first maintenance. Assess recurring coordination costs rather than repository count. The independent benchmark supplied by the owner (Carbon and Primer monorepo patterns) is a useful counterexample to mandatory repository separation, not evidence that UIF must consolidate.
+
 ## Minimum product boundary
 
 Keep source code, checked-in token inputs and assets, build configuration, deterministic scripts and tests, local usage and contribution documentation, public API and migration guidance, package metadata, release process, changelog and licence. Generated artifacts must be reproducible. Keep repository-local instructions only when necessary; do not equate repository contents with the npm distribution allowlist.
