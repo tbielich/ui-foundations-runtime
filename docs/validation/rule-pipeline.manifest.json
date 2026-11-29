@@ -157,7 +157,7 @@
     },
     {
       "id": "assistant-component-checklist",
-      "file": "docs/agentic/assistant-behavior-rules.md"
+      "file": "IMPLEMENTATION.md"
     }
   ],
   "validation": {

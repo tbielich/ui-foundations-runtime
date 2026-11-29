@@ -149,8 +149,9 @@ README.md
 CHANGELOG.md
 MIGRATION.md
 docs/foundations/**
-docs/agentic/assistant-behavior-rules.md
-docs/agentic/skills/**
+docs/migrations/react-to-web-components.md
+docs/migrations/public-api-namespace-v1.md
+docs/base.md
 ```
 
 ## CI Pipeline

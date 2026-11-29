@@ -22,30 +22,30 @@ class UIIcon extends UIElement {
     const folder = this.getAttr("folder", "icons");
     const decorative = this.getBool("decorative") || !label;
 
-    if (!name && !src) {
-      this.innerHTML = "";
+    let iconUrl;
+    try {
+      if (src) {
+        iconUrl = new URL(src, document.baseURI);
+      } else if (/^[a-zA-Z0-9_-]+$/.test(name) && /^(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-]+$/.test(folder)) {
+        iconUrl = new URL(`../assets/${folder}/${name}.svg`, import.meta.url);
+      }
+    } catch {
+      // Invalid resource URLs fail closed.
+    }
+    if (!iconUrl || !["http:", "https:"].includes(iconUrl.protocol)) {
+      this.replaceChildren();
       return;
     }
-
-    const iconUrl = src || new URL(`../assets/${folder}/${name}.svg`, import.meta.url).href;
-
-    const classes = ["uif-icon"];
-    const extraClass = this.getAttr("class");
-    if (extraClass) classes.push(extraClass);
-
-    const attrs = [
-      `class="${classes.join(" ")}"`,
-      `style="--uif-icon-src: url('${iconUrl}')"`,
-    ];
-
+    const icon = document.createElement("span");
+    icon.className = ["uif-icon", this.getAttr("class")].filter(Boolean).join(" ");
+    icon.style.setProperty("--uif-icon-src", `url("${iconUrl.href.replace(/"/g, "%22")}")`);
     if (decorative) {
-      attrs.push('aria-hidden="true"');
+      icon.setAttribute("aria-hidden", "true");
     } else {
-      attrs.push('role="img"');
-      attrs.push(`aria-label="${label || name.replace(/[-_]+/g, " ").trim()}"`);
+      icon.setAttribute("role", "img");
+      icon.setAttribute("aria-label", label);
     }
-
-    this.innerHTML = `<span ${attrs.join(" ")}></span>`;
+    this.replaceChildren(icon);
   }
 }
 

@@ -121,6 +121,15 @@ Design in Figma → Export via Token Foundry → figma/exports/*.json → npm ru
 4. Hand off JSON files to the code repo
 5. Code repo generates CSS, JSON, TypeScript, and docs automatically
 
+## Optional design-tool synchronization
+
+Figma is an optional authoring integration, not a requirement for building or consuming Runtime. Choose the synchronization direction explicitly before any write.
+
+- **Figma to code:** export variables through Token Foundry or a compatible tool, then use the existing [token sync workflow](../docs/token-sync-workflow.md) and `npm run tokens:sync` for ID-aware dumps. Run `npm run ci:check` after changes.
+- **Code to Figma:** inspect the target file and its existing collections, variables, IDs, component sets and bindings first. Use `token-projection.json` and explicit WEB syntax rather than deriving names from slash paths. Preserve existing IDs, modes, aliases and public CSS names; do not recreate collections or overwrite unrelated values. Use the [component conventions](../.kiro/steering/figma/figma-components.md) and [connection conventions](../.kiro/steering/figma/figma-connections.md). Native-platform code syntax and snippets are optional and must match supported implementations; do not invent them. Use actual configured fonts and nested component instances where required. Re-read the affected design state, check parity, and obtain separate authorization before publication. There is no claim of a deterministic code-to-Figma writer.
+
+For optional tool execution, use an available Figma integration with the appropriate permissions. Neither a specific AI provider nor Kiro is required. Build from the checked-in exports without a Figma connection using `npm run build:all`.
+
 ## Links
 
 - Documentation: https://ui-foundations.com/

@@ -45,7 +45,7 @@ These are included in every prompt automatically:
 
 ### Figma library sync
 
-1. Activate skill: `figma-library-sync`
+1. `figma/README.md` (repository root: optional synchronization directions)
 2. `figma/figma-components.md`
 3. `figma/figma-connections.md`
 
