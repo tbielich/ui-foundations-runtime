@@ -16,7 +16,7 @@ Canonical sources:
 
 ## Design Philosophy
 
-UI Foundations is a token-first, Figma-aligned design system built for reliable
+UI Foundations is a token-first, design- and code-aligned design system built for reliable
 design-to-code parity. The system prioritises semantic intent over visual
 guesswork.
 
