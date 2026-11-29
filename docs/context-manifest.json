@@ -34,12 +34,12 @@
     },
     "agentBehavior": {
       "path": "docs/agentic/assistant-behavior-rules.md",
-      "purpose": "Component checklist and token usage rules",
+      "purpose": "Agent-specific behavior guidance",
       "priority": 6
     },
     "implementation": {
       "path": "IMPLEMENTATION.md",
-      "purpose": "Repo-specific execution guidance",
+      "purpose": "Repo-specific execution guidance and component integration checklist",
       "priority": 7
     },
     "tokenPipeline": {

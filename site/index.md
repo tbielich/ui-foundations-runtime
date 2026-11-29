@@ -1,7 +1,7 @@
 ---
 layout: layouts/docs.njk
 title: UI Foundations
-description: Token-first, Figma-aligned design system.
+description: Token-first, design- and code-aligned design system.
 permalink: /
 ---
 
