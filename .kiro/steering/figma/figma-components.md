@@ -131,8 +131,7 @@ This mirrors the CSS approach: `var(--token)` for everything, never raw values.
 Every component set must have a `description` set via `componentSet.description`.
 The description is user-facing copy visible in the Figma asset panel and library.
 
-Write the description following the UX Writing Coach skill
-(`docs/agentic/skills/ux-writing-coach.md`):
+Write the description using the following local product requirements (optional [Vault UX writing guidance](https://github.com/tbielich/ui-foundations-vault/blob/3aadf02c67d5808e700bf086400415158217340b/capabilities/ux-writing.md)):
 - Clear, concise, helpful
 - One sentence explaining what the component is and when to use it
 - No jargon, no implementation details, no internal naming

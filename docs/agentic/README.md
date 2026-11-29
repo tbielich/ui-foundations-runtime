@@ -31,7 +31,10 @@ in the repository.
 - Agents planning or executing repo work
 - Engineers maintaining local agent workflows
 
-## Skills
+## Optional capabilities and local workflows
 
-- `skills/ux-writing-coach.md` — multilingual UX writing review skill for product copy
-- `skills/component-accessibility-audit.md` — repeatable workflow and template for single-component accessibility audits
+- [UX writing specification](https://github.com/tbielich/ui-foundations-vault/blob/3aadf02c67d5808e700bf086400415158217340b/capabilities/ux-writing.md) — reusable Vault knowledge; local compatibility reference: `skills/ux-writing-coach.md`
+- `skills/component-accessibility-audit.md` — local audit workflow and reporting contract; reusable [Vault methodology](https://github.com/tbielich/ui-foundations-vault/blob/9b06490fd8a113591439ffc847597fe5f606e852/capabilities/accessibility-evaluation.md)
+- `icon-creation.md` — product-specific icon guide, usable manually or with optional assistance
+
+The Runtime build and validation entry points are npm scripts; agent configuration is optional.
