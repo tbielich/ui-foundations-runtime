@@ -44,8 +44,25 @@ jobs:
       - name: Verify Playwright image version
         run: node -e "require('node:assert/strict').equal(require('@playwright/test/package.json').version, '1.63.0', 'Update the pinned CI image with Playwright')"
 
-      - name: Run CI checks
-        run: npm run ci:check
+      - name: Run CI checks without Kiro workspace configuration
+        shell: bash
+        run: |
+          backup="$(mktemp -d)"
+          restore() {
+            if [ -d "$backup/kiro" ]; then
+              mv "$backup/kiro" .kiro
+            fi
+            rmdir "$backup"
+          }
+          trap restore EXIT
+          if [ -d .kiro ]; then
+            mv .kiro "$backup/kiro"
+          fi
+          test ! -e .kiro
+          echo "Verified: .kiro absent before CI checks"
+          npm run ci:check
+          test ! -e .kiro
+          echo "Verified: full CI passed without .kiro"
 
       - name: Preserve accessibility evidence and failure traces
         if: always()
