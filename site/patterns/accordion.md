@@ -26,7 +26,7 @@ playgroundLabel: Open Accordion Playground
     <div class="docs-hero-preview-stage" style="inline-size: 100%;">
       {% call uif.accordion() %}
         {% call uif.accordionItem(title="What is UI Foundations?", open=true) %}
-          <p>A token-first, Figma-aligned design system for building consistent UIs across brands and modes.</p>
+          <p>A token-first, design- and code-aligned design system for building consistent UIs across brands and modes.</p>
         {% endcall %}
         {% call uif.accordionItem(title="How do I install it?") %}
           <p>Install via npm: <code>npm install ui-foundations</code></p>
