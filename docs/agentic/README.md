@@ -9,7 +9,8 @@ in the repository.
 
 | File | Topic |
 |---|---|
-| `assistant-behavior-rules.md` | Detailed component and token checklist |
+| [`IMPLEMENTATION.md`](../../IMPLEMENTATION.md#component-integration-checklist) | Shared component integration checklist |
+| `assistant-behavior-rules.md` | Agent-specific behavior guidance |
 | `cloud-ready-tasks.md` | When a bounded issue is eligible for workstation-independent UIF-INT execution |
 | `kiro-workflow.md` | Kiro steering, specs, and workflow guidance |
 | `goose-workflow.md` | Goose audit and validation workflow guidance |
