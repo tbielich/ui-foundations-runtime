@@ -21,20 +21,11 @@ const PRESETS = {
 const ACTION_VARIANTS = ["solid", "outline", "ghost"];
 
 function resolvePreset(value) {
-  return PRESETS[value] ? value : "empty";
+  return Object.hasOwn(PRESETS, value) ? value : "empty";
 }
 
 function resolveActionVariant(value) {
   return ACTION_VARIANTS.includes(value) ? value : "solid";
-}
-
-function escapeHtml(value) {
-  return String(value)
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#39;");
 }
 
 function sanitizeIconName(value, fallback) {
@@ -43,7 +34,13 @@ function sanitizeIconName(value, fallback) {
 
 function sanitizeHref(value) {
   if (!value) return "";
-  return /^(?:https?:|mailto:|tel:|\/|#)/.test(value) ? value : "#";
+  if (!/^(?:https?:|mailto:|tel:|\/|#)/.test(value)) return "#";
+  try {
+    const url = new URL(value, document.baseURI);
+    return ["http:", "https:", "mailto:", "tel:"].includes(url.protocol) ? value : "#";
+  } catch {
+    return "#";
+  }
 }
 
 /**
@@ -77,10 +74,10 @@ class UIIllustratedMessage extends UIElement {
   }
 
   connectedCallback() {
-    if (!this._slotMarkup) {
-      this._slotMarkup = {
-        illustration: this.querySelector('[slot="illustration"]')?.outerHTML ?? "",
-        action: this.querySelector('[slot="action"]')?.outerHTML ?? "",
+    if (!this._slotNodes) {
+      this._slotNodes = {
+        illustration: this.querySelector('[slot="illustration"]')?? null,
+        action: this.querySelector('[slot="action"]')?? null,
       };
     }
     super.connectedCallback();
@@ -100,36 +97,53 @@ class UIIllustratedMessage extends UIElement {
       defaults.icon,
     );
 
-    const safeIllustrationIcon = escapeHtml(illustrationIcon);
-    const safeHeading = escapeHtml(heading);
-    const safeDescription = escapeHtml(description);
-    const safeActionLabel = escapeHtml(actionLabel);
-    const safeActionHref = escapeHtml(actionHref);
+    const root = document.createElement("div");
+    root.className = "uif-illustrated-message";
+    if (size === "sm") root.classList.add("sm");
+    root.dataset.preset = preset;
 
-    const illustration = this._slotMarkup.illustration
-      || `<span class="uif-icon" style="--uif-icon-src: url('/assets/icons/${safeIllustrationIcon}.svg');" aria-hidden="true"></span>`;
-
-    let action = this._slotMarkup.action;
-    if (!action && actionLabel) {
-      action = actionHref
-        ? `<a class="uif-button ${actionVariant}" href="${safeActionHref}">${safeActionLabel}</a>`
-        : `<button class="uif-button ${actionVariant}" type="button">${safeActionLabel}</button>`;
+    const illustration = document.createElement("div");
+    illustration.className = "uif-illustrated-message-illustration";
+    if (this._slotNodes.illustration) {
+      illustration.append(this._slotNodes.illustration);
+    } else {
+      const icon = document.createElement("span");
+      icon.className = "uif-icon";
+      icon.style.setProperty("--uif-icon-src", `url('/assets/icons/${illustrationIcon}.svg')`);
+      icon.setAttribute("aria-hidden", "true");
+      illustration.append(icon);
     }
+    const content = document.createElement("div");
+    content.className = "uif-illustrated-message-content";
+    if (heading) {
+      const title = document.createElement("h2");
+      title.className = "uif-illustrated-message-heading";
+      title.textContent = heading;
+      content.append(title);
+    }
+    if (description) {
+      const paragraph = document.createElement("p");
+      paragraph.className = "uif-illustrated-message-description";
+      paragraph.textContent = description;
+      content.append(paragraph);
+    }
+    root.append(illustration, content);
 
-    const headingMarkup = heading
-      ? `<h2 class="uif-illustrated-message-heading">${safeHeading}</h2>`
-      : "";
-    const descriptionMarkup = description
-      ? `<p class="uif-illustrated-message-description">${safeDescription}</p>`
-      : "";
-    const actionMarkup = action
-      ? `<div class="uif-illustrated-message-actions">${action}</div>`
-      : "";
-
-    const classes = ["uif-illustrated-message"];
-    if (size === "sm") classes.push("sm");
-
-    this.innerHTML = `<div class="${classes.join(" ")}" data-preset="${preset}"><div class="uif-illustrated-message-illustration">${illustration}</div><div class="uif-illustrated-message-content">${headingMarkup}${descriptionMarkup}</div>${actionMarkup}</div>`;
+    let action = this._slotNodes.action;
+    if (!action && actionLabel) {
+      action = document.createElement(actionHref ? "a" : "button");
+      action.className = "uif-button " + actionVariant;
+      if (actionHref) action.setAttribute("href", actionHref);
+      else action.type = "button";
+      action.textContent = actionLabel;
+    }
+    if (action) {
+      const actions = document.createElement("div");
+      actions.className = "uif-illustrated-message-actions";
+      actions.append(action);
+      root.append(actions);
+    }
+    this.replaceChildren(root);
   }
 }
 
