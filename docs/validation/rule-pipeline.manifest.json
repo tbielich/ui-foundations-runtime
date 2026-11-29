@@ -1,15 +1,15 @@
 {
   "version": 1,
   "sourceOfTruth": {
-    "principles": ".kiro/steering/foundations/design-principles.md",
-    "heuristics": ".kiro/steering/foundations/usability-heuristics.md",
-    "ruleGeneration": ".kiro/steering/workflows/rule-generation.md"
+    "principles": "docs/principles/design-principles.md",
+    "heuristics": "docs/principles/usability-heuristics.md",
+    "ruleGeneration": "docs/agentic/rule-generation.md"
   },
-  "patternDirectory": ".kiro/steering/pattern-rules",
+  "patternDirectory": "docs/patterns/rules",
   "patterns": [
     {
       "id": "forms",
-      "file": ".kiro/steering/pattern-rules/forms.md",
+      "file": "docs/patterns/rules/forms.md",
       "principles": [
         "principle.proximity",
         "principle.hierarchy",
@@ -25,7 +25,7 @@
     },
     {
       "id": "cards",
-      "file": ".kiro/steering/pattern-rules/cards.md",
+      "file": "docs/patterns/rules/cards.md",
       "principles": [
         "principle.proximity",
         "principle.hierarchy",
@@ -41,7 +41,7 @@
     },
     {
       "id": "navigation",
-      "file": ".kiro/steering/pattern-rules/navigation.md",
+      "file": "docs/patterns/rules/navigation.md",
       "principles": [
         "principle.hierarchy",
         "principle.affordance",
@@ -57,7 +57,7 @@
     },
     {
       "id": "modals",
-      "file": ".kiro/steering/pattern-rules/modals.md",
+      "file": "docs/patterns/rules/modals.md",
       "principles": [
         "principle.hierarchy",
         "principle.contrast",
@@ -73,7 +73,7 @@
     },
     {
       "id": "tables",
-      "file": ".kiro/steering/pattern-rules/tables.md",
+      "file": "docs/patterns/rules/tables.md",
       "principles": [
         "principle.hierarchy",
         "principle.contrast",
@@ -89,7 +89,7 @@
     },
     {
       "id": "search-and-filter",
-      "file": ".kiro/steering/pattern-rules/search-and-filter.md",
+      "file": "docs/patterns/rules/search-and-filter.md",
       "principles": [
         "principle.proximity",
         "principle.hierarchy",
@@ -106,7 +106,7 @@
     },
     {
       "id": "accordion",
-      "file": ".kiro/steering/pattern-rules/accordion.md",
+      "file": "docs/patterns/rules/accordion.md",
       "principles": [
         "principle.hierarchy",
         "principle.cognitive-load",
@@ -120,7 +120,7 @@
     },
     {
       "id": "tabs",
-      "file": ".kiro/steering/pattern-rules/tabs.md",
+      "file": "docs/patterns/rules/tabs.md",
       "principles": [
         "principle.hierarchy",
         "principle.consistency",
@@ -134,7 +134,7 @@
     },
     {
       "id": "tooltips",
-      "file": ".kiro/steering/pattern-rules/tooltips.md",
+      "file": "docs/patterns/rules/tooltips.md",
       "principles": [
         "principle.cognitive-load",
         "principle.proximity",
@@ -149,11 +149,11 @@
   "componentRules": [
     {
       "id": "component-rule-map",
-      "file": ".kiro/steering/patterns/pattern-rule-map.md"
+      "file": "docs/components/pattern-rule-map.md"
     },
     {
       "id": "component-css-patterns",
-      "file": ".kiro/steering/patterns/pattern-css-rules.md"
+      "file": "docs/components/pattern-css-rules.md"
     },
     {
       "id": "assistant-component-checklist",

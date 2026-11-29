@@ -19,7 +19,6 @@ heuristics:
   - heuristic.recognition
   - heuristic.user-control
   - heuristic.accessibility
-inclusion: manual
 ---
 
 # Pattern: search-and-filter

@@ -17,7 +17,6 @@ heuristics:
   - heuristic.error-prevention
   - heuristic.recognition
   - heuristic.accessibility
-inclusion: manual
 ---
 
 # Pattern: forms

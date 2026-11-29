@@ -18,7 +18,6 @@ heuristics:
   - heuristic.consistency
   - heuristic.user-control
   - heuristic.accessibility
-inclusion: manual
 ---
 
 # Pattern: navigation

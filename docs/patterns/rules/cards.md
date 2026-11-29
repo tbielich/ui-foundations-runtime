@@ -17,7 +17,6 @@ heuristics:
   - heuristic.recognition
   - heuristic.user-control
   - heuristic.accessibility
-inclusion: manual
 ---
 
 # Pattern: cards

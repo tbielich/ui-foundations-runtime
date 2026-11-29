@@ -17,7 +17,6 @@ heuristics:
   - heuristic.consistency
   - heuristic.recognition
   - heuristic.accessibility
-inclusion: manual
 ---
 
 # Pattern: tables

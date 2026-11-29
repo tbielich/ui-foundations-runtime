@@ -17,7 +17,6 @@ heuristics:
   - heuristic.error-prevention
   - heuristic.user-control
   - heuristic.accessibility
-inclusion: manual
 ---
 
 # Pattern: modals

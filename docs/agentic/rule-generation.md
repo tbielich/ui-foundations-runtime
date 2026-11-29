@@ -1,7 +1,3 @@
----
-inclusion: manual
----
-
 # Pattern Rule Generation Spec
 
 ## Objective
@@ -10,20 +6,18 @@ Generate pattern-level UI rules by translating design principles and usability h
 
 ## Inputs
 
-Read these local steering files first:
-- `.kiro/steering/foundations/design-principles.md`
-- `.kiro/steering/foundations/usability-heuristics.md`
+Read these local implementation references first:
+- `docs/principles/design-principles.md`
+- `docs/principles/usability-heuristics.md`
 
-These files represent the source of truth for design intent in this repository.
-External skills may provide supporting examples, but they must not override the
-local steering files.
+Canonical design intent remains in the Vault. These files record local implementation traceability. External skills may provide supporting examples but must not override canonical governance.
 
 ---
 
 ## Output
 
 Generate pattern rules in:
-`.kiro/steering/pattern-rules/`
+`docs/patterns/rules/`
 
 Each pattern must be a separate markdown file.
 

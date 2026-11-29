@@ -14,7 +14,6 @@ principles:
 heuristics:
   - heuristic.recognition
   - heuristic.accessibility
-inclusion: manual
 ---
 
 # Pattern: tooltips

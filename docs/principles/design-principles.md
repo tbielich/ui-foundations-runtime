@@ -1,16 +1,6 @@
----
-inclusion: always
----
+# Design Principles
 
-# UI Foundations Design Principles
-
-These project-specific principles are the source of truth for cross-cutting UI
-composition intent in UI Foundations.
-
-They override or narrow generic global design review skills for UI Foundations
-work. Use global skills such as `gestalt-principles` as background knowledge, but
-use these IDs when generating pattern rules, component rules, validation checks,
-or review findings for this project.
+Canonical design foundation knowledge is maintained in the UI Foundations Vault (`foundations/design-principles.md`). The following local implementation guidance and IDs express its application in the Runtime and support deterministic traceability.
 
 ## Traceability Contract
 
