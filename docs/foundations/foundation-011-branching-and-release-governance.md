@@ -22,10 +22,21 @@ Keep delivery safe and predictable by enforcing feature-branch development and p
    - no force pushes to `main`
    - no branch deletion protection bypass
 
-3. Releases are cut from clean `main` only:
-   - run `npm run release:patch|minor|major`
-   - push commit + tag with `npm run release:push`
-   - publish with `npm run release:publish` (or `npm publish --otp=<code>`)
+3. Releases use reviewed version and changelog changes merged to `main`:
+   - prepare the manifest and lockfile version together on a feature branch;
+   - create an approved `vMAJOR.MINOR.PATCH` tag at the merged release commit;
+   - push that tag to trigger the existing `publish.yml` checks and npm stage;
+   - a maintainer approves the stage with the required npm authentication;
+   - finalization independently verifies public npm identity and creates the
+     corresponding GitHub Release from the tagged changelog.
+   - never move tags, republish existing versions, or run local `npm publish`.
+
+The previous direct-publication instructions are superseded by the CI staging
+gate already used for 1.1.0 and 1.2.0. `release:patch|minor|major` invoke
+`npm version` locally; they do not replace reviewed release preparation or
+approve publication. `release:publish` now dispatches CI staging and requires
+explicit authorization for a new version. See
+[release tracking](../releases/v1/release-readiness.md#release-consistency).
 
 ## Recommended GitHub Branch Protection (`main`)
 
