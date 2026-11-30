@@ -2,6 +2,26 @@
 
 All notable UI Foundations release changes are documented here.
 
+## Unreleased
+
+### Security
+
+- Harden Light-DOM Web Component rendering against HTML and attribute injection
+  by using DOM APIs, literal text assignment and bounded semantic values.
+- Validate link protocols, image resource protocols and icon asset paths.
+  Icon and Avatar now accept HTTP(S) resources (including relative URLs
+  resolving to HTTP(S)); previously accepted data/blob and other schemes are
+  rejected. See the migration guide for consumer impact.
+- Preserve trusted authored child nodes instead of serializing and reparsing
+  their markup. This does not sanitize arbitrary consumer-authored HTML.
+- Add Chromium regression coverage for Button, form controls, resource
+  components, composed components, alerts/messages and Divider.
+
+### Changed
+
+- Decouple Runtime rule sources and CI verification from Kiro workspace
+  configuration. Runtime and MCP remain provider-independent.
+
 ## 1.2.0 — 2026-11-26
 
 ### Added

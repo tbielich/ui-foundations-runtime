@@ -21,15 +21,32 @@ class UIAvatar extends UIElement {
     const initials = this.getAttr("initials");
     const size = this.getAttr("size", "md");
 
-    const classes = ["uif-avatar"];
-    if (size && size !== "md") classes.push(size);
+    const root = document.createElement("span");
+    root.className = "uif-avatar";
+    if (["xs", "sm", "lg", "xl"].includes(size)) root.classList.add(size);
+    root.setAttribute("role", "img");
+    root.setAttribute("aria-label", alt || initials);
 
-    const label = alt || initials;
-    const inner = src
-      ? `<img src="${src}" alt="${alt}" />`
-      : `<span class="uif-avatar-initials">${initials}</span>`;
-
-    this.innerHTML = `<span class="${classes.join(" ")}" role="img" aria-label="${label}">${inner}</span>`;
+    let safeSrc = false;
+    if (src) {
+      try {
+        safeSrc = ["http:", "https:"].includes(new URL(src, document.baseURI).protocol);
+      } catch {
+        // Invalid image URLs use the initials fallback.
+      }
+    }
+    if (safeSrc) {
+      const image = document.createElement("img");
+      image.alt = alt;
+      image.setAttribute("src", src);
+      root.append(image);
+    } else {
+      const fallback = document.createElement("span");
+      fallback.className = "uif-avatar-initials";
+      fallback.textContent = initials;
+      root.append(fallback);
+    }
+    this.replaceChildren(root);
   }
 }
 
