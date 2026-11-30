@@ -4,18 +4,26 @@ on:
   push:
     tags:
       - 'v*'
+  schedule:
+    - cron: '23 7 * * *'
   workflow_dispatch:
     inputs:
+      operation:
+        description: 'audit is read-only; finalize creates GitHub Releases only after public npm verification; stage requires publication authorization'
+        type: choice
+        options: [audit, finalize, stage]
+        default: audit
       ref:
-        description: 'Git ref to stage'
+        description: 'Existing stable tag (stage only; finalize audits all stable releases)'
         required: true
-        default: 'v1.0.0'
+        default: 'v1.2.0'
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 
 jobs:
   publish:
+    if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.operation == 'stage')
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -36,6 +44,11 @@ jobs:
       - name: Upgrade npm
         run: npm install -g npm@^11.15.0
 
+      - name: Verify tagged release identity and notes
+        run: node scripts/release-consistency.mjs --mode prepare --tag "$RELEASE_TAG"
+        env:
+          RELEASE_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.ref || github.ref_name }}
+
       - name: Install dependencies
         run: npm ci
 
@@ -53,3 +66,30 @@ jobs:
         env:
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: Record pending publication gate
+        run: echo 'Package staged only. After maintainer approval, the daily finalizer verifies public npm identity and creates the GitHub Release. Dispatch finalize to run immediately.' >> "$GITHUB_STEP_SUMMARY"
+
+  consistency:
+    if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.operation != 'stage')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: runtime-release-consistency
+      cancel-in-progress: false
+    steps:
+      # Use reviewed default-branch tooling, not code supplied by a dispatch ref.
+      # Tagged package identity and notes are read with git show by the checker.
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.14.0'
+      - name: Verify public releases and finalize approved publications
+        run: node scripts/release-consistency.mjs --mode "$CONSISTENCY_MODE"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CONSISTENCY_MODE: ${{ github.event_name == 'schedule' && 'finalize' || inputs.operation == 'finalize' && 'finalize' || 'audit' }}

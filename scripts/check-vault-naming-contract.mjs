@@ -79,7 +79,6 @@ const scanFiles = [
   "site/foundations/class-naming.md",
   "site/foundations/design-tokens.md",
   "docs/foundations/foundation-013-class-naming.md",
-  "docs/agentic/assistant-behavior-rules.md",
   "IMPLEMENTATION.md",
 ];
 

@@ -1,0 +1,2116 @@
+
+> ui-foundations@1.2.0 ci:check
+> npm run lint && npm run test:unit && npm run docs:lint && npm run naming:check && npm run build:all && npm run smoke:check && npm run tokens:validate && npm run tokens:usage && npm run dtcg:validate && npm run assets:check && npm run fonts:pack-check && npm run rules:validate && npm run docs:build && npm run test:browser:only && npm run test:a11y:only
+
+
+> ui-foundations@1.2.0 lint
+> npm run lint:js
+
+
+> ui-foundations@1.2.0 lint:js
+> node scripts/lint-js.mjs
+
+✅ JS syntax lint passed (100 files)
+
+> ui-foundations@1.2.0 test:unit
+> node --test tests/*.test.mjs
+
+TAP version 13
+# Subtest: canonical mixed outcomes are 3/6=50 and FAIL
+ok 1 - canonical mixed outcomes are 3/6=50 and FAIL
+  ---
+  duration_ms: 0.760208
+  type: 'test'
+  ...
+# Subtest: zero denominator and skipped/unknown checks never pass
+ok 2 - zero denominator and skipped/unknown checks never pass
+  ---
+  duration_ms: 0.184583
+  type: 'test'
+  ...
+# Subtest: N/A must have reviewed rationale
+ok 3 - N/A must have reviewed rationale
+  ---
+  duration_ms: 0.072333
+  type: 'test'
+  ...
+# Subtest: axe incomplete/missing states block, violations fail regardless of severity
+ok 4 - axe incomplete/missing states block, violations fail regardless of severity
+  ---
+  duration_ms: 0.105833
+  type: 'test'
+  ...
+# Subtest: matching reports pass; malformed/stale/mismatched reports reject
+ok 5 - matching reports pass; malformed/stale/mismatched reports reject
+  ---
+  duration_ms: 2.641125
+  type: 'test'
+  ...
+# Subtest: skipped passing checks and incomplete axe output cannot earn credit
+ok 6 - skipped passing checks and incomplete axe output cannot earn credit
+  ---
+  duration_ms: 1.160166
+  type: 'test'
+  ...
+# Subtest: independent malformed report and provenance mutations fail closed
+ok 7 - independent malformed report and provenance mutations fail closed
+  ---
+  duration_ms: 0.932625
+  type: 'test'
+  ...
+# Subtest: missing or invalid baseline history fails closed and never earns PASS
+ok 8 - missing or invalid baseline history fails closed and never earns PASS
+  ---
+  duration_ms: 0.297583
+  type: 'test'
+  ...
+# Subtest: real detached-HEAD provenance is accepted; contradictory branch provenance rejected
+ok 9 - real detached-HEAD provenance is accepted; contradictory branch provenance rejected
+  ---
+  duration_ms: 0.463291
+  type: 'test'
+  ...
+# Subtest: isolated Git fixture commands retain exact-checkout ownership trust
+ok 10 - isolated Git fixture commands retain exact-checkout ownership trust
+  ---
+  duration_ms: 97.705416
+  type: 'test'
+  ...
+# Subtest: real detached full checkout yields truthful branch:null provenance
+ok 11 - real detached full checkout yields truthful branch:null provenance
+  ---
+  duration_ms: 1766.772667
+  type: 'test'
+  ...
+# Subtest: real shallow checkout missing baseline renders BLOCKED without crashing
+ok 12 - real shallow checkout missing baseline renders BLOCKED without crashing
+  ---
+  duration_ms: 1080.948333
+  type: 'test'
+  ...
+# Subtest: Accordion CSS exposes canonical UIF naming with v1 class aliases
+ok 13 - Accordion CSS exposes canonical UIF naming with v1 class aliases
+  ---
+  duration_ms: 4.269208
+  type: 'test'
+  ...
+# Subtest: Accordion Figma export contains canonical tokens without legacy aliases
+ok 14 - Accordion Figma export contains canonical tokens without legacy aliases
+  ---
+  duration_ms: 2.467
+  type: 'test'
+  ...
+# Subtest: Accordion-owned emitters produce canonical classes
+ok 15 - Accordion-owned emitters produce canonical classes
+  ---
+  duration_ms: 1.774375
+  type: 'test'
+  ...
+# Subtest: Accordion migration guide and registrations use the canonical namespace
+ok 16 - Accordion migration guide and registrations use the canonical namespace
+  ---
+  duration_ms: 1.706791
+  type: 'test'
+  ...
+# Subtest: Avatar CSS exposes canonical UIF naming with v1 class aliases
+ok 17 - Avatar CSS exposes canonical UIF naming with v1 class aliases
+  ---
+  duration_ms: 5.529667
+  type: 'test'
+  ...
+# Subtest: Avatar Figma export contains canonical tokens without legacy aliases
+ok 18 - Avatar Figma export contains canonical tokens without legacy aliases
+  ---
+  duration_ms: 1.390459
+  type: 'test'
+  ...
+# Subtest: Avatar-owned emitters produce canonical classes
+ok 19 - Avatar-owned emitters produce canonical classes
+  ---
+  duration_ms: 1.435375
+  type: 'test'
+  ...
+# Subtest: Avatar migration guide and registration use the canonical public namespace
+ok 20 - Avatar migration guide and registration use the canonical public namespace
+  ---
+  duration_ms: 0.755125
+  type: 'test'
+  ...
+# Subtest: Badge CSS exposes canonical UIF naming with a v1 class alias
+ok 21 - Badge CSS exposes canonical UIF naming with a v1 class alias
+  ---
+  duration_ms: 3.987583
+  type: 'test'
+  ...
+# Subtest: Badge Figma export contains canonical tokens without legacy aliases
+ok 22 - Badge Figma export contains canonical tokens without legacy aliases
+  ---
+  duration_ms: 1.331875
+  type: 'test'
+  ...
+# Subtest: Badge-owned emitters use canonical classes
+ok 23 - Badge-owned emitters use canonical classes
+  ---
+  duration_ms: 1.163334
+  type: 'test'
+  ...
+# Subtest: Badge migration guide and registration use the canonical namespace
+ok 24 - Badge migration guide and registration use the canonical namespace
+  ---
+  duration_ms: 0.763292
+  type: 'test'
+  ...
+# Subtest: Base geometry projection rejects font/palette dependencies and missing references
+ok 25 - Base geometry projection rejects font/palette dependencies and missing references
+  ---
+  duration_ms: 11.262375
+  type: 'test'
+  ...
+# Subtest: each selected family stack binds existing Basic IDs without duplicate primary entries
+ok 26 - each selected family stack binds existing Basic IDs without duplicate primary entries
+  ---
+  duration_ms: 3.471167
+  type: 'test'
+  ...
+# Subtest: the existing Mono role gets a terminal without changing its Basic source value
+ok 27 - the existing Mono role gets a terminal without changing its Basic source value
+  ---
+  duration_ms: 0.369458
+  type: 'test'
+  ...
+# Subtest: optional typography binds every source to the exported semantic ID and WEB syntax
+ok 28 - optional typography binds every source to the exported semantic ID and WEB syntax
+  ---
+  duration_ms: 9.756417
+  type: 'test'
+  ...
+# Subtest: stale semantic source identity fails instead of silently activating a guessed value
+ok 29 - stale semantic source identity fails instead of silently activating a guessed value
+  ---
+  duration_ms: 71.149625
+  type: 'test'
+  ...
+# Subtest: selected Brand typography resolves A/B/C families and weights without changing Basic values
+ok 30 - selected Brand typography resolves A/B/C families and weights without changing Basic values
+  ---
+  duration_ms: 3.072791
+  type: 'test'
+  ...
+# Subtest: Build Output
+    # Subtest: runs successfully
+    ok 1 - runs successfully
+      ---
+      duration_ms: 1313.994541
+      type: 'test'
+      ...
+    # Subtest: prints header with version
+    ok 2 - prints header with version
+      ---
+      duration_ms: 0.07375
+      type: 'test'
+      ...
+    # Subtest: prints ICONS section with count
+    ok 3 - prints ICONS section with count
+      ---
+      duration_ms: 0.092541
+      type: 'test'
+      ...
+    # Subtest: prints TOKENS section
+    ok 4 - prints TOKENS section
+      ---
+      duration_ms: 0.044125
+      type: 'test'
+      ...
+    # Subtest: prints INTEGRITY section
+    ok 5 - prints INTEGRITY section
+      ---
+      duration_ms: 0.101834
+      type: 'test'
+      ...
+    # Subtest: prints DIST section
+    ok 6 - prints DIST section
+      ---
+      duration_ms: 0.039917
+      type: 'test'
+      ...
+    # Subtest: does not print ONLINE in build mode
+    ok 7 - does not print ONLINE in build mode
+      ---
+      duration_ms: 0.0915
+      type: 'test'
+      ...
+    # Subtest: does not contain cursor sequences
+    ok 8 - does not contain cursor sequences
+      ---
+      duration_ms: 0.133792
+      type: 'test'
+      ...
+    # Subtest: does not contain emojis
+    ok 9 - does not contain emojis
+      ---
+      duration_ms: 0.1495
+      type: 'test'
+      ...
+    # Subtest: uses tree connectors
+    ok 10 - uses tree connectors
+      ---
+      duration_ms: 0.29175
+      type: 'test'
+      ...
+    # Subtest: uses section separators
+    ok 11 - uses section separators
+      ---
+      duration_ms: 0.083167
+      type: 'test'
+      ...
+    # Subtest: exits with code 0
+    ok 12 - exits with code 0
+      ---
+      duration_ms: 0.031625
+      type: 'test'
+      ...
+    1..12
+ok 31 - Build Output
+  ---
+  duration_ms: 1315.88775
+  type: 'suite'
+  ...
+# Subtest: Checkbox mask retains its canonical glyph in modular and bundled package output
+ok 32 - Checkbox mask retains its canonical glyph in modular and bundled package output
+  ---
+  duration_ms: 0.670125
+  type: 'test'
+  ...
+# Subtest: ButtonGroup CSS exposes canonical UIF naming with a v1 class alias
+ok 33 - ButtonGroup CSS exposes canonical UIF naming with a v1 class alias
+  ---
+  duration_ms: 4.097792
+  type: 'test'
+  ...
+# Subtest: ButtonGroup Figma export contains canonical tokens without legacy aliases
+ok 34 - ButtonGroup Figma export contains canonical tokens without legacy aliases
+  ---
+  duration_ms: 3.212958
+  type: 'test'
+  ...
+# Subtest: ButtonGroup-owned emitters produce the canonical root class
+ok 35 - ButtonGroup-owned emitters produce the canonical root class
+  ---
+  duration_ms: 2.247708
+  type: 'test'
+  ...
+# Subtest: Button CSS exposes canonical UIF naming with a v1 class alias
+ok 36 - Button CSS exposes canonical UIF naming with a v1 class alias
+  ---
+  duration_ms: 2.868542
+  type: 'test'
+  ...
+# Subtest: Button token export uses UIF names without legacy token aliases
+ok 37 - Button token export uses UIF names without legacy token aliases
+  ---
+  duration_ms: 1.357917
+  type: 'test'
+  ...
+# Subtest: Button-owned emitters use the canonical root and explicit solid variant
+ok 38 - Button-owned emitters use the canonical root and explicit solid variant
+  ---
+  duration_ms: 3.032
+  type: 'test'
+  ...
+# Subtest: Input no longer depends on the removed legacy Button token
+ok 39 - Input no longer depends on the removed legacy Button token
+  ---
+  duration_ms: 1.188292
+  type: 'test'
+  ...
+# Subtest: Calendar CSS exposes canonical UIF naming with v1 class aliases
+ok 40 - Calendar CSS exposes canonical UIF naming with v1 class aliases
+  ---
+  duration_ms: 3.902542
+  type: 'test'
+  ...
+# Subtest: Calendar Figma export contains all canonical tokens without legacy aliases
+ok 41 - Calendar Figma export contains all canonical tokens without legacy aliases
+  ---
+  duration_ms: 3.1415
+  type: 'test'
+  ...
+# Subtest: Calendar-owned emitters produce canonical classes and shared dependencies
+ok 42 - Calendar-owned emitters produce canonical classes and shared dependencies
+  ---
+  duration_ms: 1.996
+  type: 'test'
+  ...
+# Subtest: Calendar behavior accepts legacy markup but renders canonical cells
+ok 43 - Calendar behavior accepts legacy markup but renders canonical cells
+  ---
+  duration_ms: 1.586375
+  type: 'test'
+  ...
+# Subtest: Calendar no longer relies on pending-export token exceptions
+ok 44 - Calendar no longer relies on pending-export token exceptions
+  ---
+  duration_ms: 2.871375
+  type: 'test'
+  ...
+# Subtest: Checkbox CSS exposes canonical UIF naming with v1 class aliases
+ok 45 - Checkbox CSS exposes canonical UIF naming with v1 class aliases
+  ---
+  duration_ms: 5.853459
+  type: 'test'
+  ...
+# Subtest: Checkbox Figma export contains canonical tokens without legacy aliases
+ok 46 - Checkbox Figma export contains canonical tokens without legacy aliases
+  ---
+  duration_ms: 2.023125
+  type: 'test'
+  ...
+# Subtest: Checkbox-owned emitters and behavior use canonical classes
+ok 47 - Checkbox-owned emitters and behavior use canonical classes
+  ---
+  duration_ms: 1.928083
+  type: 'test'
+  ...
+# Subtest: Checkbox migration guide and registration use the canonical namespace
+ok 48 - Checkbox migration guide and registration use the canonical namespace
+  ---
+  duration_ms: 4.082208
+  type: 'test'
+  ...
+# Subtest: content parser covers assistant answer blocks and nested ordered/unordered lists
+ok 49 - content parser covers assistant answer blocks and nested ordered/unordered lists
+  ---
+  duration_ms: 1.899083
+  type: 'test'
+  ...
+# Subtest: fenced code retains tabs, blank lines, spaces, CRLF and literal HTML exactly
+ok 50 - fenced code retains tabs, blank lines, spaces, CRLF and literal HTML exactly
+  ---
+  duration_ms: 0.201209
+  type: 'test'
+  ...
+# Subtest: unsafe URL schemes and obfuscation never produce approved hrefs
+ok 51 - unsafe URL schemes and obfuscation never produce approved hrefs
+  ---
+  duration_ms: 0.167292
+  type: 'test'
+  ...
+# Subtest: unsupported input is preserved and long answers use a bounded plain fallback
+ok 52 - unsupported input is preserved and long answers use a bounded plain fallback
+  ---
+  duration_ms: 0.723834
+  type: 'test'
+  ...
+# Subtest: table escaped pipes and ordered start are retained
+ok 53 - table escaped pipes and ordered start are retained
+  ---
+  duration_ms: 0.18475
+  type: 'test'
+  ...
+# Subtest: Dialog uses canonical native naming and behavior
+ok 54 - Dialog uses canonical native naming and behavior
+  ---
+  duration_ms: 6.467083
+  type: 'test'
+  ...
+# Subtest: Dialog integration surfaces use canonical Dialog API
+ok 55 - Dialog integration surfaces use canonical Dialog API
+  ---
+  duration_ms: 1.537042
+  type: 'test'
+  ...
+# Subtest: Divider CSS exposes canonical UIF naming with a v1 class alias
+ok 56 - Divider CSS exposes canonical UIF naming with a v1 class alias
+  ---
+  duration_ms: 5.949459
+  type: 'test'
+  ...
+# Subtest: Divider-owned emitters produce the canonical class
+ok 57 - Divider-owned emitters produce the canonical class
+  ---
+  duration_ms: 4.106
+  type: 'test'
+  ...
+# Subtest: Divider runtime input stays code-only rather than becoming a Figma token
+ok 58 - Divider runtime input stays code-only rather than becoming a Figma token
+  ---
+  duration_ms: 4.724042
+  type: 'test'
+  ...
+# Subtest: Divider migration guide explains its boundary and canonical registration
+ok 59 - Divider migration guide explains its boundary and canonical registration
+  ---
+  duration_ms: 3.972208
+  type: 'test'
+  ...
+# ✅ Documentation drift check passed (112 documentation files scanned)
+# Subtest: documentation baseline has no detectable drift
+ok 60 - documentation baseline has no detectable drift
+  ---
+  duration_ms: 46.253875
+  type: 'test'
+  ...
+# Subtest: isAltTap: short press within threshold returns true
+ok 61 - isAltTap: short press within threshold returns true
+  ---
+  duration_ms: 0.713083
+  type: 'test'
+  ...
+# Subtest: isAltTap: press exceeding threshold returns false
+ok 62 - isAltTap: press exceeding threshold returns false
+  ---
+  duration_ms: 0.108417
+  type: 'test'
+  ...
+# Subtest: isAltTap: second short tap also returns true (enables toggle)
+ok 63 - isAltTap: second short tap also returns true (enables toggle)
+  ---
+  duration_ms: 0.043084
+  type: 'test'
+  ...
+# Subtest: shouldDismissOnKey: Escape dismisses
+ok 64 - shouldDismissOnKey: Escape dismisses
+  ---
+  duration_ms: 0.052625
+  type: 'test'
+  ...
+# Subtest: getTipFromKey: valid numbers 1–9 return corresponding string
+ok 65 - getTipFromKey: valid numbers 1–9 return corresponding string
+  ---
+  duration_ms: 0.099083
+  type: 'test'
+  ...
+# Subtest: getTipFromKey: 0 returns null
+ok 66 - getTipFromKey: 0 returns null
+  ---
+  duration_ms: 0.038583
+  type: 'test'
+  ...
+# Subtest: getTipFromKey: numbers > 9 return null
+ok 67 - getTipFromKey: numbers > 9 return null
+  ---
+  duration_ms: 0.083375
+  type: 'test'
+  ...
+# Subtest: getTipFromKey: letters return null
+ok 68 - getTipFromKey: letters return null
+  ---
+  duration_ms: 0.037417
+  type: 'test'
+  ...
+# Subtest: getTipFromKey: non-numeric keys return null
+ok 69 - getTipFromKey: non-numeric keys return null
+  ---
+  duration_ms: 0.222791
+  type: 'test'
+  ...
+# Subtest: shouldDismissOnKey: does not report pointer events as key dismissal
+ok 70 - shouldDismissOnKey: does not report pointer events as key dismissal
+  ---
+  duration_ms: 0.264334
+  type: 'test'
+  ...
+# Subtest: getTipFromKey: returns value regardless of element state (filtering is separate)
+ok 71 - getTipFromKey: returns value regardless of element state (filtering is separate)
+  ---
+  duration_ms: 0.11225
+  type: 'test'
+  ...
+# Subtest: validateTips: detects duplicates
+ok 72 - validateTips: detects duplicates
+  ---
+  duration_ms: 0.642625
+  type: 'test'
+  ...
+# Subtest: validateTips: detects empty values
+ok 73 - validateTips: detects empty values
+  ---
+  duration_ms: 0.041166
+  type: 'test'
+  ...
+# Subtest: validateTips: all valid tips produce no warnings
+ok 74 - validateTips: all valid tips produce no warnings
+  ---
+  duration_ms: 0.036166
+  type: 'test'
+  ...
+# Subtest: shouldDismissOnKey: Tab key dismisses mode (does not interfere with focus)
+ok 75 - shouldDismissOnKey: Tab key dismisses mode (does not interfere with focus)
+  ---
+  duration_ms: 0.030708
+  type: 'test'
+  ...
+# Subtest: isAltTap: combo (another key pressed during Alt) returns false
+ok 76 - isAltTap: combo (another key pressed during Alt) returns false
+  ---
+  duration_ms: 0.026208
+  type: 'test'
+  ...
+# Subtest: isAltTap: zero or negative elapsed returns false
+ok 77 - isAltTap: zero or negative elapsed returns false
+  ---
+  duration_ms: 0.025209
+  type: 'test'
+  ...
+# Subtest: shouldDismissOnKey: modifier keys do not dismiss
+ok 78 - shouldDismissOnKey: modifier keys do not dismiss
+  ---
+  duration_ms: 0.030625
+  type: 'test'
+  ...
+# Subtest: shouldDismissOnKey: letter keys dismiss
+ok 79 - shouldDismissOnKey: letter keys dismiss
+  ---
+  duration_ms: 0.024625
+  type: 'test'
+  ...
+# Subtest: filterIndex: empty query returns empty array
+ok 80 - filterIndex: empty query returns empty array
+  ---
+  duration_ms: 2.138125
+  type: 'test'
+  ...
+# Subtest: filterIndex: whitespace-only query returns empty array
+ok 81 - filterIndex: whitespace-only query returns empty array
+  ---
+  duration_ms: 0.112
+  type: 'test'
+  ...
+# Subtest: filterIndex: no-match query returns empty array
+ok 82 - filterIndex: no-match query returns empty array
+  ---
+  duration_ms: 0.329084
+  type: 'test'
+  ...
+# Subtest: filterIndex: matches on title (case-insensitive)
+ok 83 - filterIndex: matches on title (case-insensitive)
+  ---
+  duration_ms: 0.23775
+  type: 'test'
+  ...
+# Subtest: filterIndex: matches on description (case-insensitive)
+ok 84 - filterIndex: matches on description (case-insensitive)
+  ---
+  duration_ms: 0.211417
+  type: 'test'
+  ...
+# Subtest: filterIndex: returns multiple matches
+ok 85 - filterIndex: returns multiple matches
+  ---
+  duration_ms: 0.083959
+  type: 'test'
+  ...
+# Subtest: filterIndex: preserves entry structure
+ok 86 - filterIndex: preserves entry structure
+  ---
+  duration_ms: 0.062292
+  type: 'test'
+  ...
+# Subtest: navigateIndex: ArrowDown increments (clamped at end)
+ok 87 - navigateIndex: ArrowDown increments (clamped at end)
+  ---
+  duration_ms: 0.061584
+  type: 'test'
+  ...
+# Subtest: navigateIndex: ArrowUp decrements (clamped at 0)
+ok 88 - navigateIndex: ArrowUp decrements (clamped at 0)
+  ---
+  duration_ms: 0.236625
+  type: 'test'
+  ...
+# Subtest: navigateIndex: empty list returns -1
+ok 89 - navigateIndex: empty list returns -1
+  ---
+  duration_ms: 0.282959
+  type: 'test'
+  ...
+# Subtest: search index collection: includes foundation pages with title
+ok 90 - search index collection: includes foundation pages with title
+  ---
+  duration_ms: 0.132125
+  type: 'test'
+  ...
+# Subtest: search index collection: excludes playground pages
+ok 91 - search index collection: excludes playground pages
+  ---
+  duration_ms: 18.475625
+  type: 'test'
+  ...
+# Subtest: PBT Property 3: filterIndex returns only case-insensitive substring matches
+ok 92 - PBT Property 3: filterIndex returns only case-insensitive substring matches
+  ---
+  duration_ms: 24.211417
+  type: 'test'
+  ...
+# Subtest: PBT Property 5: navigateIndex stays within [0, N-1] for any key sequence
+ok 93 - PBT Property 5: navigateIndex stays within [0, N-1] for any key sequence
+  ---
+  duration_ms: 1.031542
+  type: 'test'
+  ...
+# Subtest: resolveAliasRef resolves target via variable id
+ok 94 - resolveAliasRef resolves target via variable id
+  ---
+  duration_ms: 0.972291
+  type: 'test'
+  ...
+# Subtest: resolveAliasRef reports missing targets
+ok 95 - resolveAliasRef reports missing targets
+  ---
+  duration_ms: 0.66775
+  type: 'test'
+  ...
+# Subtest: resolveAliasRef detects alias cycles
+ok 96 - resolveAliasRef detects alias cycles
+  ---
+  duration_ms: 0.11525
+  type: 'test'
+  ...
+# Subtest: resolveAliasRef resolves targets via normalized path matching
+ok 97 - resolveAliasRef resolves targets via normalized path matching
+  ---
+  duration_ms: 0.066541
+  type: 'test'
+  ...
+# Subtest: buildTokenKey creates kebab-case keys
+ok 98 - buildTokenKey creates kebab-case keys
+  ---
+  duration_ms: 1.0635
+  type: 'test'
+  ...
+# Subtest: classifyTokenGroup maps tokens by path/prefix
+ok 99 - classifyTokenGroup maps tokens by path/prefix
+  ---
+  duration_ms: 0.576667
+  type: 'test'
+  ...
+# Subtest: formatTokenValue preserves layout columns and z-index numbers
+ok 100 - formatTokenValue preserves layout columns and z-index numbers
+  ---
+  duration_ms: 0.10825
+  type: 'test'
+  ...
+# Subtest: scope helpers normalize and resolve selectors
+ok 101 - scope helpers normalize and resolve selectors
+  ---
+  duration_ms: 0.83875
+  type: 'test'
+  ...
+# Subtest: toNumericFontWeight maps named and numeric weights
+ok 102 - toNumericFontWeight maps named and numeric weights
+  ---
+  duration_ms: 0.428041
+  type: 'test'
+  ...
+# Subtest: resolveTokenOutputValue converts unresolved font weight refs to numeric values
+ok 103 - resolveTokenOutputValue converts unresolved font weight refs to numeric values
+  ---
+  duration_ms: 0.249791
+  type: 'test'
+  ...
+# Subtest: resolveTokenOutputValue falls back to CSS var for unresolved non-font aliases
+ok 104 - resolveTokenOutputValue falls back to CSS var for unresolved non-font aliases
+  ---
+  duration_ms: 0.3895
+  type: 'test'
+  ...
+# Subtest: formatTokenValue handles DTCG dimension objects
+ok 105 - formatTokenValue handles DTCG dimension objects
+  ---
+  duration_ms: 0.287334
+  type: 'test'
+  ...
+# Subtest: parseWebSyntax accepts var(...) and raw --token forms
+ok 106 - parseWebSyntax accepts var(...) and raw --token forms
+  ---
+  duration_ms: 2.356334
+  type: 'test'
+  ...
+# Subtest: parseWebSyntax rejects invalid values
+ok 107 - parseWebSyntax rejects invalid values
+  ---
+  duration_ms: 0.415708
+  type: 'test'
+  ...
+# Subtest: formatLength converts numbers/px to rem and preserves non-length values
+ok 108 - formatLength converts numbers/px to rem and preserves non-length values
+  ---
+  duration_ms: 0.560959
+  type: 'test'
+  ...
+# Subtest: projection resolves same-named cross-collection aliases by stable ID
+ok 109 - projection resolves same-named cross-collection aliases by stable ID
+  ---
+  duration_ms: 3.573
+  type: 'test'
+  ...
+# Subtest: alpha survives color export in literals and mode overrides
+ok 110 - alpha survives color export in literals and mode overrides
+  ---
+  duration_ms: 0.262041
+  type: 'test'
+  ...
+# Subtest: partial sync preserves code-only sibling projections and replaces incoming leaves
+ok 111 - partial sync preserves code-only sibling projections and replaces incoming leaves
+  ---
+  duration_ms: 0.222375
+  type: 'test'
+  ...
+# Subtest: one concrete Figma catalogue retains explicit legacy JSON views by stable ID
+ok 112 - one concrete Figma catalogue retains explicit legacy JSON views by stable ID
+  ---
+  duration_ms: 2.208208
+  type: 'test'
+  ...
+# Subtest: old JSON literal accessors and TypeScript keyed values remain exact
+ok 113 - old JSON literal accessors and TypeScript keyed values remain exact
+  ---
+  duration_ms: 0.846833
+  type: 'test'
+  ...
+# Subtest: an ID/WEB mismatch or occupied legacy key cannot create a compatibility view
+ok 114 - an ID/WEB mismatch or occupied legacy key cannot create a compatibility view
+  ---
+  duration_ms: 0.685833
+  type: 'test'
+  ...
+# Subtest: legacy references are one-way projections while primitive definitions stay concrete
+ok 115 - legacy references are one-way projections while primitive definitions stay concrete
+  ---
+  duration_ms: 0.082667
+  type: 'test'
+  ...
+# Subtest: Runtime source contains no bundled font binaries or automatic font loader
+ok 116 - Runtime source contains no bundled font binaries or automatic font loader
+  ---
+  duration_ms: 16.25375
+  type: 'test'
+  ...
+# Subtest: docs opt into their own relative local font loader
+ok 117 - docs opt into their own relative local font loader
+  ---
+  duration_ms: 0.826041
+  type: 'test'
+  ...
+# Subtest: Form CSS exposes canonical UIF naming with v1 class aliases
+ok 118 - Form CSS exposes canonical UIF naming with v1 class aliases
+  ---
+  duration_ms: 5.09175
+  type: 'test'
+  ...
+# Subtest: Form Figma export contains canonical tokens without legacy aliases
+ok 119 - Form Figma export contains canonical tokens without legacy aliases
+  ---
+  duration_ms: 2.607208
+  type: 'test'
+  ...
+# Subtest: Form-owned emitters and integrations use canonical classes
+ok 120 - Form-owned emitters and integrations use canonical classes
+  ---
+  duration_ms: 2.340667
+  type: 'test'
+  ...
+# Subtest: Form migration guide and registrations use the canonical public namespace
+ok 121 - Form migration guide and registrations use the canonical public namespace
+  ---
+  duration_ms: 1.918417
+  type: 'test'
+  ...
+# Subtest: Icon CSS exposes canonical UIF naming with only the v1 class alias
+ok 122 - Icon CSS exposes canonical UIF naming with only the v1 class alias
+  ---
+  duration_ms: 4.65375
+  type: 'test'
+  ...
+# Subtest: Icon-owned emitters produce only the canonical public API
+ok 123 - Icon-owned emitters produce only the canonical public API
+  ---
+  duration_ms: 1.619708
+  type: 'test'
+  ...
+# Subtest: the MCP pattern generator resolves canonical selectors before legacy aliases
+ok 124 - the MCP pattern generator resolves canonical selectors before legacy aliases
+  ---
+  duration_ms: 2.151833
+  type: 'test'
+  ...
+# Subtest: shared pattern selectors accept canonical and legacy Icon classes
+ok 125 - shared pattern selectors accept canonical and legacy Icon classes
+  ---
+  duration_ms: 1.902709
+  type: 'test'
+  ...
+# Subtest: the namespaced runtime input remains code-only rather than a Figma token
+ok 126 - the namespaced runtime input remains code-only rather than a Figma token
+  ---
+  duration_ms: 1.467667
+  type: 'test'
+  ...
+# Subtest: Illustrated Message CSS exposes canonical UIF naming with v1 class aliases
+ok 127 - Illustrated Message CSS exposes canonical UIF naming with v1 class aliases
+  ---
+  duration_ms: 0.869375
+  type: 'test'
+  ...
+# Subtest: Illustrated Message CSS is imported into the UI index
+ok 128 - Illustrated Message CSS is imported into the UI index
+  ---
+  duration_ms: 0.16925
+  type: 'test'
+  ...
+# Subtest: Illustrated Message Figma export contains canonical tokens aliased to Semantics
+ok 129 - Illustrated Message Figma export contains canonical tokens aliased to Semantics
+  ---
+  duration_ms: 1.46275
+  type: 'test'
+  ...
+# Subtest: Illustrated Message restored tokens are declared as code-only exceptions
+ok 130 - Illustrated Message restored tokens are declared as code-only exceptions
+  ---
+  duration_ms: 2.005583
+  type: 'test'
+  ...
+# Subtest: Illustrated Message-owned emitters produce canonical classes and preset support
+ok 131 - Illustrated Message-owned emitters produce canonical classes and preset support
+  ---
+  duration_ms: 2.044375
+  type: 'test'
+  ...
+# Subtest: Illustrated Message Code Connect stays inactive without a fabricated node id
+ok 132 - Illustrated Message Code Connect stays inactive without a fabricated node id
+  ---
+  duration_ms: 0.131
+  type: 'test'
+  ...
+# Subtest: Illustrated Message public registration and package export use the canonical namespace
+ok 133 - Illustrated Message public registration and package export use the canonical namespace
+  ---
+  duration_ms: 0.364084
+  type: 'test'
+  ...
+# Subtest: Illustrated Message docs and playground pages exist
+ok 134 - Illustrated Message docs and playground pages exist
+  ---
+  duration_ms: 0.573083
+  type: 'test'
+  ...
+# Subtest: illustrated message macro renders preset defaults and data-preset
+ok 135 - illustrated message macro renders preset defaults and data-preset
+  ---
+  duration_ms: 107.241625
+  type: 'test'
+  ...
+# Subtest: illustrated message macro falls back to the empty preset for unknown values
+ok 136 - illustrated message macro falls back to the empty preset for unknown values
+  ---
+  duration_ms: 0.509792
+  type: 'test'
+  ...
+# Subtest: illustrated message macro renders a button or link action and escapes text
+ok 137 - illustrated message macro renders a button or link action and escapes text
+  ---
+  duration_ms: 2.360834
+  type: 'test'
+  ...
+# Subtest: illustrated message macro honors overrides and the sm local size
+ok 138 - illustrated message macro honors overrides and the sm local size
+  ---
+  duration_ms: 1.987167
+  type: 'test'
+  ...
+# Subtest: illustrated-message action URLs reject executable schemes and escape labels
+ok 139 - illustrated-message action URLs reject executable schemes and escape labels
+  ---
+  duration_ms: 2.126458
+  type: 'test'
+  ...
+# Subtest: InlineAlert CSS exposes canonical UIF naming
+ok 140 - InlineAlert CSS exposes canonical UIF naming
+  ---
+  duration_ms: 0.917834
+  type: 'test'
+  ...
+# Subtest: InlineAlert CSS defines info, positive, negative, notice variants
+ok 141 - InlineAlert CSS defines info, positive, negative, notice variants
+  ---
+  duration_ms: 0.174375
+  type: 'test'
+  ...
+# Subtest: InlineAlert CSS includes dismiss and is-hidden support
+ok 142 - InlineAlert CSS includes dismiss and is-hidden support
+  ---
+  duration_ms: 0.101458
+  type: 'test'
+  ...
+# Subtest: InlineAlert CSS is imported into the UI index
+ok 143 - InlineAlert CSS is imported into the UI index
+  ---
+  duration_ms: 0.138875
+  type: 'test'
+  ...
+# Subtest: InlineAlert Figma token export contains canonical tokens aliased to Semantics
+ok 144 - InlineAlert Figma token export contains canonical tokens aliased to Semantics
+  ---
+  duration_ms: 3.010666
+  type: 'test'
+  ...
+# Subtest: InlineAlert restored tokens are declared as code-only exceptions
+ok 145 - InlineAlert restored tokens are declared as code-only exceptions
+  ---
+  duration_ms: 2.584541
+  type: 'test'
+  ...
+# Subtest: InlineAlert-owned emitters use canonical classes
+ok 146 - InlineAlert-owned emitters use canonical classes
+  ---
+  duration_ms: 0.64875
+  type: 'test'
+  ...
+# Subtest: InlineAlert Code Connect stays inactive without a fabricated node id
+ok 147 - InlineAlert Code Connect stays inactive without a fabricated node id
+  ---
+  duration_ms: 0.087291
+  type: 'test'
+  ...
+# Subtest: InlineAlert element is registered and exported
+ok 148 - InlineAlert element is registered and exported
+  ---
+  duration_ms: 0.860083
+  type: 'test'
+  ...
+# Subtest: InlineAlert docs and playground pages exist
+ok 149 - InlineAlert docs and playground pages exist
+  ---
+  duration_ms: 0.81775
+  type: 'test'
+  ...
+# Subtest: inline alert macro renders role=alert, variant class and a dismiss button
+ok 150 - inline alert macro renders role=alert, variant class and a dismiss button
+  ---
+  duration_ms: 47.256458
+  type: 'test'
+  ...
+# Subtest: inline alert macro escapes user text and omits empty title and description
+ok 151 - inline alert macro escapes user text and omits empty title and description
+  ---
+  duration_ms: 0.62525
+  type: 'test'
+  ...
+# Subtest: inline alert macro picks the variant default icon and honors an override
+ok 152 - inline alert macro picks the variant default icon and honors an override
+  ---
+  duration_ms: 0.728083
+  type: 'test'
+  ...
+# Subtest: inline alert macro falls back to neutral and renders no icon by default
+ok 153 - inline alert macro falls back to neutral and renders no icon by default
+  ---
+  duration_ms: 0.350292
+  type: 'test'
+  ...
+# Subtest: inline alert macro applies the sm local size class
+ok 154 - inline alert macro applies the sm local size class
+  ---
+  duration_ms: 0.264875
+  type: 'test'
+  ...
+# Subtest: inline-alert action URLs reject executable schemes and escape labels
+ok 155 - inline-alert action URLs reject executable schemes and escape labels
+  ---
+  duration_ms: 1.600625
+  type: 'test'
+  ...
+# Subtest: inline alert optional action supports button, link and omission
+ok 156 - inline alert optional action supports button, link and omission
+  ---
+  duration_ms: 0.425917
+  type: 'test'
+  ...
+# Subtest: Input CSS exposes canonical UIF naming with v1 class aliases
+ok 157 - Input CSS exposes canonical UIF naming with v1 class aliases
+  ---
+  duration_ms: 11.081125
+  type: 'test'
+  ...
+# Subtest: Input Figma export contains all canonical tokens without legacy aliases
+ok 158 - Input Figma export contains all canonical tokens without legacy aliases
+  ---
+  duration_ms: 1.603125
+  type: 'test'
+  ...
+# Subtest: Input-owned emitters produce canonical Input, Icon, and Label classes
+ok 159 - Input-owned emitters produce canonical Input, Icon, and Label classes
+  ---
+  duration_ms: 3.668833
+  type: 'test'
+  ...
+# Subtest: Input behavior and Date Input accept canonical and legacy Input markup
+ok 160 - Input behavior and Date Input accept canonical and legacy Input markup
+  ---
+  duration_ms: 7.480292
+  type: 'test'
+  ...
+# Subtest: Input migration guide explains the v1 boundary and canonical registration
+ok 161 - Input migration guide explains the v1 boundary and canonical registration
+  ---
+  duration_ms: 2.669917
+  type: 'test'
+  ...
+# Subtest: Label CSS exposes canonical UIF naming with v1 class aliases
+ok 162 - Label CSS exposes canonical UIF naming with v1 class aliases
+  ---
+  duration_ms: 6.12525
+  type: 'test'
+  ...
+# Subtest: Label-owned emitters produce canonical classes and runtime inputs
+ok 163 - Label-owned emitters produce canonical classes and runtime inputs
+  ---
+  duration_ms: 2.895458
+  type: 'test'
+  ...
+# Subtest: shared Button and Form selectors retain Label-family compatibility
+ok 164 - shared Button and Form selectors retain Label-family compatibility
+  ---
+  duration_ms: 15.661833
+  type: 'test'
+  ...
+# Subtest: Typography Label tokens keep their separately governed namespace
+ok 165 - Typography Label tokens keep their separately governed namespace
+  ---
+  duration_ms: 0.8805
+  type: 'test'
+  ...
+# Subtest: Label migration guide uses the canonical Custom Element tag
+ok 166 - Label migration guide uses the canonical Custom Element tag
+  ---
+  duration_ms: 11.150708
+  type: 'test'
+  ...
+# Subtest: legacy bundle orders UIF layers and retains nested rules, comments and quoted braces
+ok 167 - legacy bundle orders UIF layers and retains nested rules, comments and quoted braces
+  ---
+  duration_ms: 0.839375
+  type: 'test'
+  ...
+# Subtest: unsupported layers and malformed sources fail instead of silently losing rules
+ok 168 - unsupported layers and malformed sources fail instead of silently losing rules
+  ---
+  duration_ms: 0.152
+  type: 'test'
+  ...
+# Subtest: Link CSS exposes canonical UIF naming with the v1 class alias
+ok 169 - Link CSS exposes canonical UIF naming with the v1 class alias
+  ---
+  duration_ms: 2.965791
+  type: 'test'
+  ...
+# Subtest: Link Figma export contains all canonical tokens without legacy aliases
+ok 170 - Link Figma export contains all canonical tokens without legacy aliases
+  ---
+  duration_ms: 2.834708
+  type: 'test'
+  ...
+# Subtest: Link-owned emitters produce the canonical class and shared Icon class
+ok 171 - Link-owned emitters produce the canonical class and shared Icon class
+  ---
+  duration_ms: 1.002625
+  type: 'test'
+  ...
+# Subtest: Link retains Icon and legacy class compatibility without token aliases
+ok 172 - Link retains Icon and legacy class compatibility without token aliases
+  ---
+  duration_ms: 0.975375
+  type: 'test'
+  ...
+# Subtest: Link migration guide explains the v1 boundary and canonical registration
+ok 173 - Link migration guide explains the v1 boundary and canonical registration
+  ---
+  duration_ms: 2.237417
+  type: 'test'
+  ...
+# Subtest: the consumed naming contract reports no repository-owned legacy usage
+ok 174 - the consumed naming contract reports no repository-owned legacy usage
+  ---
+  duration_ms: 226.516791
+  type: 'test'
+  ...
+# Subtest: owned templates, previews, schemas, elements, and MCP fixtures do not emit legacy classes
+ok 175 - owned templates, previews, schemas, elements, and MCP fixtures do not emit legacy classes
+  ---
+  duration_ms: 24.484625
+  type: 'test'
+  ...
+# Subtest: completion guidance defines canonical owned output and v1 CSS-only compatibility
+ok 176 - completion guidance defines canonical owned output and v1 CSS-only compatibility
+  ---
+  duration_ms: 0.272333
+  type: 'test'
+  ...
+# Subtest: migration history lives in the repository guide, not public pattern pages
+ok 177 - migration history lives in the repository guide, not public pattern pages
+  ---
+  duration_ms: 5.597541
+  type: 'test'
+  ...
+# Subtest: pattern hero includes all introduction markup and ends immediately before Anatomy
+ok 178 - pattern hero includes all introduction markup and ends immediately before Anatomy
+  ---
+  duration_ms: 2.629334
+  type: 'test'
+  ...
+# Subtest: other pages and patterns without Anatomy retain their complete body
+ok 179 - other pages and patterns without Anatomy retain their complete body
+  ---
+  duration_ms: 0.375833
+  type: 'test'
+  ...
+# Subtest: pattern previews without Anatomy stay in the hero before Options
+ok 180 - pattern previews without Anatomy stay in the hero before Options
+  ---
+  duration_ms: 0.215708
+  type: 'test'
+  ...
+# Subtest: Calendar content starts at Usage even when Anatomy appears later
+ok 181 - Calendar content starts at Usage even when Anatomy appears later
+  ---
+  duration_ms: 0.12975
+  type: 'test'
+  ...
+# Subtest: expandShortHex expands 3- and 4-digit hex colors
+ok 182 - expandShortHex expands 3- and 4-digit hex colors
+  ---
+  duration_ms: 1.612459
+  type: 'test'
+  ...
+# Subtest: toHex normalizes short and long hex colors consistently
+ok 183 - toHex normalizes short and long hex colors consistently
+  ---
+  duration_ms: 0.71225
+  type: 'test'
+  ...
+# Subtest: valuesMatch treats equivalent short and long hex colors as equal
+ok 184 - valuesMatch treats equivalent short and long hex colors as equal
+  ---
+  duration_ms: 0.342541
+  type: 'test'
+  ...
+# Subtest: ProgressCircle exposes canonical UIF integration surfaces
+ok 185 - ProgressCircle exposes canonical UIF integration surfaces
+  ---
+  duration_ms: 5.597833
+  type: 'test'
+  ...
+# Subtest: ProgressCircle tokens are owned by the pattern and reference existing layers
+ok 186 - ProgressCircle tokens are owned by the pattern and reference existing layers
+  ---
+  duration_ms: 2.276084
+  type: 'test'
+  ...
+# Subtest: ProgressCircle component preserves determinate and indeterminate accessibility semantics
+ok 187 - ProgressCircle component preserves determinate and indeterminate accessibility semantics
+  ---
+  duration_ms: 2.556375
+  type: 'test'
+  ...
+# Subtest: element registrations and TypeScript tag names use the canonical namespace
+ok 188 - element registrations and TypeScript tag names use the canonical namespace
+  ---
+  duration_ms: 3.70125
+  type: 'test'
+  ...
+# Subtest: owned public examples and emitters produce only canonical namespace usage
+ok 189 - owned public examples and emitters produce only canonical namespace usage
+  ---
+  duration_ms: 25.408333
+  type: 'test'
+  ...
+# Subtest: module filenames and package entry points remain stable
+ok 190 - module filenames and package entry points remain stable
+  ---
+  duration_ms: 1.066959
+  type: 'test'
+  ...
+# Subtest: consumer migration guide documents every breaking tag rename
+ok 191 - consumer migration guide documents every breaking tag rename
+  ---
+  duration_ms: 0.455375
+  type: 'test'
+  ...
+# Subtest: Radio CSS exposes canonical UIF naming with v1 class aliases
+ok 192 - Radio CSS exposes canonical UIF naming with v1 class aliases
+  ---
+  duration_ms: 4.029417
+  type: 'test'
+  ...
+# Subtest: Radio Figma export contains canonical tokens without legacy aliases
+ok 193 - Radio Figma export contains canonical tokens without legacy aliases
+  ---
+  duration_ms: 2.145583
+  type: 'test'
+  ...
+# Subtest: Radio-owned emitters and behavior use canonical classes
+ok 194 - Radio-owned emitters and behavior use canonical classes
+  ---
+  duration_ms: 3.956667
+  type: 'test'
+  ...
+# Subtest: Radio migration guide and registration use the canonical namespace
+ok 195 - Radio migration guide and registration use the canonical namespace
+  ---
+  duration_ms: 1.664208
+  type: 'test'
+  ...
+# Subtest: deprecated React package exports and source wrappers are removed
+ok 196 - deprecated React package exports and source wrappers are removed
+  ---
+  duration_ms: 7.321625
+  type: 'test'
+  ...
+# Subtest: build and smoke checks do not produce or require a React bundle
+ok 197 - build and smoke checks do not produce or require a React bundle
+  ---
+  duration_ms: 0.28525
+  type: 'test'
+  ...
+# Subtest: consumer migration guide covers every removed public entry point
+ok 198 - consumer migration guide covers every removed public entry point
+  ---
+  duration_ms: 0.658459
+  type: 'test'
+  ...
+# v1.0.0: Git e7478a616998d9fa862f53b1d980a0be087a6953, public npm gitHead, lockfile and GitHub notes consistent (none)
+# v1.0.0: Git e7478a616998d9fa862f53b1d980a0be087a6953, public npm gitHead, lockfile and GitHub notes consistent (none)
+# v1.1.0: Git 506807d037183154b420bd9f3f90a3e95a1b6d38, public npm gitHead, lockfile and GitHub notes consistent (fill-notes)
+# v1.2.0: Git 02641e873bb5d6b37bcffdfe68f589a0956a0443, public npm gitHead, lockfile and GitHub notes consistent (create)
+# v1.0.0: Git e7478a616998d9fa862f53b1d980a0be087a6953, public npm gitHead, lockfile and GitHub notes consistent (none)
+# v1.1.0: Git 506807d037183154b420bd9f3f90a3e95a1b6d38, public npm gitHead, lockfile and GitHub notes consistent (none)
+# v1.2.0: Git 02641e873bb5d6b37bcffdfe68f589a0956a0443, public npm gitHead, lockfile and GitHub notes consistent (none)
+# v1.0.0: Git e7478a616998d9fa862f53b1d980a0be087a6953, public npm gitHead, lockfile and GitHub notes consistent (none)
+# v1.1.0: Git 506807d037183154b420bd9f3f90a3e95a1b6d38, public npm gitHead, lockfile and GitHub notes consistent (none)
+# v1.2.0: Git 02641e873bb5d6b37bcffdfe68f589a0956a0443, public npm gitHead, lockfile and GitHub notes consistent (none)
+# v1.0.0: Git e7478a616998d9fa862f53b1d980a0be087a6953, public npm gitHead, lockfile and GitHub notes consistent (none)
+# v1.1.0: Git 506807d037183154b420bd9f3f90a3e95a1b6d38, public npm gitHead, lockfile and GitHub notes consistent (fill-notes)
+# v1.2.0: Git 02641e873bb5d6b37bcffdfe68f589a0956a0443, public npm gitHead, lockfile and GitHub notes consistent (create)
+# Subtest: notes are bounded to the tagged section; duplicates and empty sections fail
+ok 199 - notes are bounded to the tagged section; duplicates and empty sections fail
+  ---
+  duration_ms: 2.939958
+  type: 'test'
+  ...
+# Subtest: all package and lock identities and public npm commit must agree
+ok 200 - all package and lock identities and public npm commit must agree
+  ---
+  duration_ms: 0.574
+  type: 'test'
+  ...
+# Subtest: existing notes are preserved; drafts and conflicting notes need manual review
+ok 201 - existing notes are preserved; drafts and conflicting notes need manual review
+  ---
+  duration_ms: 0.479958
+  type: 'test'
+  ...
+# Subtest: audit fails without mutations; finalize repairs notes and missing release, then is idempotent
+ok 202 - audit fails without mutations; finalize repairs notes and missing release, then is idempotent
+  ---
+  duration_ms: 1755.063625
+  type: 'test'
+  ...
+# Subtest: unpublished or wrong-commit npm versions cannot create GitHub Releases
+ok 203 - unpublished or wrong-commit npm versions cannot create GitHub Releases
+  ---
+  duration_ms: 352.109167
+  type: 'test'
+  ...
+# Subtest: network failures and incorrect dist-tags fail closed
+ok 204 - network failures and incorrect dist-tags fail closed
+  ---
+  duration_ms: 341.230667
+  type: 'test'
+  ...
+# Subtest: workflow reuses staging, separates public finalization, and never publishes locally
+ok 205 - workflow reuses staging, separates public finalization, and never publishes locally
+  ---
+  duration_ms: 0.499875
+  type: 'test'
+  ...
+# Subtest: argument parsing rejects unknown flags and missing values
+ok 206 - argument parsing rejects unknown flags and missing values
+  ---
+  duration_ms: 5.604375
+  type: 'test'
+  ...
+# Subtest: resolveOutDir refuses an existing output directory and never deletes it
+ok 207 - resolveOutDir refuses an existing output directory and never deletes it
+  ---
+  duration_ms: 0.989375
+  type: 'test'
+  ...
+# Subtest: resolveOutDir refuses to write through a symlinked ancestor under the repo root
+ok 208 - resolveOutDir refuses to write through a symlinked ancestor under the repo root
+  ---
+  duration_ms: 1.729833
+  type: 'test'
+  ...
+# Subtest: default output directory lives outside the repository (no self-dirt)
+ok 209 - default output directory lives outside the repository (no self-dirt)
+  ---
+  duration_ms: 2.444375
+  type: 'test'
+  ...
+# Subtest: passing commands + real tarball bytes produce PASS only when source is clean
+ok 210 - passing commands + real tarball bytes produce PASS only when source is clean
+  ---
+  duration_ms: 220.980833
+  type: 'test'
+  ...
+# Subtest: an empty command list can never earn PASS
+ok 211 - an empty command list can never earn PASS
+  ---
+  duration_ms: 189.062417
+  type: 'test'
+  ...
+# Subtest: a failing command fails closed with preserved logs and real exit code
+ok 212 - a failing command fails closed with preserved logs and real exit code
+  ---
+  duration_ms: 165.862583
+  type: 'test'
+  ...
+# Subtest: a failed pack (no tarball / no SHA-256) fails closed
+ok 213 - a failed pack (no tarball / no SHA-256) fails closed
+  ---
+  duration_ms: 148.717542
+  type: 'test'
+  ...
+# Subtest: summary.json has a matching self-checksum sidecar
+ok 214 - summary.json has a matching self-checksum sidecar
+  ---
+  duration_ms: 111.517792
+  type: 'test'
+  ...
+# Subtest: the fixed required command list covers root release:check and MCP build/test
+ok 215 - the fixed required command list covers root release:check and MCP build/test
+  ---
+  duration_ms: 0.380541
+  type: 'test'
+  ...
+# Subtest: missing SHA, dirty source and changes during verification fail closed
+ok 216 - missing SHA, dirty source and changes during verification fail closed
+  ---
+  duration_ms: 351.051125
+  type: 'test'
+  ...
+# Subtest: container ratios derive from current typography anchors and follow source changes
+ok 217 - container ratios derive from current typography anchors and follow source changes
+  ---
+  duration_ms: 2.7575
+  type: 'test'
+  ...
+# Subtest: Select CSS exposes canonical UIF naming with a v1 class alias
+ok 218 - Select CSS exposes canonical UIF naming with a v1 class alias
+  ---
+  duration_ms: 3.483
+  type: 'test'
+  ...
+# Subtest: Select Figma export contains canonical tokens without legacy aliases
+ok 219 - Select Figma export contains canonical tokens without legacy aliases
+  ---
+  duration_ms: 1.828708
+  type: 'test'
+  ...
+# Subtest: Select-owned emitters and Calendar composition use canonical classes
+ok 220 - Select-owned emitters and Calendar composition use canonical classes
+  ---
+  duration_ms: 1.117792
+  type: 'test'
+  ...
+# Subtest: Select migration guide and registration use the canonical namespace
+ok 221 - Select migration guide and registration use the canonical namespace
+  ---
+  duration_ms: 1.658291
+  type: 'test'
+  ...
+# Subtest: PBT Property 1: Sitemap excludes playground, noindex, and excludeFromCollections pages
+ok 222 - PBT Property 1: Sitemap excludes playground, noindex, and excludeFromCollections pages
+  ---
+  duration_ms: 24.445459
+  type: 'test'
+  ...
+# Subtest: PBT Property 2: Absolute URL is baseUrl + pageUrl with no double slashes in path
+ok 223 - PBT Property 2: Absolute URL is baseUrl + pageUrl with no double slashes in path
+  ---
+  duration_ms: 1.160125
+  type: 'test'
+  ...
+# Subtest: PBT Property 3: Lastmod is present iff page has lastModified or date
+ok 224 - PBT Property 3: Lastmod is present iff page has lastModified or date
+  ---
+  duration_ms: 3.342667
+  type: 'test'
+  ...
+# Subtest: PBT Property 4: Title tag follows format rules
+ok 225 - PBT Property 4: Title tag follows format rules
+  ---
+  duration_ms: 0.6885
+  type: 'test'
+  ...
+# Subtest: PBT Property 5: Meta description renders iff description is non-empty
+ok 226 - PBT Property 5: Meta description renders iff description is non-empty
+  ---
+  duration_ms: 1.236708
+  type: 'test'
+  ...
+# Subtest: PBT Property 6: Robots noindex renders iff noindex or isPlayground is true
+ok 227 - PBT Property 6: Robots noindex renders iff noindex or isPlayground is true
+  ---
+  duration_ms: 2.772917
+  type: 'test'
+  ...
+# Subtest: PBT Property 7: JSON-LD renders only for qualifying /patterns/* pages
+ok 228 - PBT Property 7: JSON-LD renders only for qualifying /patterns/* pages
+  ---
+  duration_ms: 2.018834
+  type: 'test'
+  ...
+# Subtest: PBT Property 8: LLMs.txt includes every page with a title from a collection
+ok 229 - PBT Property 8: LLMs.txt includes every page with a title from a collection
+  ---
+  duration_ms: 3.732833
+  type: 'test'
+  ...
+# Subtest: progress macro preserves zero, clamps finite values and omits fabricated indeterminate percentages
+ok 230 - progress macro preserves zero, clamps finite values and omits fabricated indeterminate percentages
+  ---
+  duration_ms: 47.411625
+  type: 'test'
+  ...
+# Subtest: meter macro keeps native and visual measurements aligned for nonzero, inverted and exceeded ranges
+ok 231 - meter macro keeps native and visual measurements aligned for nonzero, inverted and exceeded ranges
+  ---
+  duration_ms: 1.669917
+  type: 'test'
+  ...
+# Subtest: indicator playground generators preserve all controls and render usable escaped Nunjucks
+ok 232 - indicator playground generators preserve all controls and render usable escaped Nunjucks
+  ---
+  duration_ms: 3.488708
+  type: 'test'
+  ...
+# Subtest: restored tokens use existing semantics and declare source reconciliation explicitly
+ok 233 - restored tokens use existing semantics and declare source reconciliation explicitly
+  ---
+  duration_ms: 2.669333
+  type: 'test'
+  ...
+# Subtest: Switch CSS exposes canonical UIF naming with v1 class aliases
+ok 234 - Switch CSS exposes canonical UIF naming with v1 class aliases
+  ---
+  duration_ms: 2.887083
+  type: 'test'
+  ...
+# Subtest: Switch Figma export contains canonical tokens without legacy aliases
+ok 235 - Switch Figma export contains canonical tokens without legacy aliases
+  ---
+  duration_ms: 0.960542
+  type: 'test'
+  ...
+# Subtest: Switch-owned emitters and behavior use canonical classes
+ok 236 - Switch-owned emitters and behavior use canonical classes
+  ---
+  duration_ms: 0.910209
+  type: 'test'
+  ...
+# Subtest: Switch migration guide and registration use the canonical namespace
+ok 237 - Switch migration guide and registration use the canonical namespace
+  ---
+  duration_ms: 1.15325
+  type: 'test'
+  ...
+# Subtest: Tabs CSS exposes canonical UIF naming with v1 class aliases
+ok 238 - Tabs CSS exposes canonical UIF naming with v1 class aliases
+  ---
+  duration_ms: 3.016625
+  type: 'test'
+  ...
+# Subtest: Tabs Figma export contains canonical tokens without legacy aliases
+ok 239 - Tabs Figma export contains canonical tokens without legacy aliases
+  ---
+  duration_ms: 11.818875
+  type: 'test'
+  ...
+# Subtest: Tabs-owned emitters produce canonical classes
+ok 240 - Tabs-owned emitters produce canonical classes
+  ---
+  duration_ms: 5.477041
+  type: 'test'
+  ...
+# Subtest: Tabs migration guide and registrations use the canonical public namespace
+ok 241 - Tabs migration guide and registrations use the canonical public namespace
+  ---
+  duration_ms: 4.358167
+  type: 'test'
+  ...
+# Subtest: Tabs Web Component implements documented keyboard activation and panel sync
+ok 242 - Tabs Web Component implements documented keyboard activation and panel sync
+  ---
+  duration_ms: 1.253959
+  type: 'test'
+  ...
+# Subtest: Tabs use native tab-list overflow without panel scroll-snap switching
+ok 243 - Tabs use native tab-list overflow without panel scroll-snap switching
+  ---
+  duration_ms: 2.411291
+  type: 'test'
+  ...
+# Subtest: Textarea CSS exposes canonical UIF naming with a v1 class alias
+ok 244 - Textarea CSS exposes canonical UIF naming with a v1 class alias
+  ---
+  duration_ms: 9.423209
+  type: 'test'
+  ...
+# Subtest: Textarea Figma export contains canonical tokens without legacy aliases
+ok 245 - Textarea Figma export contains canonical tokens without legacy aliases
+  ---
+  duration_ms: 1.253625
+  type: 'test'
+  ...
+# Subtest: Textarea-owned emitters use the canonical class
+ok 246 - Textarea-owned emitters use the canonical class
+  ---
+  duration_ms: 4.778834
+  type: 'test'
+  ...
+# Subtest: Textarea migration guide and registration use the canonical namespace
+ok 247 - Textarea migration guide and registration use the canonical namespace
+  ---
+  duration_ms: 4.056083
+  type: 'test'
+  ...
+# Subtest: Tooltip CSS exposes canonical UIF naming with v1 class aliases
+ok 248 - Tooltip CSS exposes canonical UIF naming with v1 class aliases
+  ---
+  duration_ms: 7.083708
+  type: 'test'
+  ...
+# Subtest: Tooltip Figma export contains canonical tokens without legacy aliases
+ok 249 - Tooltip Figma export contains canonical tokens without legacy aliases
+  ---
+  duration_ms: 2.377042
+  type: 'test'
+  ...
+# Subtest: Tooltip-owned emitters produce canonical classes
+ok 250 - Tooltip-owned emitters produce canonical classes
+  ---
+  duration_ms: 2.449584
+  type: 'test'
+  ...
+# Subtest: Tooltip migration guide and registration use the canonical namespace
+ok 251 - Tooltip migration guide and registration use the canonical namespace
+  ---
+  duration_ms: 5.070792
+  type: 'test'
+  ...
+# Subtest: Tooltip Web Component maintains a stable accessible description relationship
+ok 252 - Tooltip Web Component maintains a stable accessible description relationship
+  ---
+  duration_ms: 2.013458
+  type: 'test'
+  ...
+# Subtest: Tooltip exposes bounded delay and pointer behavior across Runtime surfaces
+ok 253 - Tooltip exposes bounded delay and pointer behavior across Runtime surfaces
+  ---
+  duration_ms: 2.391625
+  type: 'test'
+  ...
+# Subtest: generated contract loads from consumed Vault artifact
+ok 254 - generated contract loads from consumed Vault artifact
+  ---
+  duration_ms: 0.739916
+  type: 'test'
+  ...
+# Subtest: class prefix validation uses generated contract examples
+ok 255 - class prefix validation uses generated contract examples
+  ---
+  duration_ms: 0.165875
+  type: 'test'
+  ...
+# Subtest: CSS custom property prefix validation uses generated contract examples
+ok 256 - CSS custom property prefix validation uses generated contract examples
+  ---
+  duration_ms: 0.145
+  type: 'test'
+  ...
+# Subtest: proof and assumption prefixes classify as canonical
+ok 257 - proof and assumption prefixes classify as canonical
+  ---
+  duration_ms: 0.078417
+  type: 'test'
+  ...
+# Subtest: pattern ID prefix classification uses generated contract examples
+ok 258 - pattern ID prefix classification uses generated contract examples
+  ---
+  duration_ms: 0.141041
+  type: 'test'
+  ...
+# Subtest: public macro and Custom Element namespaces use the consumed contract
+ok 259 - public macro and Custom Element namespaces use the consumed contract
+  ---
+  duration_ms: 0.16025
+  type: 'test'
+  ...
+# Subtest: deprecated bare class warnings use generated compatibility policy
+ok 260 - deprecated bare class warnings use generated compatibility policy
+  ---
+  duration_ms: 0.204041
+  type: 'test'
+  ...
+# Subtest: deprecated legacy token warnings use generated compatibility policy
+ok 261 - deprecated legacy token warnings use generated compatibility policy
+  ---
+  duration_ms: 0.062834
+  type: 'test'
+  ...
+# Subtest: runtime naming contract validation passes against generated data
+ok 262 - runtime naming contract validation passes against generated data
+  ---
+  duration_ms: 221.142
+  type: 'test'
+  ...
+# Subtest: stale generated contract detection fails when generated file differs
+ok 263 - stale generated contract detection fails when generated file differs
+  ---
+  duration_ms: 113.437959
+  type: 'test'
+  ...
+1..263
+# tests 274
+# suites 1
+# pass 274
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3314.064041
+
+> ui-foundations@1.2.0 docs:lint
+> node scripts/check-docs-drift.mjs
+
+✅ Documentation drift check passed (112 documentation files scanned)
+
+> ui-foundations@1.2.0 naming:check
+> node scripts/check-vault-naming-contract.mjs
+
+Vault naming contract check passed (0 legacy usage warnings).
+
+> ui-foundations@1.2.0 build:all
+> node scripts/build.mjs
+
+╭──────────────────────────────────────╮
+│ ╻╻· │ FOUNDATIONS                    │
+│ ┗┛╹ │ BUILD 1.2.0                    │
+╰──────────────────────────────────────╯
+█ ICONS                             [OK]
+├ Entries                           0601
+└ Output                   icon-names.ts
+────────────────────────────────────────
+█ TOKENS
+├ CSS                              READY
+├ JSON                             READY
+├ TypeScript                       READY
+└ YAML                             READY
+────────────────────────────────────────
+█ INTEGRITY                         [OK]
+├ Missing WEB                       0000
+├ Unparseable WEB                   0000
+└ Duplicate vars                    0000
+────────────────────────────────────────
+█ DIST                              [OK]
+├ Token CSS                         0009
+├ Macros                           READY
+└ Bundles                          READY
+────────────────────────────────────────
+BUILD OK · READY · 509ms
+
+> ui-foundations@1.2.0 smoke:check
+> node scripts/smoke-check.mjs
+
+✅ Smoke checks passed
+
+> ui-foundations@1.2.0 tokens:validate
+> node scripts/validate-tokens.mjs
+
+✅ Token validation passed (9 files)
+
+> ui-foundations@1.2.0 tokens:usage
+> node scripts/validate-token-usage.mjs
+
+✅ Token usage validated (820 references, 897 defined tokens)
+
+> ui-foundations@1.2.0 dtcg:validate
+> node scripts/validate-dtcg.mjs
+
+✅ DTCG validation passed (9 files, 1036 tokens)
+
+> ui-foundations@1.2.0 assets:check
+> node scripts/check-asset-refs.mjs
+
+✅ All 35 asset references valid.
+
+> ui-foundations@1.2.0 fonts:pack-check
+> node scripts/check-font-packaging.mjs
+
+{"gate":"PASS","packedFiles":734,"packedCssFiles":53,"fontBinaries":0,"automaticFontLoaders":0}
+
+> ui-foundations@1.2.0 rules:validate
+> node scripts/validate-rule-pipeline.mjs
+
+Rule pipeline validation passed (9 patterns, 6 principles, 6 heuristics)
+
+> ui-foundations@1.2.0 docs:build
+> eleventy
+
+[11ty] Writing ./_site/base/preview/index.html from ./site/base-preview.njk
+[11ty] Writing ./_site/llms.txt from ./site/llms.njk
+[11ty] Writing ./_site/robots.txt from ./site/robots.njk
+[11ty] Writing ./_site/site.webmanifest from ./site/site.webmanifest.njk
+[11ty] Writing ./_site/sitemap.xml from ./site/sitemap.njk
+[11ty] Writing ./_site/assets/fonts/brand/README/index.html from ./site/assets/fonts/brand/README.md (njk)
+[11ty] Writing ./_site/base/index.html from ./site/base.md (njk)
+[11ty] Writing ./_site/getting-started/index.html from ./site/getting-started.md (njk)
+[11ty] Writing ./_site/impressum/index.html from ./site/impressum.md (njk)
+[11ty] Writing ./_site/index.html from ./site/index.md (njk)
+[11ty] Writing ./_site/license/index.html from ./site/license.md (njk)
+[11ty] Writing ./_site/release-notes/index.html from ./site/release-notes.md (njk)
+[11ty] Writing ./_site/components/date-picker-playground/index.html from ./site/components/date-picker-playground.md (njk)
+[11ty] Writing ./_site/components/date-picker/index.html from ./site/components/date-picker.md (njk)
+[11ty] Writing ./_site/components/dialog-playground/index.html from ./site/components/dialog-playground.md (njk)
+[11ty] Writing ./_site/components/dialog/index.html from ./site/components/dialog.md (njk)
+[11ty] Writing ./_site/examples/login-form/index.html from ./site/examples/login-form.md (njk)
+[11ty] Writing ./_site/examples/pricing/index.html from ./site/examples/pricing.md (njk)
+[11ty] Writing ./_site/foundations/accessibility/index.html from ./site/foundations/accessibility.md (njk)
+[11ty] Writing ./_site/foundations/design-tokens/all/index.html from ./site/foundations/all-tokens.md (njk)
+[11ty] Writing ./_site/foundations/architecture/index.html from ./site/foundations/architecture.md (njk)
+[11ty] Writing ./_site/foundations/class-naming/index.html from ./site/foundations/class-naming.md (njk)
+[11ty] Writing ./_site/foundations/content/index.html from ./site/foundations/content.md (njk)
+[11ty] Writing ./_site/foundations/design-tokens/index.html from ./site/foundations/design-tokens.md (njk)
+[11ty] Writing ./_site/foundations/index.html from ./site/foundations/index.md (njk)
+[11ty] Writing ./_site/foundations/internationalization/index.html from ./site/foundations/internationalization.md (njk)
+[11ty] Writing ./_site/foundations/theming/index.html from ./site/foundations/theming.md (njk)
+[11ty] Writing ./_site/primitives/color/index.html from ./site/primitives/color-tokens.md (njk)
+[11ty] Writing ./_site/primitives/index.html from ./site/primitives/index.md (njk)
+[11ty] Writing ./_site/primitives/typography/index.html from ./site/primitives/typography-tokens.md (njk)
+[11ty] Writing ./_site/patterns/accordion-playground/index.html from ./site/patterns/accordion-playground.md (njk)
+[11ty] Writing ./_site/patterns/accordion/index.html from ./site/patterns/accordion.md (njk)
+[11ty] Writing ./_site/patterns/avatar-playground/index.html from ./site/patterns/avatar-playground.md (njk)
+[11ty] Writing ./_site/patterns/avatar/index.html from ./site/patterns/avatar.md (njk)
+[11ty] Writing ./_site/patterns/badge-playground/index.html from ./site/patterns/badge-playground.md (njk)
+[11ty] Writing ./_site/patterns/badge/index.html from ./site/patterns/badge.md (njk)
+[11ty] Writing ./_site/patterns/button-group-playground/index.html from ./site/patterns/button-group-playground.md (njk)
+[11ty] Writing ./_site/patterns/button-playground/index.html from ./site/patterns/button-playground.md (njk)
+[11ty] Writing ./_site/patterns/button/index.html from ./site/patterns/button.md (njk)
+[11ty] Writing ./_site/patterns/calendar-playground/index.html from ./site/patterns/calendar-playground.md (njk)
+[11ty] Writing ./_site/patterns/calendar/index.html from ./site/patterns/calendar.md (njk)
+[11ty] Writing ./_site/patterns/checkbox-playground/index.html from ./site/patterns/checkbox-playground.md (njk)
+[11ty] Writing ./_site/patterns/checkbox/index.html from ./site/patterns/checkbox.md (njk)
+[11ty] Writing ./_site/patterns/content/index.html from ./site/patterns/content.md (njk)
+[11ty] Writing ./_site/patterns/divider-playground/index.html from ./site/patterns/divider-playground.md (njk)
+[11ty] Writing ./_site/patterns/divider/index.html from ./site/patterns/divider.md (njk)
+[11ty] Writing ./_site/patterns/form-playground/index.html from ./site/patterns/form-playground.md (njk)
+[11ty] Writing ./_site/patterns/form/index.html from ./site/patterns/form.md (njk)
+[11ty] Writing ./_site/patterns/icon-playground/index.html from ./site/patterns/icon-playground.md (njk)
+[11ty] Writing ./_site/patterns/icon/index.html from ./site/patterns/icon.md (njk)
+[11ty] Writing ./_site/patterns/illustrated-message-playground/index.html from ./site/patterns/illustrated-message-playground.md (njk)
+[11ty] Writing ./_site/patterns/illustrated-message/index.html from ./site/patterns/illustrated-message.md (njk)
+[11ty] Writing ./_site/patterns/inline-alert-playground/index.html from ./site/patterns/inline-alert-playground.md (njk)
+[11ty] Writing ./_site/patterns/inline-alert/index.html from ./site/patterns/inline-alert.md (njk)
+[11ty] Writing ./_site/patterns/input-playground/index.html from ./site/patterns/input-playground.md (njk)
+[11ty] Writing ./_site/patterns/input/index.html from ./site/patterns/input.md (njk)
+[11ty] Writing ./_site/patterns/label-playground/index.html from ./site/patterns/label-playground.md (njk)
+[11ty] Writing ./_site/patterns/label/index.html from ./site/patterns/label.md (njk)
+[11ty] Writing ./_site/patterns/link-playground/index.html from ./site/patterns/link-playground.md (njk)
+[11ty] Writing ./_site/patterns/link/index.html from ./site/patterns/link.md (njk)
+[11ty] Writing ./_site/patterns/meter-playground/index.html from ./site/patterns/meter-playground.md (njk)
+[11ty] Writing ./_site/patterns/meter/index.html from ./site/patterns/meter.md (njk)
+[11ty] Writing ./_site/patterns/progress-bar-playground/index.html from ./site/patterns/progress-bar-playground.md (njk)
+[11ty] Writing ./_site/patterns/progress-bar/index.html from ./site/patterns/progress-bar.md (njk)
+[11ty] Writing ./_site/patterns/progress-circle-playground/index.html from ./site/patterns/progress-circle-playground.md (njk)
+[11ty] Writing ./_site/patterns/progress-circle/index.html from ./site/patterns/progress-circle.md (njk)
+[11ty] Writing ./_site/patterns/radio-playground/index.html from ./site/patterns/radio-playground.md (njk)
+[11ty] Writing ./_site/patterns/radio/index.html from ./site/patterns/radio.md (njk)
+[11ty] Writing ./_site/patterns/select-playground/index.html from ./site/patterns/select-playground.md (njk)
+[11ty] Writing ./_site/patterns/select/index.html from ./site/patterns/select.md (njk)
+[11ty] Writing ./_site/patterns/status-light-playground/index.html from ./site/patterns/status-light-playground.md (njk)
+[11ty] Writing ./_site/patterns/status-light/index.html from ./site/patterns/status-light.md (njk)
+[11ty] Writing ./_site/patterns/switch-playground/index.html from ./site/patterns/switch-playground.md (njk)
+[11ty] Writing ./_site/patterns/switch/index.html from ./site/patterns/switch.md (njk)
+[11ty] Writing ./_site/patterns/table-playground/index.html from ./site/patterns/table-playground.md (njk)
+[11ty] Writing ./_site/patterns/table/index.html from ./site/patterns/table.md (njk)
+[11ty] Writing ./_site/patterns/tabs-playground/index.html from ./site/patterns/tabs-playground.md (njk)
+[11ty] Writing ./_site/patterns/tabs/index.html from ./site/patterns/tabs.md (njk)
+[11ty] Writing ./_site/patterns/textarea-playground/index.html from ./site/patterns/textarea-playground.md (njk)
+[11ty] Writing ./_site/patterns/textarea/index.html from ./site/patterns/textarea.md (njk)
+[11ty] Writing ./_site/patterns/tooltip-playground/index.html from ./site/patterns/tooltip-playground.md (njk)
+[11ty] Writing ./_site/patterns/tooltip/index.html from ./site/patterns/tooltip.md (njk)
+[11ty] Writing ./_site/components/index.html from ./site/components/index.md (njk)
+[11ty] Writing ./_site/examples/index.html from ./site/examples/index.md (njk)
+[11ty] Writing ./_site/patterns/index.html from ./site/patterns/index.md (njk)
+[11ty] Benchmark   1496ms  78%     1× (Data) `./site/_data/accessibilityEvidence.js`
+[11ty] Copied 701 Wrote 85 files in 1.92 seconds (22.6ms each, v3.1.6)
+
+> ui-foundations@1.2.0 test:browser:only
+> playwright test tests/browser/*.spec.mjs
+
+[WebServer] (node:70382) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 130 tests using 1 worker
+
+(node:70391) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓    1 [chromium] › tests/browser/alert-message-repair.spec.mjs:3:1 › inline alert actions update safely, activate and coexist with dismiss (436ms)
+  ✓    2 [chromium] › tests/browser/alert-message-repair.spec.mjs:35:1 › custom illustrations retain accessible names across rerenders while default icons stay decorative (179ms)
+  ✓    3 [chromium] › tests/browser/base-geometry.spec.mjs:6:3 › Base shares Brand A geometry at 320px / root 16px (132ms)
+  ✓    4 [chromium] › tests/browser/base-geometry.spec.mjs:6:3 › Base shares Brand A geometry at 320px / root 20px (126ms)
+  ✓    5 [chromium] › tests/browser/base-geometry.spec.mjs:6:3 › Base shares Brand A geometry at 1200px / root 16px (125ms)
+  ✓    6 [chromium] › tests/browser/base-geometry.spec.mjs:6:3 › Base shares Brand A geometry at 1200px / root 20px (130ms)
+  ✓    7 [chromium] › tests/browser/base-native.spec.mjs:7:3 › Base preserves native controls and makes no font requests (light) (267ms)
+  ✓    8 [chromium] › tests/browser/base-native.spec.mjs:7:3 › Base preserves native controls and makes no font requests (dark) (256ms)
+  ✓    9 [chromium] › tests/browser/base-native.spec.mjs:48:1 › Base retains tabs keyboard selection, native details and dialog focus (240ms)
+  ✓   10 [chromium] › tests/browser/base-native.spec.mjs:75:1 › Base retains tooltip, input enhancement, dismiss and date selection (285ms)
+  ✓   11 [chromium] › tests/browser/base-native.spec.mjs:97:1 › Base calendar/table selection stays visible and requests sorting through existing behavior (236ms)
+  ✓   12 [chromium] › tests/browser/base-native.spec.mjs:110:1 › Base month navigation follows the current header and local date values (200ms)
+  ✓   13 [chromium] › tests/browser/base-native.spec.mjs:125:1 › Calendar retains keyboard focus after selection and month rerender (138ms)
+  ✓   14 [chromium] › tests/browser/brand-a-typography.spec.mjs:29:3 › Brand typography applies the explicit A/B/C text roles (light) (203ms)
+  ✓   15 [chromium] › tests/browser/brand-a-typography.spec.mjs:29:3 › Brand typography applies the explicit A/B/C text roles (dark) (213ms)
+  ✓   16 [chromium] › tests/browser/brand-a-typography.spec.mjs:66:1 › docs snapshots clear optional A slots across A→B→C→A while retaining authored geometry (434ms)
+  ✓   17 [chromium] › tests/browser/brand-a-typography.spec.mjs:80:1 › legacy and concrete Basic overrides preserve A routing and the Mono role (285ms)
+  ✓   18 [chromium] › tests/browser/brand-a-typography.spec.mjs:103:1 › stable Pattern font tokens support local overrides and deprecated inputs (141ms)
+  ✓   19 [chromium] › tests/browser/button-text-spacing.spec.mjs:4:3 › long Button labels fit a narrow container with reader text spacing (light) (113ms)
+  ✓   20 [chromium] › tests/browser/button-text-spacing.spec.mjs:4:3 › long Button labels fit a narrow container with reader text spacing (dark) (113ms)
+  ✓   21 [chromium] › tests/browser/checkbox-indicator.spec.mjs:10:3 › Checkbox checkmark loads and paints: a / light (413ms)
+  ✓   22 [chromium] › tests/browser/checkbox-indicator.spec.mjs:10:3 › Checkbox checkmark loads and paints: a / dark (441ms)
+  ✓   23 [chromium] › tests/browser/checkbox-indicator.spec.mjs:10:3 › Checkbox checkmark loads and paints: b / light (484ms)
+  ✓   24 [chromium] › tests/browser/checkbox-indicator.spec.mjs:10:3 › Checkbox checkmark loads and paints: b / dark (619ms)
+  ✓   25 [chromium] › tests/browser/checkbox-indicator.spec.mjs:10:3 › Checkbox checkmark loads and paints: c / light (659ms)
+  ✓   26 [chromium] › tests/browser/checkbox-indicator.spec.mjs:10:3 › Checkbox checkmark loads and paints: c / dark (629ms)
+  ✓   27 [chromium] › tests/browser/container-scale.spec.mjs:39:1 › container scales inherited typography, line height, spacing and radii without scaling track height or borders (320ms)
+  ✓   28 [chromium] › tests/browser/container-scale.spec.mjs:54:1 › local small remains relative, nested context replaces its parent and changes apply without rerender (313ms)
+  ✓   29 [chromium] › tests/browser/container-scale.spec.mjs:74:1 › relative scaling preserves the reader's root font size (293ms)
+  ✓   30 [chromium] › tests/browser/container-scale.spec.mjs:87:1 › static macros inherit container scale without Custom Element JavaScript (205ms)
+  ✓   31 [chromium] › tests/browser/content.spec.mjs:18:1 › content example has semantic headings, nested lists, emphasis, code and a table (255ms)
+  ✓   32 [chromium] › tests/browser/content.spec.mjs:31:1 › untrusted HTML, executable links and images remain inert text (256ms)
+  ✓   33 [chromium] › tests/browser/content.spec.mjs:51:1 › copy is keyboard accessible, exact and announces success and failure (323ms)
+  ✓   34 [chromium] › tests/browser/content.spec.mjs:72:1 › plain output preserves Unicode, whitespace and uses actual monospaced metrics (222ms)
+  ✓   35 [chromium] › tests/browser/content.spec.mjs:92:1 › long code and tables scroll locally at mobile width and large text (241ms)
+  ✓   36 [chromium] › tests/browser/content.spec.mjs:104:1 › heading configuration, oversized fallback and re-render lifecycle preserve source (300ms)
+  ✓   37 [chromium] › tests/browser/content.spec.mjs:124:1 › content has readable code and focus across brand/scheme contexts without motion (277ms)
+  ✓   38 [chromium] › tests/browser/content.spec.mjs:150:1 › Pi chat patch preserves text fallback, upgrades history and formats only assistant messages (212ms)
+  ✓   39 [chromium] › tests/browser/content.spec.mjs:183:1 › content stage switches examples independently of brand and mode (419ms)
+  ✓   40 [chromium] › tests/browser/content.spec.mjs:205:1 › opt-in legacy CSS supplies tokens, controls and the consumer-owned mono font (177ms)
+  ✓   41 [chromium] › tests/browser/content.spec.mjs:223:1 › the real docs stage keeps Runtime code colors and the selected mono font (274ms)
+  ✓   42 [chromium] › tests/browser/datepicker-regression.spec.mjs:20:1 › clicking a calendar day drives day/month/year state and selected DOM state (537ms)
+  ✓   43 [chromium] › tests/browser/docs-foundations.spec.mjs:16:1 › Base preview embeds under its shipped headers while external embedding stays blocked (275ms)
+  ✓   44 [chromium] › tests/browser/docs-foundations.spec.mjs:40:1 › Foundations has four entry points with Base under Theming (282ms)
+  ✓   45 [chromium] › tests/browser/docs-foundations.spec.mjs:57:3 › Foundations architecture has working section navigation on desktop and mobile (252ms)
+  ✓   46 [chromium] › tests/browser/docs-foundations.spec.mjs:57:3 › Foundations accessibility has working section navigation on desktop and mobile (244ms)
+  ✓   47 [chromium] › tests/browser/docs-foundations.spec.mjs:57:3 › Foundations theming has working section navigation on desktop and mobile (252ms)
+  ✓   48 [chromium] › tests/browser/docs-foundations.spec.mjs:57:3 › Foundations content has working section navigation on desktop and mobile (240ms)
+  ✓   49 [chromium] › tests/browser/docs-foundations.spec.mjs:57:3 › Foundations internationalization has working section navigation on desktop and mobile (243ms)
+  ✓   50 [chromium] › tests/browser/docs-foundations.spec.mjs:57:3 › Foundations class-naming has working section navigation on desktop and mobile (245ms)
+  ✓   51 [chromium] › tests/browser/docs-foundations.spec.mjs:57:3 › Foundations design-tokens has working section navigation on desktop and mobile (241ms)
+  ✓   52 [chromium] › tests/browser/docs-foundations.spec.mjs:57:3 › Foundations base has working section navigation on desktop and mobile (278ms)
+  ✓   53 [chromium] › tests/browser/docs-navigation.spec.mjs:5:1 › mobile drawer contains focus and closes through each supported action (728ms)
+  ✓   54 [chromium] › tests/browser/docs-navigation.spec.mjs:37:1 › resize restores the same sidebar and desktop layout (481ms)
+  ✓   55 [chromium] › tests/browser/docs-navigation.spec.mjs:55:1 › without JavaScript mobile navigation remains available (186ms)
+  ✓   56 [chromium] › tests/browser/docs-navigation.spec.mjs:65:1 › page jump navigation stacks below mobile breadcrumbs and beside desktop content (276ms)
+  ✓   57 [chromium] › tests/browser/docs-overviews.spec.mjs:4:3 › patterns overview uses the shared grid with inert previews and responsive cards (495ms)
+  ✓   58 [chromium] › tests/browser/docs-overviews.spec.mjs:26:5 › patterns overview renders all card surfaces and text in both schemes for a (663ms)
+  ✓   59 [chromium] › tests/browser/docs-overviews.spec.mjs:26:5 › patterns overview renders all card surfaces and text in both schemes for b (849ms)
+  ✓   60 [chromium] › tests/browser/docs-overviews.spec.mjs:26:5 › patterns overview renders all card surfaces and text in both schemes for c (722ms)
+  ✓   61 [chromium] › tests/browser/docs-overviews.spec.mjs:4:3 › components overview uses the shared grid with inert previews and responsive cards (265ms)
+  ✓   62 [chromium] › tests/browser/docs-overviews.spec.mjs:26:5 › components overview renders all card surfaces and text in both schemes for a (336ms)
+  ✓   63 [chromium] › tests/browser/docs-overviews.spec.mjs:26:5 › components overview renders all card surfaces and text in both schemes for b (349ms)
+  ✓   64 [chromium] › tests/browser/docs-overviews.spec.mjs:26:5 › components overview renders all card surfaces and text in both schemes for c (352ms)
+  ✓   65 [chromium] › tests/browser/docs-overviews.spec.mjs:4:3 › examples overview uses the shared grid with inert previews and responsive cards (266ms)
+  ✓   66 [chromium] › tests/browser/docs-overviews.spec.mjs:26:5 › examples overview renders all card surfaces and text in both schemes for a (452ms)
+  ✓   67 [chromium] › tests/browser/docs-overviews.spec.mjs:26:5 › examples overview renders all card surfaces and text in both schemes for b (508ms)
+  ✓   68 [chromium] › tests/browser/docs-overviews.spec.mjs:26:5 › examples overview renders all card surfaces and text in both schemes for c (544ms)
+  ✓   69 [chromium] › tests/browser/docs-overviews.spec.mjs:58:1 › UI Foundations search includes tokens, patterns, components, examples and guides (397ms)
+  ✓   70 [chromium] › tests/browser/docs-token-preview-scope.spec.mjs:13:1 › color brand selection keeps the docs shell stable and shows each brand's actual swatches (653ms)
+  ✓   71 [chromium] › tests/browser/docs-token-preview-scope.spec.mjs:29:1 › typeface brand selection shows only the selected families without changing other sections (404ms)
+  ✓   72 [chromium] › tests/browser/docs-token-preview-scope.spec.mjs:48:1 › Examples overview uses linked preview cards without nested interactive controls (263ms)
+  ✓   73 [chromium] › tests/browser/docs-token-preview-scope.spec.mjs:64:3 › Examples cards follow both schemes inside Brand A without changing the docs (411ms)
+  ✓   74 [chromium] › tests/browser/docs-token-preview-scope.spec.mjs:64:3 › Examples cards follow both schemes inside Brand B without changing the docs (453ms)
+  ✓   75 [chromium] › tests/browser/docs-token-preview-scope.spec.mjs:64:3 › Examples cards follow both schemes inside Brand C without changing the docs (424ms)
+  ✓   76 [chromium] › tests/browser/docs-token-preview-scope.spec.mjs:98:1 › shared preview URL survives reload, wins over storage and preserves unrelated query/hash state (560ms)
+  ✓   77 [chromium] › tests/browser/docs-token-preview-scope.spec.mjs:120:1 › URL preview preferences work when local storage is unavailable and reject invalid context values (407ms)
+  ✓   78 [chromium] › tests/browser/font-loading.spec.mjs:8:5 › consumer-loaded docs fonts and selected families (light) (198ms)
+  ✓   79 [chromium] › tests/browser/font-loading.spec.mjs:8:5 › consumer-loaded docs fonts and Basic fallbacks (light) (197ms)
+  ✓   80 [chromium] › tests/browser/font-loading.spec.mjs:8:5 › consumer-loaded docs fonts and selected families (dark) (194ms)
+  ✓   81 [chromium] › tests/browser/font-loading.spec.mjs:8:5 › consumer-loaded docs fonts and Basic fallbacks (dark) (198ms)
+  ✓   82 [chromium] › tests/browser/font-loading.spec.mjs:43:1 › Runtime CSS alone makes no font requests (84ms)
+  ✓   83 [chromium] › tests/browser/illustrated-message-contrast.spec.mjs:8:1 › Illustrated Message text meets contrast in docs and the actual playground (3.3s)
+  ✓   84 [chromium] › tests/browser/input-attribute-safety.spec.mjs:21:1 › search input preserves a quote-breaking value without injecting attributes (219ms)
+  ✓   85 [chromium] › tests/browser/input-attribute-safety.spec.mjs:31:1 › dynamic attributes and host id stay literal for HTML and ampersand strings (214ms)
+  ✓   86 [chromium] › tests/browser/input-attribute-safety.spec.mjs:53:1 › type, min, max and step values stay literal without extra attributes (197ms)
+  ✓   87 [chromium] › tests/browser/input-attribute-safety.spec.mjs:68:1 › attribute updates after mount re-render literally (210ms)
+  ✓   88 [chromium] › tests/browser/input-attribute-safety.spec.mjs:86:1 › disabled and readonly states render and toggle (218ms)
+  ✓   89 [chromium] › tests/browser/input-attribute-safety.spec.mjs:99:1 › number and password controls still render (290ms)
+  ✓   90 [chromium] › tests/browser/page-sections.spec.mjs:3:1 › every page type has a full-width hero on an unpainted page canvas (1.3s)
+  ✓   91 [chromium] › tests/browser/page-sections.spec.mjs:22:1 › pattern preview and introduction stay above the Anatomy section divider (494ms)
+  ✓   92 [chromium] › tests/browser/page-sections.spec.mjs:38:1 › Tooltip preview belongs to the hero while Options starts the content section (191ms)
+  ✓   93 [chromium] › tests/browser/page-sections.spec.mjs:47:1 › Calendar keeps only its preview in the hero and starts its content at Usage (264ms)
+  ✓   94 [chromium] › tests/browser/playground-branding.spec.mjs:3:1 › Meter and Illustrated Message keep selected brand colors after control updates (806ms)
+  ✓   95 [chromium] › tests/browser/playground-branding.spec.mjs:19:1 › selected Tabs follow Solid Button branding in light and Outline Button branding in dark (4.4s)
+  ✓   96 [chromium] › tests/browser/playground-branding.spec.mjs:75:1 › Accordion hover follows each brand and opening items preserves block width (2.6s)
+  ✓   97 [chromium] › tests/browser/preview-scale-switch.spec.mjs:4:3 › status-light docs expose isolated, keyboard-operable scale next to the theme switch (461ms)
+  ✓   98 [chromium] › tests/browser/preview-scale-switch.spec.mjs:32:3 › status-light playground scale switch synchronizes URL, examples, local size and reset (407ms)
+  ✓   99 [chromium] › tests/browser/preview-scale-switch.spec.mjs:4:3 › meter docs expose isolated, keyboard-operable scale next to the theme switch (455ms)
+  ✓  100 [chromium] › tests/browser/preview-scale-switch.spec.mjs:32:3 › meter playground scale switch synchronizes URL, examples, local size and reset (400ms)
+  ✓  101 [chromium] › tests/browser/preview-scale-switch.spec.mjs:4:3 › progress-bar docs expose isolated, keyboard-operable scale next to the theme switch (522ms)
+  ✓  102 [chromium] › tests/browser/preview-scale-switch.spec.mjs:32:3 › progress-bar playground scale switch synchronizes URL, examples, local size and reset (409ms)
+  ✓  103 [chromium] › tests/browser/progress-circle-safety.spec.mjs:4:1 › ProgressCircle treats labels as text when created and updated (147ms)
+  ✓  104 [chromium] › tests/browser/progress-circle-safety.spec.mjs:23:1 › ProgressCircle macro escapes labels and normalizes numeric values (125ms)
+  ✓  105 [chromium] › tests/browser/progress-motion.spec.mjs:3:1 › Reduced motion documentation example stays static without disabling the normal example (502ms)
+  ✓  106 [chromium] › tests/browser/simple-indicators.spec.mjs:12:1 › StatusLight preserves text across updates, label overrides and reconnects (170ms)
+  ✓  107 [chromium] › tests/browser/simple-indicators.spec.mjs:29:1 › Meter exposes the same bounded value as its visual fill and custom spoken measurement (166ms)
+  ✓  108 [chromium] › tests/browser/simple-indicators.spec.mjs:44:1 › ProgressBar handles zero, boundaries, invalid values and changing modes without fabricated percentages (272ms)
+  ✓  109 [chromium] › tests/browser/simple-indicators.spec.mjs:70:1 › all three playgrounds wire controls into the actual exported elements (728ms)
+  ✓  110 [chromium] › tests/browser/simple-indicators.spec.mjs:92:1 › indicator text, dots and fills resolve with sufficient contrast in all six appearance contexts (225ms)
+  ✓  111 [chromium] › tests/browser/tabs-color-projection.spec.mjs:7:3 › Tabs selected colors retain the approved baseline (a/light) (200ms)
+  ✓  112 [chromium] › tests/browser/tabs-color-projection.spec.mjs:7:3 › Tabs selected colors retain the approved baseline (a/dark) (196ms)
+  ✓  113 [chromium] › tests/browser/tabs-color-projection.spec.mjs:7:3 › Tabs selected colors retain the approved baseline (b/light) (214ms)
+  ✓  114 [chromium] › tests/browser/tabs-color-projection.spec.mjs:7:3 › Tabs selected colors retain the approved baseline (b/dark) (200ms)
+  ✓  115 [chromium] › tests/browser/tabs-color-projection.spec.mjs:7:3 › Tabs selected colors retain the approved baseline (c/light) (205ms)
+  ✓  116 [chromium] › tests/browser/tabs-color-projection.spec.mjs:7:3 › Tabs selected colors retain the approved baseline (c/dark) (197ms)
+  ✓  117 [chromium] › tests/browser/tabs-followups.spec.mjs:7:3 › Tabs horizontal keyboard activation, accessible names and disabled skipping (203ms)
+  ✓  118 [chromium] › tests/browser/tabs-followups.spec.mjs:7:3 › Tabs vertical keyboard activation, accessible names and disabled skipping (204ms)
+  ✓  119 [chromium] › tests/browser/tabs-followups.spec.mjs:46:1 › Tabs inherit S/M/L from containers with nested replacement and no DOM rebuild (460ms)
+  ✓  120 [chromium] › tests/browser/tabs-followups.spec.mjs:80:1 › Tabs playground works at narrow widths and generated examples retain scale and orientation (732ms)
+  ✓  121 [chromium] › tests/browser/tabs-followups.spec.mjs:118:1 › Nested tab events do not change the outer selection (203ms)
+  ✓  122 [chromium] › tests/browser/tabs-state.spec.mjs:23:1 › TabList attribute updates preserve structure, focus and vertical navigation (181ms)
+  ✓  123 [chromium] › tests/browser/tabs-state.spec.mjs:46:1 › Panel switching retains live input state, DOM identity and event listeners (289ms)
+  ✓  124 [chromium] › tests/browser/tabs-state.spec.mjs:64:1 › Tab attributes update the same button and horizontal navigation skips disabled tabs (188ms)
+  ✓  125 [chromium] › tests/browser/token-contrast.spec.mjs:22:5 › Button contrast: a / light, all enabled variants and states (85ms)
+  ✓  126 [chromium] › tests/browser/token-contrast.spec.mjs:22:5 › Button contrast: a / dark, all enabled variants and states (74ms)
+  ✓  127 [chromium] › tests/browser/token-contrast.spec.mjs:22:5 › Button contrast: b / light, all enabled variants and states (67ms)
+  ✓  128 [chromium] › tests/browser/token-contrast.spec.mjs:22:5 › Button contrast: b / dark, all enabled variants and states (68ms)
+  ✓  129 [chromium] › tests/browser/token-contrast.spec.mjs:22:5 › Button contrast: c / light, all enabled variants and states (64ms)
+  ✓  130 [chromium] › tests/browser/token-contrast.spec.mjs:22:5 › Button contrast: c / dark, all enabled variants and states (72ms)
+
+  130 passed (52.8s)
+
+> ui-foundations@1.2.0 test:a11y:only
+> node scripts/accessibility-evidence.mjs
+
+
+Running 12 tests using 1 worker
+
+  ✓   1 [chromium] › tests/browser/accessibility/button.spec.mjs:8:3 › button.name (242ms)
+  ✓   2 [chromium] › tests/browser/accessibility/button.spec.mjs:8:3 › button.disabled (238ms)
+  ✓   3 [chromium] › tests/browser/accessibility/button.spec.mjs:8:3 › button.keyboard (567ms)
+  ✓   4 [chromium] › tests/browser/accessibility/button.spec.mjs:8:3 › button.inert (844ms)
+  ✓   5 [chromium] › tests/browser/accessibility/button.spec.mjs:8:3 › button.axe (684ms)
+  ✓   6 [chromium] › tests/browser/accessibility/checkbox.spec.mjs:8:3 › checkbox.name (201ms)
+  ✓   7 [chromium] › tests/browser/accessibility/checkbox.spec.mjs:8:3 › checkbox.checked (334ms)
+  ✓   8 [chromium] › tests/browser/accessibility/checkbox.spec.mjs:8:3 › checkbox.mixed-disabled (409ms)
+  ✓   9 [chromium] › tests/browser/accessibility/checkbox.spec.mjs:8:3 › checkbox.keyboard (654ms)
+  ✓  10 [chromium] › tests/browser/accessibility/checkbox.spec.mjs:8:3 › checkbox.inert (936ms)
+  ✓  11 [chromium] › tests/browser/accessibility/checkbox.spec.mjs:8:3 › checkbox.axe (1.2s)
+  ✓  12 [chromium] › tests/browser/accessibility/negative-controls.spec.mjs:5:1 › negative controls detect missing name/role and axe violations (832ms)
+
+  12 passed (8.3s)
+[WebServer] (node:74039) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:74040) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+> ui-foundations@1.2.0 docs:build
+> eleventy
+
+[11ty] Writing ./_site/base/preview/index.html from ./site/base-preview.njk
+[11ty] Writing ./_site/llms.txt from ./site/llms.njk
+[11ty] Writing ./_site/robots.txt from ./site/robots.njk
+[11ty] Writing ./_site/site.webmanifest from ./site/site.webmanifest.njk
+[11ty] Writing ./_site/sitemap.xml from ./site/sitemap.njk
+[11ty] Writing ./_site/assets/fonts/brand/README/index.html from ./site/assets/fonts/brand/README.md (njk)
+[11ty] Writing ./_site/base/index.html from ./site/base.md (njk)
+[11ty] Writing ./_site/getting-started/index.html from ./site/getting-started.md (njk)
+[11ty] Writing ./_site/impressum/index.html from ./site/impressum.md (njk)
+[11ty] Writing ./_site/index.html from ./site/index.md (njk)
+[11ty] Writing ./_site/license/index.html from ./site/license.md (njk)
+[11ty] Writing ./_site/release-notes/index.html from ./site/release-notes.md (njk)
+[11ty] Writing ./_site/components/date-picker-playground/index.html from ./site/components/date-picker-playground.md (njk)
+[11ty] Writing ./_site/components/date-picker/index.html from ./site/components/date-picker.md (njk)
+[11ty] Writing ./_site/components/dialog-playground/index.html from ./site/components/dialog-playground.md (njk)
+[11ty] Writing ./_site/components/dialog/index.html from ./site/components/dialog.md (njk)
+[11ty] Writing ./_site/examples/login-form/index.html from ./site/examples/login-form.md (njk)
+[11ty] Writing ./_site/examples/pricing/index.html from ./site/examples/pricing.md (njk)
+[11ty] Writing ./_site/foundations/accessibility/index.html from ./site/foundations/accessibility.md (njk)
+[11ty] Writing ./_site/foundations/architecture/index.html from ./site/foundations/architecture.md (njk)
+[11ty] Writing ./_site/foundations/design-tokens/all/index.html from ./site/foundations/all-tokens.md (njk)
+[11ty] Writing ./_site/foundations/class-naming/index.html from ./site/foundations/class-naming.md (njk)
+[11ty] Writing ./_site/foundations/content/index.html from ./site/foundations/content.md (njk)
+[11ty] Writing ./_site/foundations/design-tokens/index.html from ./site/foundations/design-tokens.md (njk)
+[11ty] Writing ./_site/foundations/index.html from ./site/foundations/index.md (njk)
+[11ty] Writing ./_site/foundations/internationalization/index.html from ./site/foundations/internationalization.md (njk)
+[11ty] Writing ./_site/foundations/theming/index.html from ./site/foundations/theming.md (njk)
+[11ty] Writing ./_site/primitives/color/index.html from ./site/primitives/color-tokens.md (njk)
+[11ty] Writing ./_site/primitives/index.html from ./site/primitives/index.md (njk)
+[11ty] Writing ./_site/primitives/typography/index.html from ./site/primitives/typography-tokens.md (njk)
+[11ty] Writing ./_site/patterns/accordion-playground/index.html from ./site/patterns/accordion-playground.md (njk)
+[11ty] Writing ./_site/patterns/accordion/index.html from ./site/patterns/accordion.md (njk)
+[11ty] Writing ./_site/patterns/avatar-playground/index.html from ./site/patterns/avatar-playground.md (njk)
+[11ty] Writing ./_site/patterns/avatar/index.html from ./site/patterns/avatar.md (njk)
+[11ty] Writing ./_site/patterns/badge-playground/index.html from ./site/patterns/badge-playground.md (njk)
+[11ty] Writing ./_site/patterns/badge/index.html from ./site/patterns/badge.md (njk)
+[11ty] Writing ./_site/patterns/button-group-playground/index.html from ./site/patterns/button-group-playground.md (njk)
+[11ty] Writing ./_site/patterns/button-playground/index.html from ./site/patterns/button-playground.md (njk)
+[11ty] Writing ./_site/patterns/button/index.html from ./site/patterns/button.md (njk)
+[11ty] Writing ./_site/patterns/calendar-playground/index.html from ./site/patterns/calendar-playground.md (njk)
+[11ty] Writing ./_site/patterns/calendar/index.html from ./site/patterns/calendar.md (njk)
+[11ty] Writing ./_site/patterns/checkbox-playground/index.html from ./site/patterns/checkbox-playground.md (njk)
+[11ty] Writing ./_site/patterns/checkbox/index.html from ./site/patterns/checkbox.md (njk)
+[11ty] Writing ./_site/patterns/content/index.html from ./site/patterns/content.md (njk)
+[11ty] Writing ./_site/patterns/divider-playground/index.html from ./site/patterns/divider-playground.md (njk)
+[11ty] Writing ./_site/patterns/divider/index.html from ./site/patterns/divider.md (njk)
+[11ty] Writing ./_site/patterns/form-playground/index.html from ./site/patterns/form-playground.md (njk)
+[11ty] Writing ./_site/patterns/form/index.html from ./site/patterns/form.md (njk)
+[11ty] Writing ./_site/patterns/icon-playground/index.html from ./site/patterns/icon-playground.md (njk)
+[11ty] Writing ./_site/patterns/icon/index.html from ./site/patterns/icon.md (njk)
+[11ty] Writing ./_site/patterns/illustrated-message-playground/index.html from ./site/patterns/illustrated-message-playground.md (njk)
+[11ty] Writing ./_site/patterns/illustrated-message/index.html from ./site/patterns/illustrated-message.md (njk)
+[11ty] Writing ./_site/patterns/inline-alert-playground/index.html from ./site/patterns/inline-alert-playground.md (njk)
+[11ty] Writing ./_site/patterns/inline-alert/index.html from ./site/patterns/inline-alert.md (njk)
+[11ty] Writing ./_site/patterns/input-playground/index.html from ./site/patterns/input-playground.md (njk)
+[11ty] Writing ./_site/patterns/input/index.html from ./site/patterns/input.md (njk)
+[11ty] Writing ./_site/patterns/label-playground/index.html from ./site/patterns/label-playground.md (njk)
+[11ty] Writing ./_site/patterns/label/index.html from ./site/patterns/label.md (njk)
+[11ty] Writing ./_site/patterns/link-playground/index.html from ./site/patterns/link-playground.md (njk)
+[11ty] Writing ./_site/patterns/link/index.html from ./site/patterns/link.md (njk)
+[11ty] Writing ./_site/patterns/meter-playground/index.html from ./site/patterns/meter-playground.md (njk)
+[11ty] Writing ./_site/patterns/meter/index.html from ./site/patterns/meter.md (njk)
+[11ty] Writing ./_site/patterns/progress-bar-playground/index.html from ./site/patterns/progress-bar-playground.md (njk)
+[11ty] Writing ./_site/patterns/progress-bar/index.html from ./site/patterns/progress-bar.md (njk)
+[11ty] Writing ./_site/patterns/progress-circle-playground/index.html from ./site/patterns/progress-circle-playground.md (njk)
+[11ty] Writing ./_site/patterns/progress-circle/index.html from ./site/patterns/progress-circle.md (njk)
+[11ty] Writing ./_site/patterns/radio-playground/index.html from ./site/patterns/radio-playground.md (njk)
+[11ty] Writing ./_site/patterns/radio/index.html from ./site/patterns/radio.md (njk)
+[11ty] Writing ./_site/patterns/select-playground/index.html from ./site/patterns/select-playground.md (njk)
+[11ty] Writing ./_site/patterns/select/index.html from ./site/patterns/select.md (njk)
+[11ty] Writing ./_site/patterns/status-light-playground/index.html from ./site/patterns/status-light-playground.md (njk)
+[11ty] Writing ./_site/patterns/status-light/index.html from ./site/patterns/status-light.md (njk)
+[11ty] Writing ./_site/patterns/switch-playground/index.html from ./site/patterns/switch-playground.md (njk)
+[11ty] Writing ./_site/patterns/switch/index.html from ./site/patterns/switch.md (njk)
+[11ty] Writing ./_site/patterns/table-playground/index.html from ./site/patterns/table-playground.md (njk)
+[11ty] Writing ./_site/patterns/table/index.html from ./site/patterns/table.md (njk)
+[11ty] Writing ./_site/patterns/tabs-playground/index.html from ./site/patterns/tabs-playground.md (njk)
+[11ty] Writing ./_site/patterns/tabs/index.html from ./site/patterns/tabs.md (njk)
+[11ty] Writing ./_site/patterns/textarea-playground/index.html from ./site/patterns/textarea-playground.md (njk)
+[11ty] Writing ./_site/patterns/textarea/index.html from ./site/patterns/textarea.md (njk)
+[11ty] Writing ./_site/patterns/tooltip-playground/index.html from ./site/patterns/tooltip-playground.md (njk)
+[11ty] Writing ./_site/patterns/tooltip/index.html from ./site/patterns/tooltip.md (njk)
+[11ty] Writing ./_site/components/index.html from ./site/components/index.md (njk)
+[11ty] Writing ./_site/examples/index.html from ./site/examples/index.md (njk)
+[11ty] Writing ./_site/patterns/index.html from ./site/patterns/index.md (njk)
+[11ty] Copied 701 Wrote 85 files in 0.96 seconds (v3.1.6)
+[11ty] Benchmark    404ms  42%     1× (Data) `./site/_data/accessibilityEvidence.js`
