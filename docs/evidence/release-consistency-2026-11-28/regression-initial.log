@@ -1,0 +1,58 @@
+TAP version 13
+# v1.0.0: Git e7478a616998d9fa862f53b1d980a0be087a6953, public npm gitHead, lockfile and GitHub notes consistent (none)
+# v1.0.0: Git e7478a616998d9fa862f53b1d980a0be087a6953, public npm gitHead, lockfile and GitHub notes consistent (none)
+# v1.1.0: Git 506807d037183154b420bd9f3f90a3e95a1b6d38, public npm gitHead, lockfile and GitHub notes consistent (fill-notes)
+# v1.2.0: Git 02641e873bb5d6b37bcffdfe68f589a0956a0443, public npm gitHead, lockfile and GitHub notes consistent (create)
+# v1.0.0: Git e7478a616998d9fa862f53b1d980a0be087a6953, public npm gitHead, lockfile and GitHub notes consistent (none)
+# v1.1.0: Git 506807d037183154b420bd9f3f90a3e95a1b6d38, public npm gitHead, lockfile and GitHub notes consistent (none)
+# v1.2.0: Git 02641e873bb5d6b37bcffdfe68f589a0956a0443, public npm gitHead, lockfile and GitHub notes consistent (none)
+# v1.0.0: Git e7478a616998d9fa862f53b1d980a0be087a6953, public npm gitHead, lockfile and GitHub notes consistent (none)
+# v1.1.0: Git 506807d037183154b420bd9f3f90a3e95a1b6d38, public npm gitHead, lockfile and GitHub notes consistent (none)
+# v1.2.0: Git 02641e873bb5d6b37bcffdfe68f589a0956a0443, public npm gitHead, lockfile and GitHub notes consistent (none)
+# v1.0.0: Git e7478a616998d9fa862f53b1d980a0be087a6953, public npm gitHead, lockfile and GitHub notes consistent (none)
+# v1.1.0: Git 506807d037183154b420bd9f3f90a3e95a1b6d38, public npm gitHead, lockfile and GitHub notes consistent (fill-notes)
+# v1.2.0: Git 02641e873bb5d6b37bcffdfe68f589a0956a0443, public npm gitHead, lockfile and GitHub notes consistent (create)
+# Subtest: notes are bounded to the tagged section; duplicates and empty sections fail
+ok 1 - notes are bounded to the tagged section; duplicates and empty sections fail
+  ---
+  duration_ms: 0.913208
+  ...
+# Subtest: all package and lock identities and public npm commit must agree
+ok 2 - all package and lock identities and public npm commit must agree
+  ---
+  duration_ms: 0.823959
+  ...
+# Subtest: existing notes are preserved; drafts and conflicting notes need manual review
+ok 3 - existing notes are preserved; drafts and conflicting notes need manual review
+  ---
+  duration_ms: 0.097792
+  ...
+# Subtest: audit fails without mutations; finalize repairs notes and missing release, then is idempotent
+ok 4 - audit fails without mutations; finalize repairs notes and missing release, then is idempotent
+  ---
+  duration_ms: 1392.629208
+  ...
+# Subtest: unpublished or wrong-commit npm versions cannot create GitHub Releases
+ok 5 - unpublished or wrong-commit npm versions cannot create GitHub Releases
+  ---
+  duration_ms: 445.807458
+  ...
+# Subtest: network failures and incorrect dist-tags fail closed
+ok 6 - network failures and incorrect dist-tags fail closed
+  ---
+  duration_ms: 392.060375
+  ...
+# Subtest: workflow reuses staging, separates public finalization, and never publishes locally
+ok 7 - workflow reuses staging, separates public finalization, and never publishes locally
+  ---
+  duration_ms: 1.214917
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2317.134167

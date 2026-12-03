@@ -15,6 +15,17 @@ function sanitizeIconName(name) {
   return name;
 }
 
+function sanitizeHref(value) {
+  if (!value) return "";
+  if (!/^(?:https?:|mailto:|tel:|\/|#)/.test(value)) return "#";
+  try {
+    const url = new URL(value, document.baseURI);
+    return ["http:", "https:", "mailto:", "tel:"].includes(url.protocol) ? value : "#";
+  } catch {
+    return "#";
+  }
+}
+
 /**
  * <uif-inline-alert variant="info" title="Heads up" description="Something to know."></uif-inline-alert>
  * <uif-inline-alert variant="negative" title="Error" dismissible></uif-inline-alert>
@@ -45,7 +56,7 @@ class UIInlineAlert extends UIElement {
 
     const actionLabel = this.getAttr("action-label");
     const requestedHref = this.getAttr("action-href");
-    const actionHref = /^(?:https?:|mailto:|tel:|\/|#)/.test(requestedHref) ? requestedHref : "#";
+    const actionHref = sanitizeHref(requestedHref);
     const actionHtml = actionLabel
       ? `<div class="uif-inline-alert-action">${requestedHref ? '<a class="uif-button outline"></a>' : '<button type="button" class="uif-button outline"></button>'}</div>`
       : "";
