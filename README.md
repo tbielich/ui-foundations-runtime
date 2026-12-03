@@ -13,10 +13,10 @@
 
 # UI Foundations
 
-Keep Figma and code in sync by default — with tokens, not guesswork.
+Keep design and code in sync by default — with tokens, not guesswork.
 
 - **Token-first Brand styles** — values follow the token model; the optional native Base entry shares Brand A sizing with system Sans Serif and native control visuals
-- **Figma-aligned implementation** — Figma variables map to code through documented token layers and stable IDs
+- **Design- and code-aligned implementation** — documented token layers and stable mappings connect design and code. Figma is the existing supported design-tool integration.
 - **Agent-ready workflows** — structured docs that give AI agents deterministic context
 - **Reproducible pipeline** — same input, same output, validated by CI on every change
 
@@ -441,11 +441,23 @@ CSS pattern, Nunjucks macro, Web Component, docs page, playground, Code Connect.
 
 ## Release
 
+Prepare version and changelog changes on a feature branch and merge them through
+review. Create the approved tag at that merged release commit without moving any
+existing tag. The existing `publish.yml` workflow runs release checks and stages
+the package; a maintainer must approve the npm stage before it becomes public.
+Do not run local `npm publish`.
+
 ```bash
-npm run release:patch   # or release:minor / release:major
-npm run release:push
-npm run release:publish
+npm run release:consistency                         # read-only public audit
+# After npm approval, finalize immediately (also runs daily):
+gh workflow run publish.yml --ref main -f operation=finalize
 ```
+
+Finalization verifies the tag, tagged manifest/lockfile/changelog and public npm
+`gitHead`, then creates the GitHub Release with those changelog notes. Reruns
+preserve existing notes and tags. See
+[release tracking](docs/releases/v1/release-readiness.md#release-consistency)
+for staging, diagnostics and historical gaps.
 
 ---
 
