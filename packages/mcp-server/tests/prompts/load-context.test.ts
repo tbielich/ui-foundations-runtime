@@ -28,7 +28,7 @@ describe('loadContextHandler', () => {
       components: { path: 'docs/components/', purpose: 'Component docs' },
       agentic: { path: 'docs/agentic/', purpose: 'Agent workflows' },
       validation: { path: 'docs/validation/', purpose: 'Validation metadata' },
-      steering: { path: '.kiro/steering/', purpose: 'Design principles and rules' },
+      steering: { path: 'docs/patterns/rules/', purpose: 'Provider-neutral pattern rules' },
     },
     tokenSources: {
       figmaExports: 'figma/exports/*.tokens.json',
@@ -81,7 +81,7 @@ describe('loadContextHandler', () => {
     assert.ok(text.includes('docs/components/'), 'Should include components directory');
     assert.ok(text.includes('docs/patterns/'), 'Should include patterns directory');
     assert.ok(text.includes('docs/agentic/'), 'Should include agentic directory');
-    assert.ok(text.includes('.kiro/steering/'), 'Should include steering directory');
+    assert.ok(text.includes('docs/patterns/rules/'), 'Should include steering directory');
     // Should NOT include validation for implementation
     assert.ok(!text.includes('docs/validation/'), 'Should not include validation directory');
   });
@@ -93,7 +93,7 @@ describe('loadContextHandler', () => {
     assert.ok(text.includes('docs/foundations/'), 'Should include foundations');
     assert.ok(text.includes('docs/validation/'), 'Should include validation');
     assert.ok(text.includes('docs/agentic/'), 'Should include agentic');
-    assert.ok(text.includes('.kiro/steering/'), 'Should include steering');
+    assert.ok(text.includes('docs/patterns/rules/'), 'Should include steering');
     // Should NOT include components for audit
     assert.ok(!text.includes('docs/components/'), 'Should not include components');
   });
@@ -117,7 +117,7 @@ describe('loadContextHandler', () => {
     assert.ok(text.includes('docs/principles/'), 'Should include principles');
     assert.ok(text.includes('docs/patterns/'), 'Should include patterns');
     assert.ok(text.includes('docs/components/'), 'Should include components');
-    assert.ok(text.includes('.kiro/steering/'), 'Should include steering');
+    assert.ok(text.includes('docs/patterns/rules/'), 'Should include steering');
   });
 
   it('includes the task type in the response', async () => {

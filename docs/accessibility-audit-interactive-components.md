@@ -18,11 +18,11 @@ format before broad component remediation.
 
 ## Primary deliverable
 
-Use the reusable skill document:
+Use the local audit workflow and reporting contract:
 
 - `docs/agentic/skills/component-accessibility-audit.md`
 
-This skill defines:
+This workflow defines:
 
 - required governance references
 - repeatable audit workflow
@@ -30,18 +30,18 @@ This skill defines:
 - standardized findings template
 - minimal-fix strategy
 - manual screen reader validation requirements
-- example single-component audit prompt
+- optional reference to the reusable Vault accessibility methodology
 
 ## Principle vs practice boundary
 
 - Principles: `docs/principles/accessibility.md`
-- Practice workflow: this page and the audit skill
+- Practice workflow: this page and the local audit workflow
 
 ## Follow-up plan
 
 After this workflow-first PR, create small component-specific PRs that:
 
-1. run the skill for one component,
+1. run the existing checks for one component,
 2. publish findings using the standard template,
 3. apply minimal scoped fixes,
 4. add or adjust tests and docs for that component only.

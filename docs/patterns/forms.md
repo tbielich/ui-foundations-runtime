@@ -7,7 +7,7 @@ help text, errors, and action ordering.
 
 ## Canonical rules
 
-- `.kiro/steering/pattern-rules/forms.md`
+- `docs/patterns/rules/forms.md`
 - `docs/foundations/foundation-009-component-boundaries-and-utility.md`
 - `docs/agentic/assistant-behavior-rules.md`
 

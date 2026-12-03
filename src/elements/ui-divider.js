@@ -17,15 +17,13 @@ class UIDivider extends UIElement {
     const orientation = this.getAttr("orientation", "horizontal");
     const variant = this.getAttr("variant");
 
-    const classes = ["uif-divider"];
-    if (variant) classes.push(variant);
-
-    const attrs = [`class="${classes.join(" ")}"`];
+    const divider = document.createElement("hr");
+    divider.className = "uif-divider";
+    if (variant === "subtle") divider.classList.add("subtle");
     if (orientation === "vertical") {
-      attrs.push('aria-orientation="vertical"');
+      divider.setAttribute("aria-orientation", "vertical");
     }
-
-    this.innerHTML = `<hr ${attrs.join(" ")} />`;
+    this.replaceChildren(divider);
   }
 }
 

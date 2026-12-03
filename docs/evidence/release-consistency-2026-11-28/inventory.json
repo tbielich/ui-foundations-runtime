@@ -1,0 +1,509 @@
+{
+  "observedAt": "2026-11-28T22:16:08.161593+00:00",
+  "source": "02641e873bb5d6b37bcffdfe68f589a0956a0443",
+  "registry": "https://registry.npmjs.org/ui-foundations",
+  "distTags": {
+    "latest": "1.2.0"
+  },
+  "versions": [
+    {
+      "version": "0.1.0",
+      "tagCommit": null,
+      "npmGitHead": "a66cf88a16bd714fe72b6a63cb8c3985fc955c77",
+      "npmPublishedAt": "2026-03-04T21:04:45.426Z",
+      "npmDist": {
+        "shasum": "de77ae57d8a4c7e94e40fe0263ed660f93f8bd0b",
+        "tarball": "https://registry.npmjs.org/ui-foundations/-/ui-foundations-0.1.0.tgz",
+        "fileCount": 342,
+        "integrity": "sha512-UN/Apka8uTDfxvtpwVOiCHvAoy1PojjTajbIALRVX0tMsEq/TrPlf9RRGOt9iqvYz5ZRO0NZD60Uc629M+v7UQ==",
+        "signatures": [
+          {
+            "sig": "MEUCIA6xF1o7oCN/k+xslg6I8IDoUJFO7wZjNg+0h4JLsbxcAiEAqHTRkDCVB428GT67UK+I+wfgJJXb2pmVPxG8OdfDmqY=",
+            "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+          }
+        ],
+        "unpackedSize": 532775
+      },
+      "githubRelease": null,
+      "taggedMetadata": {}
+    },
+    {
+      "version": "0.1.1",
+      "tagCommit": "ccc7df492e642d1e69605baa6c4e6982ece611ee",
+      "npmGitHead": "ccc7df492e642d1e69605baa6c4e6982ece611ee",
+      "npmPublishedAt": "2026-03-04T21:34:36.210Z",
+      "npmDist": {
+        "shasum": "e5c8d8c96ab654e54a90f89aa1c306e2003a554c",
+        "tarball": "https://registry.npmjs.org/ui-foundations/-/ui-foundations-0.1.1.tgz",
+        "fileCount": 342,
+        "integrity": "sha512-QktNhVKb3x6xAEm19YCWmqkQvSULFtXFHiM67sKgV0d9JHYStUxd29rSvSXPLDxhUT1GomOFO4BbkVznOe80Uw==",
+        "signatures": [
+          {
+            "sig": "MEYCIQDPKB2pQgoCAQ/hZDTwF8yW5xfelUk7Sf5sH7ITvPXvZAIhAIUwHLyyHjaSky1oFF5GtwFYpecRrPmYg3/K27OR4/l+",
+            "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+          }
+        ],
+        "unpackedSize": 532991
+      },
+      "githubRelease": null,
+      "taggedMetadata": {
+        "package.json": {
+          "name": "ui-foundations",
+          "version": "0.1.1"
+        },
+        "package-lock.json": {
+          "name": "ui-foundations",
+          "version": "0.1.1",
+          "rootVersion": "0.1.1"
+        }
+      }
+    },
+    {
+      "version": "0.1.2",
+      "tagCommit": "3dba1ab2d595fe70c1c7d58cb83b35611eafda86",
+      "npmGitHead": "3dba1ab2d595fe70c1c7d58cb83b35611eafda86",
+      "npmPublishedAt": "2026-03-04T22:01:13.588Z",
+      "npmDist": {
+        "shasum": "52c4b6f0972fd3baf88bfd35a189d446bdaf8a07",
+        "tarball": "https://registry.npmjs.org/ui-foundations/-/ui-foundations-0.1.2.tgz",
+        "fileCount": 346,
+        "integrity": "sha512-bgWtYqFp/B9tNFxSjuPCE2nSuTFKQx81bs/D10Z6eGk16hDwJj1DNTTw3cxgrHsSt42VcJuPXHdPMXq8XBH9+Q==",
+        "signatures": [
+          {
+            "sig": "MEUCIQDLuea3tj08+jSk617JSdZa/Gfx/NlSBj9+Bvb/i9goygIgGx/DUm3aH7/qX4sho4vrfVGBW+ff1DJisPdenuP/mCU=",
+            "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+          }
+        ],
+        "unpackedSize": 537127
+      },
+      "githubRelease": null,
+      "taggedMetadata": {
+        "package.json": {
+          "name": "ui-foundations",
+          "version": "0.1.2"
+        },
+        "package-lock.json": {
+          "name": "ui-foundations",
+          "version": "0.1.2",
+          "rootVersion": "0.1.2"
+        }
+      }
+    },
+    {
+      "version": "0.2.0",
+      "tagCommit": "fe375a9e10996c075c5e2a369df1f2a0d68a0cb6",
+      "npmGitHead": null,
+      "npmPublishedAt": null,
+      "npmDist": null,
+      "githubRelease": null,
+      "taggedMetadata": {
+        "package.json": {
+          "name": "ui-foundations",
+          "version": "0.2.0"
+        },
+        "package-lock.json": {
+          "name": "ui-foundations",
+          "version": "0.2.0",
+          "rootVersion": "0.2.0"
+        }
+      }
+    },
+    {
+      "version": "0.3.0",
+      "tagCommit": "69b0dd6581c3f886e009e75951ad00b3b9f3f2fe",
+      "npmGitHead": "69b0dd6581c3f886e009e75951ad00b3b9f3f2fe",
+      "npmPublishedAt": "2026-03-31T20:38:18.454Z",
+      "npmDist": {
+        "shasum": "17b7f9c21b288b57b43bf4b9659cd9bf66b7ce6a",
+        "tarball": "https://registry.npmjs.org/ui-foundations/-/ui-foundations-0.3.0.tgz",
+        "fileCount": 352,
+        "integrity": "sha512-gs7UX7dbVbuMvYWB7mQrsL1C+PqGH3WZWO5mCZURupc2ozbNSTpI8u1vMRsyWHGfO3oTtvG6kzTfprOFfvBSxg==",
+        "signatures": [
+          {
+            "sig": "MEYCIQDW1jCMIneiLIOfw+5KdFq0sCkhbLRP/vFbiVtmjmlkKQIhALl3qBCAAI6SdiV/UToCWw7HxfC6LI+1e/+0HtwSHGi6",
+            "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+          }
+        ],
+        "unpackedSize": 553369
+      },
+      "githubRelease": null,
+      "taggedMetadata": {
+        "package.json": {
+          "name": "ui-foundations",
+          "version": "0.3.0"
+        },
+        "package-lock.json": {
+          "name": "ui-foundations",
+          "version": "0.3.0",
+          "rootVersion": "0.3.0"
+        }
+      }
+    },
+    {
+      "version": "0.3.1",
+      "tagCommit": null,
+      "npmGitHead": "69b0dd6581c3f886e009e75951ad00b3b9f3f2fe",
+      "npmPublishedAt": "2026-03-31T20:40:51.122Z",
+      "npmDist": {
+        "shasum": "112392fe89bcb66fe00bd81ec59110a4d2c39e34",
+        "tarball": "https://registry.npmjs.org/ui-foundations/-/ui-foundations-0.3.1.tgz",
+        "fileCount": 352,
+        "integrity": "sha512-wNEl6XCd6VH3UdjGwF3t/DF/OV56rh6fWYfZ4iuiiMj3+n/Mc0Wl8Icbh+OurWKaeBrpgMht5ShEYh/Af2o9vQ==",
+        "signatures": [
+          {
+            "sig": "MEUCIQDBOLf9iP+62JAqGYrTDRE+7GpXbZqCnTjHMopDiX/rWgIgf1U15kd59V9aiO5v3Lr4SLIaDcKMoiqIi8Jn2WCCjx8=",
+            "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+          }
+        ],
+        "unpackedSize": 553369
+      },
+      "githubRelease": null,
+      "taggedMetadata": {}
+    },
+    {
+      "version": "0.3.2",
+      "tagCommit": null,
+      "npmGitHead": "620f18afd376d6721c843f034fe3db8c44d495a6",
+      "npmPublishedAt": "2026-03-31T21:09:32.449Z",
+      "npmDist": {
+        "shasum": "8b2bc1757f983ef58ab16f2aae5428bc26bd2858",
+        "tarball": "https://registry.npmjs.org/ui-foundations/-/ui-foundations-0.3.2.tgz",
+        "fileCount": 352,
+        "integrity": "sha512-VxoFo6AzAUutgAUIeyMKd/KQTMu4vryY44gbgZRPObC2fljil7jAuuwNlIsnZAnbN7cQGuNB4lG/vW1KcERUKA==",
+        "signatures": [
+          {
+            "sig": "MEUCIQCwOUrzeEktbY1si2XJKZJY3IVcwylfZoHtY8eVuT9cEgIgQo/qqupVxWe7CxSCqDF669zl/XvvAzh0mMOxjeoF4AY=",
+            "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+          }
+        ],
+        "unpackedSize": 553335
+      },
+      "githubRelease": null,
+      "taggedMetadata": {}
+    },
+    {
+      "version": "0.4.0",
+      "tagCommit": "5913dbad71460612ff62011ca1189ac6ff0c7164",
+      "npmGitHead": null,
+      "npmPublishedAt": null,
+      "npmDist": null,
+      "githubRelease": null,
+      "taggedMetadata": {
+        "package.json": {
+          "name": "ui-foundations",
+          "version": "0.4.0"
+        },
+        "package-lock.json": {
+          "name": "ui-foundations",
+          "version": "0.4.0",
+          "rootVersion": "0.4.0"
+        }
+      }
+    },
+    {
+      "version": "0.4.1",
+      "tagCommit": "7585f353b61c96cf30b8014dd22f779eb7acfc65",
+      "npmGitHead": "7585f353b61c96cf30b8014dd22f779eb7acfc65",
+      "npmPublishedAt": "2026-04-28T12:02:08.276Z",
+      "npmDist": {
+        "shasum": "fea85aca70384cc85362444f1943ce2d3d8ad402",
+        "tarball": "https://registry.npmjs.org/ui-foundations/-/ui-foundations-0.4.1.tgz",
+        "fileCount": 359,
+        "integrity": "sha512-O9HWElKaatGPMS2TDK74iJ3qwI86ahNywVd9jACz152hMY5hgTMNyjTfTGTLAeeSoYWasOvKs5yDJUcH6APdvQ==",
+        "signatures": [
+          {
+            "sig": "MEYCIQDtUkdv42J+4PhtwUMDxCrk0TSaMeTt0fm6vxx8D9hy7QIhAIJp9Aej3yd9TVuTHTKGb08SqjXsOSbVG0TOMUwstbRM",
+            "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+          }
+        ],
+        "unpackedSize": 624642
+      },
+      "githubRelease": null,
+      "taggedMetadata": {
+        "package.json": {
+          "name": "ui-foundations",
+          "version": "0.4.1"
+        },
+        "package-lock.json": {
+          "name": "ui-foundations",
+          "version": "0.4.1",
+          "rootVersion": "0.4.1"
+        }
+      }
+    },
+    {
+      "version": "0.5.0",
+      "tagCommit": "527b84b5a54d0fad3cc8ecca217176500165cafd",
+      "npmGitHead": null,
+      "npmPublishedAt": null,
+      "npmDist": null,
+      "githubRelease": null,
+      "taggedMetadata": {
+        "package.json": {
+          "name": "ui-foundations",
+          "version": "0.5.0"
+        },
+        "package-lock.json": {
+          "name": "ui-foundations",
+          "version": "0.5.0",
+          "rootVersion": "0.5.0"
+        }
+      }
+    },
+    {
+      "version": "0.6.0",
+      "tagCommit": "bcca637ddeae264ba09d0462d13aad03b8384a20",
+      "npmGitHead": "bcca637ddeae264ba09d0462d13aad03b8384a20",
+      "npmPublishedAt": "2026-05-22T09:23:14.594Z",
+      "npmDist": {
+        "shasum": "ed56f4214b8cd56d891297a2d59169fea72cb3ec",
+        "tarball": "https://registry.npmjs.org/ui-foundations/-/ui-foundations-0.6.0.tgz",
+        "fileCount": 375,
+        "integrity": "sha512-4A8lYC3BKwQmBo7yfX9UqA2b3Sg/HO4b8BF1L2MLwEG0sIuE/xFWi5DLvgCZu/oWfeZ9S4gaAjdXY7MlFEdoRg==",
+        "signatures": [
+          {
+            "sig": "MEUCIH3J6e2QU6Mq75dwH5VFXXIb/buvPyfYR88niAXK4dv4AiEA9ViqkyAnDLx0lS/VU1XirZ6mM3XCaTkHNTlQDWaaUBo=",
+            "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+          }
+        ],
+        "unpackedSize": 708819
+      },
+      "githubRelease": null,
+      "taggedMetadata": {
+        "package.json": {
+          "name": "ui-foundations",
+          "version": "0.6.0"
+        },
+        "package-lock.json": {
+          "name": "ui-foundations",
+          "version": "0.6.0",
+          "rootVersion": "0.6.0"
+        }
+      }
+    },
+    {
+      "version": "0.7.0",
+      "tagCommit": "85342dc5f4dfc3936dfa71a50416111279819d1d",
+      "npmGitHead": "85342dc5f4dfc3936dfa71a50416111279819d1d",
+      "npmPublishedAt": "2026-06-06T14:29:05.469Z",
+      "npmDist": {
+        "shasum": "497df645fe6fac4660f86dbed6cc01b342b1a69e",
+        "tarball": "https://registry.npmjs.org/ui-foundations/-/ui-foundations-0.7.0.tgz",
+        "fileCount": 378,
+        "integrity": "sha512-tJ03vHVVjri/kibOo5fy1nM9hwl0mlighxfPFUtjsuy/vtXTR7Ne5q42dpqwnyyBS9+GWkgyCxI96PrPGRLZrg==",
+        "signatures": [
+          {
+            "sig": "MEYCIQCq8kX7o25TvVwQSmVQpK/VDePBCDaRqO9gajJGHAgV9QIhANtsKUtG2kxldt8idkkfuvKuqfsV15D2uSJmwTftDtXu",
+            "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+          }
+        ],
+        "unpackedSize": 749131
+      },
+      "githubRelease": null,
+      "taggedMetadata": {
+        "package.json": {
+          "name": "ui-foundations",
+          "version": "0.7.0"
+        },
+        "package-lock.json": {
+          "name": "ui-foundations",
+          "version": "0.7.0",
+          "rootVersion": "0.7.0"
+        }
+      }
+    },
+    {
+      "version": "0.8.0",
+      "tagCommit": "fb18eb9cc3de3f3a057d5f90fdc0b8c4cee79fa1",
+      "npmGitHead": "fb18eb9cc3de3f3a057d5f90fdc0b8c4cee79fa1",
+      "npmPublishedAt": "2026-06-17T20:46:26.639Z",
+      "npmDist": {
+        "shasum": "a4264e3d73b72dfd6c042c0322c41c8c2b9d6337",
+        "tarball": "https://registry.npmjs.org/ui-foundations/-/ui-foundations-0.8.0.tgz",
+        "fileCount": 382,
+        "integrity": "sha512-GWSkdvb1k9UpqJ9MmI+h7yHvHwarglg7Xbpx9Am6TvPw+3/6rueTPeFfHbejtBaBdxbGI9tfi5j9Di2XHz0JGQ==",
+        "signatures": [
+          {
+            "sig": "MEYCIQCa4yGzIOmKRteitjvnpOCmxhsQhWBYBiHXx423YHZXNQIhAIqHjPsNJRqyZPv9HHW6mZ5snD7qe06aQaIDG5Dzf3sK",
+            "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+          }
+        ],
+        "unpackedSize": 840169
+      },
+      "githubRelease": null,
+      "taggedMetadata": {
+        "package.json": {
+          "name": "ui-foundations",
+          "version": "0.8.0"
+        },
+        "package-lock.json": {
+          "name": "ui-foundations",
+          "version": "0.8.0",
+          "rootVersion": "0.8.0"
+        }
+      }
+    },
+    {
+      "version": "0.8.1",
+      "tagCommit": "3e70ba8e7eadcaefb6fbde96dbaade2162ba97f0",
+      "npmGitHead": "3e70ba8e7eadcaefb6fbde96dbaade2162ba97f0",
+      "npmPublishedAt": "2026-06-17T20:55:41.974Z",
+      "npmDist": {
+        "shasum": "cd7513b2af2ec98eb902283d63a819ccf4d46244",
+        "tarball": "https://registry.npmjs.org/ui-foundations/-/ui-foundations-0.8.1.tgz",
+        "fileCount": 382,
+        "integrity": "sha512-uG9tmhMPl38T/oOYr/SFgjgIR5feq4k5+yXpZLG1Veaqn3iu7LfvCicIFcCLvdRZK7T0UfIRheVwX391ct+ISQ==",
+        "signatures": [
+          {
+            "sig": "MEQCIA+QEVRbitocNNG5EWDE64tJ+TiK9W5OAX1JFNIaRj13AiBbI+rN0bB8mad7Y3uMarKxppzWo1uF3YwYSmjIP1BV8w==",
+            "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+          }
+        ],
+        "unpackedSize": 840277
+      },
+      "githubRelease": null,
+      "taggedMetadata": {
+        "package.json": {
+          "name": "ui-foundations",
+          "version": "0.8.1"
+        },
+        "package-lock.json": {
+          "name": "ui-foundations",
+          "version": "0.8.1",
+          "rootVersion": "0.8.1"
+        }
+      }
+    },
+    {
+      "version": "0.9.0",
+      "tagCommit": "a75617d2c5bfa60228aced28ec05e9edcd5fed71",
+      "npmGitHead": "a75617d2c5bfa60228aced28ec05e9edcd5fed71",
+      "npmPublishedAt": "2026-06-23T21:24:40.336Z",
+      "npmDist": {
+        "shasum": "fec4fd36f649a9d4e657c32f0beeb5c31e513056",
+        "tarball": "https://registry.npmjs.org/ui-foundations/-/ui-foundations-0.9.0.tgz",
+        "fileCount": 695,
+        "integrity": "sha512-ynsEQ9KoEjeh2wNLSenhHcuQExeL670z/cDDa0Hj97l4/B+2aCgzYqUVRZ5p8/6nY143Phhve3CGhTCZv2Dmag==",
+        "signatures": [
+          {
+            "sig": "MEUCIHk7VtYujvf3XEQ8aF4sZoC3UTlNDlLfTjK+s5f6Yxi7AiEAxe4mul5EjyzuKLDME2F9u/LwAIuFuBog1BgBLnsuuvE=",
+            "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+          }
+        ],
+        "unpackedSize": 1076835
+      },
+      "githubRelease": null,
+      "taggedMetadata": {
+        "package.json": {
+          "name": "ui-foundations",
+          "version": "0.9.0"
+        },
+        "package-lock.json": {
+          "name": "ui-foundations",
+          "version": "0.9.0",
+          "rootVersion": "0.9.0"
+        }
+      }
+    },
+    {
+      "version": "1.0.0",
+      "tagCommit": "e7478a616998d9fa862f53b1d980a0be087a6953",
+      "npmGitHead": "e7478a616998d9fa862f53b1d980a0be087a6953",
+      "npmPublishedAt": "2026-09-18T12:52:02.391Z",
+      "npmDist": {
+        "shasum": "e385a2fc40008d04d832c5f36b4e5cb1994d260b",
+        "tarball": "https://registry.npmjs.org/ui-foundations/-/ui-foundations-1.0.0.tgz",
+        "fileCount": 714,
+        "integrity": "sha512-nxzQ3Mb8reJl6wnrxeBsqKhm6C+/YukGHvNEyaewvNM2nVQBDDDqA53WeGO8XS3KhP0u+P+EYiA3Kmubskw5CQ==",
+        "signatures": [
+          {
+            "sig": "MEUCIFP0CE7eaXsxP2pThSDuXCRLR5FOas5tP/uUOggbqn0hAiEA4kK0PtxPPQgS9lsaGqFhsQtxoF9bTqrFmPVqHYCd+dE=",
+            "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+          }
+        ],
+        "unpackedSize": 1316914
+      },
+      "githubRelease": "https://github.com/tbielich/ui-foundations-runtime/releases/tag/v1.0.0",
+      "taggedMetadata": {
+        "package.json": {
+          "name": "ui-foundations",
+          "version": "1.0.0"
+        },
+        "package-lock.json": {
+          "name": "ui-foundations",
+          "version": "1.0.0",
+          "rootVersion": "1.0.0"
+        }
+      }
+    },
+    {
+      "version": "1.1.0",
+      "tagCommit": "506807d037183154b420bd9f3f90a3e95a1b6d38",
+      "npmGitHead": "506807d037183154b420bd9f3f90a3e95a1b6d38",
+      "npmPublishedAt": "2026-11-03T19:46:22.571Z",
+      "npmDist": {
+        "shasum": "95ec0d1834ad11fd21c9ea4060a69db8e9e2cf1f",
+        "tarball": "https://registry.npmjs.org/ui-foundations/-/ui-foundations-1.1.0.tgz",
+        "fileCount": 713,
+        "integrity": "sha512-PaRh5q3g6rQYzj5nNAVFLrn7Yjx1HkZSYLL11Q3S69YSTPL5J6/1m4DW9sCNH9+CFoUWYsBfCv7CVGpcVVitEA==",
+        "signatures": [
+          {
+            "sig": "MEYCIQDKntBNgdbVVcHMsufdOVHSaDXO1ALOeKw+2Hdq7pZzIgIhAJ/yOyEvtGfHUZnGO1SXtJJxoXlhj0gUXKZnXTFNSOdq",
+            "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+          }
+        ],
+        "unpackedSize": 1453297
+      },
+      "githubRelease": "https://github.com/tbielich/ui-foundations-runtime/releases/tag/v1.1.0",
+      "taggedMetadata": {
+        "package.json": {
+          "name": "ui-foundations",
+          "version": "1.1.0"
+        },
+        "package-lock.json": {
+          "name": "ui-foundations",
+          "version": "1.1.0",
+          "rootVersion": "1.1.0"
+        }
+      }
+    },
+    {
+      "version": "1.2.0",
+      "tagCommit": "02641e873bb5d6b37bcffdfe68f589a0956a0443",
+      "npmGitHead": "02641e873bb5d6b37bcffdfe68f589a0956a0443",
+      "npmPublishedAt": "2026-11-26T20:12:00.430Z",
+      "npmDist": {
+        "shasum": "98d218f2d27cc78f8c92f0bae858c73b642fbf65",
+        "tarball": "https://registry.npmjs.org/ui-foundations/-/ui-foundations-1.2.0.tgz",
+        "integrity": "sha512-I3l74SPgKhjGyPscpmn+9dW/nwWRGADcS5UQBxBt6NK7Jb/afEolUfetXst/xZvkixewH9rmuypUSUbFudGWdA==",
+        "fileCount": 734,
+        "unpackedSize": 1867081,
+        "signatures": [
+          {
+            "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U",
+            "sig": "MEUCIEL9f20o+rOS6bZJ7K4NPfw8fz7FS0C/WemXmroJtPfCAiEAmpu8KNDKIMZD1fdNAitbP4IErNlhReuwsmqV5oCmxng="
+          }
+        ]
+      },
+      "githubRelease": "https://github.com/tbielich/ui-foundations-runtime/releases/tag/v1.2.0",
+      "taggedMetadata": {
+        "package.json": {
+          "name": "ui-foundations",
+          "version": "1.2.0"
+        },
+        "package-lock.json": {
+          "name": "ui-foundations",
+          "version": "1.2.0",
+          "rootVersion": "1.2.0"
+        }
+      }
+    }
+  ],
+  "tarball120": {
+    "sha1": "98d218f2d27cc78f8c92f0bae858c73b642fbf65",
+    "integrity": "sha512-I3l74SPgKhjGyPscpmn+9dW/nwWRGADcS5UQBxBt6NK7Jb/afEolUfetXst/xZvkixewH9rmuypUSUbFudGWdA==",
+    "bytes": 288952,
+    "manifestMatches": true,
+    "changelogMatchesTag": true
+  }
+}

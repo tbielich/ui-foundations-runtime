@@ -17,7 +17,7 @@ recoverable errors.
 
 ## Canonical rules
 
-- \`.kiro/steering/pattern-rules/forms.md\`
+- \`docs/patterns/rules/forms.md\`
 
 ## Related docs
 
@@ -92,9 +92,9 @@ Group related fields under a visible section label when the relationship changes
     await writeFile(join(testDir, 'docs/patterns/feedback.md'), '# Feedback\n\n## Purpose\n\nFeedback patterns.\n', 'utf8');
 
     // Create pattern rule files
-    await mkdir(join(testDir, '.kiro/steering/pattern-rules'), { recursive: true });
-    await writeFile(join(testDir, '.kiro/steering/pattern-rules/forms.md'), patternRuleContent, 'utf8');
-    await writeFile(join(testDir, '.kiro/steering/pattern-rules/navigation.md'), `---
+    await mkdir(join(testDir, 'docs/patterns/rules'), { recursive: true });
+    await writeFile(join(testDir, 'docs/patterns/rules/forms.md'), patternRuleContent, 'utf8');
+    await writeFile(join(testDir, 'docs/patterns/rules/navigation.md'), `---
 type: pattern-rule
 principles:
   - principle.consistency
@@ -119,7 +119,7 @@ Use semantic nav elements with landmark roles.
 ## Accessibility considerations
 - Provide aria-current for active page.
 `, 'utf8');
-    await writeFile(join(testDir, '.kiro/steering/pattern-rules/cards.md'), `---
+    await writeFile(join(testDir, 'docs/patterns/rules/cards.md'), `---
 type: pattern-rule
 principles:
   - principle.proximity
