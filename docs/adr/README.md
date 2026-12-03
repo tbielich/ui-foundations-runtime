@@ -7,6 +7,7 @@ stable location for humans and agents.
 
 ## ADRs
 
+- `adr-human-first-runtime.md` — human-first product boundary and zero mandatory AI dependency (proposed)
 - `adr-agentic-docs-restructure.md` — documentation structure and agent consumption model
 - `adr-github-projects-workflow.md` — GitHub Projects delivery workflow (proposed)
 - `adr-governance-baseline-version-policy.md` — authoritative consumed governance pack version and lifecycle policy

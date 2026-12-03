@@ -13,12 +13,14 @@ class UIForm extends UIElement {
 
   render() {
     const borderless = this.getBool("borderless");
-    const children = this.innerHTML;
-
-    const classes = ["uif-form"];
-    if (borderless) classes.push("borderless");
-
-    this.innerHTML = `<form class="${classes.join(" ")}" novalidate>${children}</form>`;
+    if (!this._form) {
+      this._form = document.createElement("form");
+      this._form.noValidate = true;
+      this._form.append(...Array.from(this.childNodes));
+      this.replaceChildren(this._form);
+    }
+    this._form.className = "uif-form";
+    this._form.classList.toggle("borderless", borderless);
   }
 }
 
@@ -35,10 +37,17 @@ class UIFormGroup extends UIElement {
 
   render() {
     const title = this.getAttr("title");
-    const children = this.innerHTML;
-
-    const legend = title ? `<legend class="uif-form-group-title">${title}</legend>` : "";
-    this.innerHTML = `<fieldset class="uif-form-group">${legend}${children}</fieldset>`;
+    if (!this._group) {
+      this._group = document.createElement("fieldset");
+      this._group.className = "uif-form-group";
+      this._legend = document.createElement("legend");
+      this._legend.className = "uif-form-group-title";
+      this._group.append(...Array.from(this.childNodes));
+      this.replaceChildren(this._group);
+    }
+    this._legend.textContent = title;
+    if (title) this._group.prepend(this._legend);
+    else this._legend.remove();
   }
 }
 
@@ -56,15 +65,15 @@ class UIFormField extends UIElement {
   render() {
     const labelPosition = this.getAttr("label-position", "top");
     const invalid = this.getBool("invalid");
-    const children = this.innerHTML;
-
-    const classes = ["uif-form-field"];
-    if (invalid) classes.push("is-invalid");
-
-    const attrs = [`class="${classes.join(" ")}"`];
-    if (labelPosition === "side") attrs.push('data-label-position="side"');
-
-    this.innerHTML = `<div ${attrs.join(" ")}>${children}</div>`;
+    if (!this._field) {
+      this._field = document.createElement("div");
+      this._field.append(...Array.from(this.childNodes));
+      this.replaceChildren(this._field);
+    }
+    this._field.className = "uif-form-field";
+    this._field.classList.toggle("is-invalid", invalid);
+    if (labelPosition === "side") this._field.dataset.labelPosition = "side";
+    else delete this._field.dataset.labelPosition;
   }
 }
 
@@ -77,7 +86,10 @@ export { UIFormField };
 class UIFormHelper extends UIElement {
   render() {
     const text = this.textContent.trim();
-    this.innerHTML = `<p class="uif-form-field-helper">${text}</p>`;
+    const helper = document.createElement("p");
+    helper.className = "uif-form-field-helper";
+    helper.textContent = text;
+    this.replaceChildren(helper);
   }
 }
 
@@ -94,12 +106,14 @@ class UIFormActions extends UIElement {
 
   render() {
     const align = this.getAttr("align", "end");
-    const children = this.innerHTML;
-
-    const attrs = ['class="uif-form-actions"'];
-    if (align !== "end") attrs.push(`data-align="${align}"`);
-
-    this.innerHTML = `<div ${attrs.join(" ")}>${children}</div>`;
+    if (!this._actions) {
+      this._actions = document.createElement("div");
+      this._actions.className = "uif-form-actions";
+      this._actions.append(...Array.from(this.childNodes));
+      this.replaceChildren(this._actions);
+    }
+    if (align !== "end") this._actions.dataset.align = align;
+    else delete this._actions.dataset.align;
   }
 }
 

@@ -21,26 +21,37 @@ class UILink extends UIElement {
     const disabled = this.getBool("disabled");
     const text = this.textContent.trim();
 
-    const classes = ["uif-link"];
-    if (disabled) classes.push("is-disabled");
-
-    const attrs = [`class="${classes.join(" ")}"`];
-    if (!disabled) attrs.push(`href="${href}"`);
-    if (disabled) {
-      attrs.push('aria-disabled="true"');
-      attrs.push('tabindex="-1"');
+    const link = document.createElement("a");
+    link.className = "uif-link";
+    let safeHref = false;
+    try {
+      safeHref = ["http:", "https:", "mailto:", "tel:"].includes(new URL(href, document.baseURI).protocol);
+    } catch {
+      // Invalid URLs do not produce an active link.
     }
-
-    let inner = "";
-    if (startIcon) {
-      inner += `<span class="uif-icon" style="--uif-icon-src: url('/assets/icons/${startIcon}.svg')" aria-hidden="true"></span> `;
+    if (!disabled && safeHref) {
+      link.setAttribute("href", href);
+    } else {
+      link.classList.add("is-disabled");
+      link.setAttribute("aria-disabled", "true");
+      link.tabIndex = -1;
     }
-    inner += text;
-    if (endIcon) {
-      inner += ` <span class="uif-icon" style="--uif-icon-src: url('/assets/icons/${endIcon}.svg')" aria-hidden="true"></span>`;
+    const appendIcon = (name) => {
+      if (!/^[a-zA-Z0-9_-]+$/.test(name)) return false;
+      const icon = document.createElement("span");
+      icon.className = "uif-icon";
+      icon.style.setProperty("--uif-icon-src", `url('/assets/icons/${name}.svg')`);
+      icon.setAttribute("aria-hidden", "true");
+      link.append(icon);
+      return true;
+    };
+    if (appendIcon(startIcon)) link.append(" ");
+    link.append(text);
+    if (/^[a-zA-Z0-9_-]+$/.test(endIcon)) {
+      link.append(" ");
+      appendIcon(endIcon);
     }
-
-    this.innerHTML = `<a ${attrs.join(" ")}>${inner}</a>`;
+    this.replaceChildren(link);
   }
 }
 

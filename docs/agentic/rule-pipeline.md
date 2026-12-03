@@ -29,8 +29,8 @@ and CI checks.
 |---|---|---|
 | Principles | Local implementation IDs for cross-cutting design intent | Vault foundations, surfaced through local docs and rule IDs |
 | Heuristics | Local implementation IDs for observable usability behavior | Vault foundations, surfaced through local docs and rule IDs |
-| Pattern rules | Composition rules for reusable UI patterns | `.kiro/steering/pattern-rules/*.md` |
-| Component rules | Local markup, token, API, and state rules | `.kiro/steering/patterns/pattern-rule-map.md`, `.kiro/steering/patterns/pattern-css-rules.md`, `docs/agentic/assistant-behavior-rules.md` |
+| Pattern rules | Composition rules for reusable UI patterns | `docs/patterns/rules/*.md` |
+| Component rules | Local markup, token, API, and state rules | `docs/components/pattern-rule-map.md`, `docs/components/pattern-css-rules.md`, `IMPLEMENTATION.md` |
 | Validation | Deterministic checks grounded in upstream ids | `docs/validation/rule-pipeline.manifest.json`, `scripts/validate-rule-pipeline.mjs` |
 | CI | Required execution | `package.json`, `.github/workflows/ci.yml` |
 
@@ -47,15 +47,15 @@ and CI checks.
 
 1. Add or update a source principle or heuristic only if the intent is truly
    cross-cutting.
-2. Create `.kiro/steering/pattern-rules/<pattern>.md` using the section structure
-   in `.kiro/steering/workflows/rule-generation.md`.
+2. Create `docs/patterns/rules/<pattern>.md` using the section structure
+   in `docs/agentic/rule-generation.md`.
 3. Add the pattern entry to `docs/validation/rule-pipeline.manifest.json`.
 4. Run `npm run rules:validate`.
 
 ## Adding a New Component Rule
 
 1. Identify the pattern id and upstream principle or heuristic.
-2. Add local guidance to the relevant steering file.
+2. Add local guidance to the relevant implementation guidance.
 3. Register the rule surface in `docs/validation/rule-pipeline.manifest.json`
    when it should be enforced.
 4. Add or update deterministic validation before relying on CI.

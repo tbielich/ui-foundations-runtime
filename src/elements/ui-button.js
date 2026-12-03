@@ -35,28 +35,35 @@ class UIButton extends UIElement {
     const labelContentClasses = ["uif-label-content"];
     if (iconOnly) labelContentClasses.push("is-icon-only");
 
-    let inner = "";
+    const button = document.createElement("button");
+    button.className = classes.join(" ");
+    button.type = ["button", "submit", "reset"].includes(type.toLowerCase()) ? type.toLowerCase() : "button";
+    button.disabled = disabled;
+    if (ariaLabel) button.setAttribute("aria-label", ariaLabel);
 
-    if (startIcon) {
-      inner += `<span class="uif-icon" data-slot="start" style="--uif-icon-src: url('/assets/icons/${startIcon}.svg')" aria-hidden="true"></span>`;
-    }
+    const content = document.createElement("span");
+    content.className = labelContentClasses.join(" ");
+    const appendIcon = (name, slot) => {
+      if (!/^[a-zA-Z0-9_-]+$/.test(name)) return;
+      const icon = document.createElement("span");
+      icon.className = "uif-icon";
+      icon.dataset.slot = slot;
+      icon.style.setProperty("--uif-icon-src", `url('/assets/icons/${name}.svg')`);
+      icon.setAttribute("aria-hidden", "true");
+      content.append(icon);
+    };
 
+    appendIcon(startIcon, "start");
     if (!iconOnly && text) {
-      inner += `<span class="uif-label-content-text">${text}</span>`;
+      const label = document.createElement("span");
+      label.className = "uif-label-content-text";
+      label.textContent = text;
+      content.append(label);
     }
+    if (!iconOnly) appendIcon(endIcon, "end");
 
-    if (endIcon && !iconOnly) {
-      inner += `<span class="uif-icon" data-slot="end" style="--uif-icon-src: url('/assets/icons/${endIcon}.svg')" aria-hidden="true"></span>`;
-    }
-
-    const btnAttrs = [
-      `type="${type}"`,
-      `class="${classes.join(" ")}"`,
-    ];
-    if (disabled) btnAttrs.push("disabled");
-    if (ariaLabel) btnAttrs.push(`aria-label="${ariaLabel}"`);
-
-    this.innerHTML = `<button ${btnAttrs.join(" ")}><span class="${labelContentClasses.join(" ")}">${inner}</span></button>`;
+    button.append(content);
+    this.replaceChildren(button);
   }
 }
 
@@ -77,18 +84,22 @@ class UIButtonGroup extends UIElement {
     const justify = this.getAttr("justify", "start") === "stretch" ? "stretch" : "start";
     const ariaLabel = this.getAttr("aria-label");
 
-    const attrs = [
-      'role="group"',
-      'class="uif-button-group"',
-      `data-orientation="${orientation}"`,
-      `data-attached="${attached ? "true" : "false"}"`,
-      `data-justify="${justify}"`,
-    ];
-    if (ariaLabel) attrs.push(`aria-label="${ariaLabel}"`);
+    const group = document.createElement("div");
+    group.setAttribute("role", "group");
+    group.className = "uif-button-group";
+    group.dataset.orientation = orientation;
+    group.dataset.attached = String(attached);
+    group.dataset.justify = justify;
+    if (ariaLabel) group.setAttribute("aria-label", ariaLabel);
 
-    // Preserve child elements
-    const children = this.innerHTML;
-    this.innerHTML = `<div ${attrs.join(" ")}>${children}</div>`;
+    // Move existing nodes without reparsing markup or recreating controls.
+    const previous = this.firstElementChild;
+    const children = previous === this._renderedGroup && previous
+      ? Array.from(previous.childNodes)
+      : Array.from(this.childNodes);
+    group.append(...children);
+    this.replaceChildren(group);
+    this._renderedGroup = group;
   }
 }
 

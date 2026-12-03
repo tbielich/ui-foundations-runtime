@@ -25,9 +25,9 @@ Runtime pattern/component docs use three explicit statuses:
 |---|---|---|---|
 | `button.md` | Implemented pattern | Active | `site/patterns/button.md`, `src/ui/patterns/button.css`, `src/elements/ui-button.js` |
 | `input.md` | Implemented pattern | Active | `site/patterns/input.md`, `src/ui/patterns/input.css`, `src/elements/ui-input.js` |
-| `forms.md` | Pattern guidance | Active | `.kiro/steering/pattern-rules/forms.md` |
-| `navigation.md` | Pattern guidance | Active | `.kiro/steering/pattern-rules/navigation.md` |
-| `cards.md` | Pattern guidance | Active | `.kiro/steering/pattern-rules/cards.md` |
+| `forms.md` | Pattern guidance | Active | `docs/patterns/rules/forms.md` |
+| `navigation.md` | Pattern guidance | Active | `docs/patterns/rules/navigation.md` |
+| `cards.md` | Pattern guidance | Active | `docs/patterns/rules/cards.md` |
 | `feedback.md` | Pattern guidance | Placeholder summary | See TODO in page; no standalone feedback rule yet |
 | `layout.md` | Pattern guidance | Placeholder summary | Foundations references only; no standalone layout pattern rule |
 | `modal.md` | Component placeholder | Placeholder | No runtime component documentation yet |
@@ -36,7 +36,7 @@ Runtime pattern/component docs use three explicit statuses:
 
 ## Canonical rules
 
-- `.kiro/steering/pattern-rules/*.md`
+- `docs/patterns/rules/*.md`
 - `docs/agentic/rule-pipeline.md`
 
 ## Who should read this

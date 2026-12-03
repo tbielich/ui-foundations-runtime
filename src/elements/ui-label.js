@@ -17,24 +17,36 @@ class UIFieldLabel extends UIElement {
     const htmlFor = this.getAttr("for");
     const required = this.getBool("required");
     const startIcon = this.getAttr("start-icon");
-    const text = this.textContent.trim();
-
-    const labelAttrs = ['class="uif-field-label"'];
-    if (htmlFor) labelAttrs.push(`for="${htmlFor}"`);
-
-    let iconHtml = "";
-    if (startIcon) {
-      iconHtml = `<span class="uif-icon" data-slot="start" style="--uif-icon-src: url('/assets/icons/${startIcon}.svg')" aria-hidden="true"></span>`;
+    const text = this._labelText?.textContent ?? this.textContent.trim();
+    const label = document.createElement("label");
+    label.className = "uif-field-label";
+    if (htmlFor) label.htmlFor = htmlFor;
+    const content = document.createElement("span");
+    content.className = "uif-label-content";
+    if (/^[a-zA-Z0-9_-]+$/.test(startIcon)) {
+      const icon = document.createElement("span");
+      icon.className = "uif-icon";
+      icon.dataset.slot = "start";
+      icon.style.setProperty("--uif-icon-src", `url('/assets/icons/${startIcon}.svg')`);
+      icon.setAttribute("aria-hidden", "true");
+      content.append(icon);
     }
-
-    let requiredHtml = "";
+    this._labelText = document.createElement("span");
+    this._labelText.className = "uif-label-content-text";
+    this._labelText.textContent = text;
+    content.append(this._labelText);
+    label.append(content);
     if (required) {
-      requiredHtml = `<span class="uif-field-label-required" aria-hidden="true">*</span><span class="uif-field-label-required-text"> (required)</span>`;
+      const marker = document.createElement("span");
+      marker.className = "uif-field-label-required";
+      marker.setAttribute("aria-hidden", "true");
+      marker.textContent = "*";
+      const hint = document.createElement("span");
+      hint.className = "uif-field-label-required-text";
+      hint.textContent = " (required)";
+      label.append(marker, hint);
     }
-
-    this.innerHTML = `<label ${labelAttrs.join(" ")}>
-  <span class="uif-label-content">${iconHtml}<span class="uif-label-content-text">${text}</span></span>${requiredHtml}
-</label>`;
+    this.replaceChildren(label);
   }
 }
 
