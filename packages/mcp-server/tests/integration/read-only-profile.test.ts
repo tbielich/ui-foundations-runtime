@@ -27,9 +27,13 @@ it('read-only profile exposes only approved tools and denies guessed privileged 
     }
     for (const forbidden of ['apply_token_fix', 'validate_system']) {
       assert.ok(!names.includes(forbidden), `privileged tool exposed: ${forbidden}`);
-      await assert.rejects(
-        () => client.callTool({ name: forbidden, arguments: {} }),
-        /not found|unknown|not registered|does not exist/i,
+      const result = await client.callTool({ name: forbidden, arguments: {} });
+      assert.equal(result.isError, true);
+      assert.ok(
+        Array.isArray(result.content) && result.content.some(
+          (entry) => entry.type === 'text' && entry.text.includes(`Tool ${forbidden} not found`),
+        ),
+        `expected the SDK to report ${forbidden} as unregistered`,
       );
     }
   } finally {
