@@ -7,7 +7,7 @@ hierarchy, and recognisable destination structure.
 
 ## Canonical rules
 
-- `.kiro/steering/pattern-rules/navigation.md`
+- `docs/patterns/rules/navigation.md`
 - `docs/foundations/foundation-012-minimal-markup-and-composition.md`
 
 ## Accessibility principle entry

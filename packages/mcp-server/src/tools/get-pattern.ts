@@ -18,19 +18,19 @@ import type { ToolResponse } from '../types.js';
 const KNOWN_PATTERNS: Record<string, { docFile: string; ruleFile: string; description: string }> = {
   forms: {
     docFile: 'docs/patterns/forms.md',
-    ruleFile: '.kiro/steering/pattern-rules/forms.md',
+    ruleFile: 'docs/patterns/rules/forms.md',
     description:
       'Form-pattern guidance connecting field grouping, labels, help text, errors, and action ordering.',
   },
   navigation: {
     docFile: 'docs/patterns/navigation.md',
-    ruleFile: '.kiro/steering/pattern-rules/navigation.md',
+    ruleFile: 'docs/patterns/rules/navigation.md',
     description:
       'Navigation-pattern expectations for landmarks, active state, hierarchy, and destination structure.',
   },
   cards: {
     docFile: 'docs/patterns/cards.md',
-    ruleFile: '.kiro/steering/pattern-rules/cards.md',
+    ruleFile: 'docs/patterns/rules/cards.md',
     description:
       'Card-pattern guidance for single-object grouping, subject clarity, and scoped actions.',
   },

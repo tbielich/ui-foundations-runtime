@@ -106,3 +106,57 @@ signed off.
 Naming migration is not repeated by this work: #145 is completed; #156 and #195
 completed the CSS/token naming waves; #197 covers the public API namespace.
 v1.x CSS compatibility is preserved.
+
+## Release consistency
+
+The existing `.github/workflows/publish.yml` owns staging and finalization.
+Staging success means a package awaits maintainer approval. It does not prove
+public npm publication or a GitHub Release.
+
+- A tag push runs the existing release checks and `npm stage publish` after
+  verifying the tagged manifest, both lockfile versions, checkout commit and
+  changelog section. For an explicitly authorized new package stage, dispatch
+  `operation=stage` with `ref=vMAJOR.MINOR.PATCH` (or `release:publish`).
+- After maintainer approval, dispatch `operation=finalize` on `main`. The same
+  finalizer runs daily at 07:23 UTC. It has no npm publication credentials and
+  cannot approve a stage, publish a package, or create a tag.
+- Dispatch `operation=audit`, or run `npm run release:consistency`, for read-only
+  verification. Use a full clone with tags and authenticated `gh` access.
+  No installed npm dependencies are required by the checker.
+- `node scripts/release-consistency.mjs --mode finalize` is an explicit GitHub
+  write operation. Use it only for an authorized release correction. Optional
+  `--tag vMAJOR.MINOR.PATCH` limits version checks and does not change latest.
+
+The checker audits the union of stable (>=1.0.0) tags, public npm versions,
+GitHub Releases, current manifest version and changelog headings. Each version
+must identify the same package/version in the tagged manifest and both lockfile
+locations. Its public npm `gitHead` must equal the peeled tag commit. Notes must
+contain the corresponding tagged changelog entry. Existing nonempty conflicting
+notes, drafts and prereleases fail for manual review. The only historical
+exception removes the obsolete pre-release footer in v1.0.0's tagged changelog
+when comparing its already-published notes; the tag and public notes stay intact.
+
+Finalization fills empty release bodies and creates missing public stable
+releases only after checking public npm identity and remote tag identity.
+Creation uses `--verify-tag`; no tags are created or changed. It reads back each
+correction, verifies npm `latest`, and updates GitHub `latest` only after the full
+audit succeeds. A repeated run makes no changes. Nonempty notes are preserved.
+
+Failures name the version and missing artifact. An unpublished npm version
+requires review/approval of its existing CI stage; never work around that failure
+by republishing. A wrong `gitHead`, changed remote tag, inconsistent manifest or
+conflicting notes requires maintainer investigation. Registry/API failures fail
+the workflow and can be retried. Scheduled failures remain visible in Actions;
+there is no separate alerting service. GitHub may delay scheduled runs, so use
+manual finalization when immediate completion is required.
+
+The [2026-11-28 audit](../../evidence/release-consistency-2026-11-28/report.md)
+records historical pre-1.0 gaps, root causes and live corrections. Pre-1.0 versions
+remain reported historical exceptions, outside automatic reconciliation. Changing
+that boundary requires a reviewed inventory and release-intent decision.
+
+Vault review found supporting vault-release guidance, not a normative Runtime
+npm/GitHub lifecycle contract. This change belongs in Runtime. A possible Vault
+promotion is a provider-neutral invariant: a public release must link immutable
+source, publication identity and version-bound notes; staged artifacts must stay
+explicitly pending. This is a proposal for review, not adopted Vault governance.

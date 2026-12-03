@@ -7,7 +7,7 @@ and scoped actions.
 
 ## Canonical rules
 
-- `.kiro/steering/pattern-rules/cards.md`
+- `docs/patterns/rules/cards.md`
 - `docs/foundations/foundation-012-minimal-markup-and-composition.md`
 
 ## Related docs

@@ -10,8 +10,8 @@ Before acting, agents must load context in this order:
 4. `docs/working-context.md` → current priorities
 5. `docs/ui-foundations-rules.md` → canonical operating rules
 6. `docs/foundations/` → architecture decisions
-7. `docs/agentic/assistant-behavior-rules.md` → component checklist
-8. `IMPLEMENTATION.md` → repo-specific execution guidance
+7. `IMPLEMENTATION.md` → repo-specific execution guidance and component integration checklist
+8. `docs/agentic/assistant-behavior-rules.md` → agent-specific behavior guidance
 
 Never contradict these sources.
 

@@ -38,21 +38,27 @@ class UISelect extends UIElement {
     if (!value && placeholder) classes.push("is-placeholder");
     if (invalid) classes.push("is-invalid");
 
-    const selectAttrs = [`class="${classes.join(" ")}"`];
-    if (disabled) selectAttrs.push("disabled");
-    if (name) selectAttrs.push(`name="${name}"`);
-    if (invalid) selectAttrs.push('aria-invalid="true"');
-    if (ariaLabel) selectAttrs.push(`aria-label="${ariaLabel}"`);
-    if (ariaLabelledby) selectAttrs.push(`aria-labelledby="${ariaLabelledby}"`);
-    if (this.id) selectAttrs.push(`id="${this.id}"`);
-
-    // Preserve existing option/optgroup children
-    const options = this.innerHTML;
-    const placeholderOption = placeholder
-      ? `<option value="" disabled${!value ? " selected" : ""}>${placeholder}</option>`
-      : "";
-
-    this.innerHTML = `<select ${selectAttrs.join(" ")}>${placeholderOption}${options}</select>`;
+    if (!this._select) {
+      this._select = document.createElement("select");
+      this._select.append(...Array.from(this.children).filter(child => ["OPTION", "OPTGROUP"].includes(child.tagName)));
+      this.replaceChildren(this._select);
+    }
+    const select = this._select;
+    select.className = classes.join(" ");
+    select.disabled = disabled;
+    for (const [key, val] of [["name", name], ["aria-invalid", invalid ? "true" : ""], ["aria-label", ariaLabel], ["aria-labelledby", ariaLabelledby], ["id", this.id]]) {
+      if (val) select.setAttribute(key, val);
+      else select.removeAttribute(key);
+    }
+    if (this._placeholder) this._placeholder.remove();
+    if (placeholder) {
+      this._placeholder = document.createElement("option");
+      this._placeholder.value = "";
+      this._placeholder.disabled = true;
+      this._placeholder.textContent = placeholder;
+      select.prepend(this._placeholder);
+    }
+    if (this.hasAttribute("value") || placeholder) select.value = value;
   }
 }
 
