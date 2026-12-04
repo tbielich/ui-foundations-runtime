@@ -104,6 +104,7 @@
     "plugin:meta": "node scripts/generate-plugin-meta.mjs",
     "lint:js": "node scripts/lint-js.mjs",
     "lint": "npm run lint:js",
+    "pretest:unit": "npm run tokens:generate",
     "test:unit": "node --test tests/*.test.mjs",
     "test:browser": "npm run docs:site && playwright test",
     "test:browser:only": "playwright test tests/browser/*.spec.mjs",
