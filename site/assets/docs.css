@@ -1147,6 +1147,12 @@ html[data-brand="c"] .palette-group[data-brand-scope="b"] {
   flex-shrink: 0;
 }
 
+.playground-stage > * {
+  flex-shrink: 1;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
 .docs-hero-meta {
   display: flex;
   flex-wrap: wrap;
