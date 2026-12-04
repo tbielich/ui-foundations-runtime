@@ -407,6 +407,258 @@
 </div>
 {%- endmacro %}
 
+{% macro toast(message='', variant='info', duration=5000, urgency='', actionLabel='', dismissLabel='Dismiss notification') -%}
+{%- set variant = variant if variant in ['info', 'success', 'warning', 'error'] else 'info' -%}
+{%- set urgency = urgency if urgency in ['polite', 'assertive'] else ('assertive' if variant == 'error' else 'polite') -%}
+{%- set role = 'alert' if urgency == 'assertive' else 'status' -%}
+{%- set icons = { 'info': 'info-circled', 'success': 'checkmark-circled', 'warning': 'exclamation-mark-circled', 'error': 'cross-circled' } -%}
+<div class="uif-toast {{ variant }}" role="{{ role }}" aria-live="{{ urgency }}" aria-atomic="true" data-duration="{{ duration }}">
+  <span class="uif-toast-icon"><span class="uif-icon" style="--uif-icon-src: url('/assets/icons/{{ icons[variant] }}.svg')" aria-hidden="true"></span></span>
+  <div class="uif-toast-content"><p class="uif-toast-message">{{ message | escape }}</p>{% if actionLabel %}<button type="button" class="uif-toast-action uif-button ghost">{{ actionLabel | escape }}</button>{% endif %}</div>
+  <button type="button" class="uif-toast-dismiss" aria-label="{{ dismissLabel | escape }}"><span class="uif-icon" style="--uif-icon-src: url('/assets/icons/cross.svg')" aria-hidden="true"></span></button>
+</div>
+{%- endmacro %}
+
+{% macro toastRegion(label='Notifications', position='top-end') -%}
+{%- set position = position if position in ['top-start', 'top-end', 'bottom-start', 'bottom-end'] else 'top-end' -%}
+<div class="uif-toast-region" role="region" aria-label="{{ label | escape }}" data-position="{{ position }}">{{ caller() }}</div>
+{%- endmacro %}
+
+{% macro popover(triggerId='popover-trigger', triggerLabel='Show details', label='Details', placement='bottom', open=false) -%}
+{%- set placement = placement if placement in ['top', 'bottom', 'left', 'right'] else 'bottom' -%}
+<button id="{{ triggerId | escape }}" class="uif-button outline uif-popover-trigger" type="button" aria-haspopup="dialog" aria-controls="{{ triggerId | escape }}-popover" aria-expanded="{{ 'true' if open else 'false' }}">{{ triggerLabel | escape }}</button>
+<uif-popover trigger="{{ triggerId | escape }}" label="{{ label | escape }}" placement="{{ placement }}"{% if open %} open{% endif %}>{{ caller() }}</uif-popover>
+{%- endmacro %}
+
+{% macro breadcrumbItem(item, isCurrent=false) -%}
+<li class="uif-breadcrumbs-item">{% if item.href and not isCurrent %}<a href="{{ item.href | escape }}">{{ item.label | escape }}</a>{% else %}<span{% if isCurrent %} aria-current="page"{% endif %}>{{ item.label | escape }}</span>{% endif %}</li>
+{%- endmacro %}
+
+{% macro breadcrumbDisclosure(items, label) -%}
+{%- if items.length %}
+<li class="uif-breadcrumbs-item uif-breadcrumbs-disclosure-item"><details class="uif-breadcrumbs-disclosure"><summary class="uif-breadcrumbs-disclosure-trigger" aria-label="{{ label }}">…</summary><ol class="uif-breadcrumbs-hidden-list">
+  {%- for item in items %}{{ breadcrumbItem(item) }}{% endfor -%}
+</ol></details></li>
+{%- endif %}
+{%- endmacro %}
+
+{% macro breadcrumbs(items=[], label='Breadcrumb', separator='/', collapseAt=4) -%}
+{%- set currentIndexes = [] -%}
+{%- for item in items -%}
+  {%- if item.current and currentIndexes.length == 0 -%}
+    {%- set currentIndexes = (currentIndexes.push(loop.index0), currentIndexes) -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- set currentIndex = currentIndexes[0] if currentIndexes.length else items.length - 1 -%}
+{%- set shouldCollapse = items.length > collapseAt -%}
+<nav class="uif-breadcrumbs" aria-label="{{ label | escape }}" style="--uif-breadcrumbs-separator: '{{ separator | escape }}';">
+  <ol class="uif-breadcrumbs-list">
+  {%- if shouldCollapse %}
+    {{ breadcrumbItem(items[0], currentIndex == 0) }}
+    {%- if currentIndex == 0 %}
+      {{ breadcrumbItem(items[1]) }}
+      {{ breadcrumbDisclosure(items.slice(2), 'Show following breadcrumb items') }}
+    {%- else %}
+      {{ breadcrumbDisclosure(items.slice(1, currentIndex - 1), 'Show previous breadcrumb items') }}
+      {%- if currentIndex > 1 %}{{ breadcrumbItem(items[currentIndex - 1]) }}{% endif -%}
+      {{ breadcrumbItem(items[currentIndex], true) }}
+      {{ breadcrumbDisclosure(items.slice(currentIndex + 1), 'Show following breadcrumb items') }}
+    {%- endif %}
+  {%- else %}
+    {%- for item in items %}{{ breadcrumbItem(item, loop.index0 == currentIndex) }}{% endfor -%}
+  {%- endif %}
+  </ol>
+</nav>
+{%- endmacro %}
+
+{% macro card(title='', layout='vertical', href='', selectable=false, selected=false, actionLabel='', id='') -%}
+{%- set layout = 'horizontal' if layout == 'horizontal' else 'vertical' -%}
+{%- set cardId = id | trim -%}
+{%- set titleId = cardId + '-title' -%}
+<article class="uif-card" data-layout="{{ layout }}"{% if cardId %} id="{{ cardId | escape }}"{% endif %}{% if title and cardId %} aria-labelledby="{{ titleId | escape }}"{% else %} aria-label="{{ (title or 'Card') | escape }}"{% endif %}{% if selectable %} data-selected="{{ 'true' if selected else 'false' }}"{% endif %}>
+  {%- if title %}<header class="uif-card-header" data-slot="header"><h3 class="uif-card-title"{% if cardId %} id="{{ titleId | escape }}"{% endif %}>{{ title | escape }}</h3></header>{% endif %}
+  <div class="uif-card-body" data-slot="body">{{ caller() }}</div>
+  {%- if selectable or href %}<footer class="uif-card-footer" data-slot="footer">{% if selectable %}<button class="uif-card-control" type="button" aria-pressed="{{ 'true' if selected else 'false' }}">{{ (actionLabel or ('Deselect ' if selected else 'Select ') + (title or 'card')) | escape }}</button>{% else %}<a class="uif-card-control" href="{{ href | escape }}">{{ (actionLabel or 'Open ' + (title or 'card')) | escape }}</a>{% endif %}</footer>{% endif %}
+</article>
+{%- endmacro %}
+
+{% macro tag(label='Tag', size='md', removable=false, icon='', avatarSrc='', removeLabel='') -%}
+<span class="uif-tag{% if size == 'sm' %} sm{% endif %}" role="listitem">
+  {%- if avatarSrc %}<img class="uif-tag-avatar" src="{{ avatarSrc | escape }}" alt="" aria-hidden="true">{% elif icon %}<span class="uif-icon uif-tag-icon" style="--uif-icon-src: url('/assets/icons/{{ icon | escape }}.svg')" aria-hidden="true"></span>{% endif %}
+  <span class="uif-tag-label">{{ label | escape }}</span>
+  {%- if removable %}<button class="uif-tag-remove" type="button" aria-label="{{ (removeLabel or 'Remove ' + label) | escape }}"><span class="uif-icon" style="--uif-icon-src: url('/assets/icons/cross.svg')" aria-hidden="true"></span></button>{% endif %}
+</span>
+{%- endmacro %}
+
+{% macro tagGroup(label='Tags', overflow='wrap') -%}
+<div class="uif-tag-group" role="list" aria-label="{{ label | escape }}" data-overflow="{{ 'scroll' if overflow == 'scroll' else 'wrap' }}">{{ caller() }}</div>
+{%- endmacro %}
+
+{% macro skeleton(shape='text', lines=1, width='', height='') -%}
+{%- set shape = shape if shape in ['text', 'circle', 'rectangle'] else 'text' -%}
+{%- set lines = lines if shape == 'text' and lines > 0 else 1 -%}
+<span class="uif-skeleton-group" aria-hidden="true">
+  {%- for index in range(0, lines) %}<span class="uif-skeleton {{ shape }}{% if lines > 1 and loop.last %} is-last-line{% endif %}"{% if width or height %} style="{% if width %}inline-size: {{ width | escape }};{% endif %}{% if height %} block-size: {{ height | escape }};{% endif %}"{% endif %}></span>{% endfor %}
+</span>
+{%- endmacro %}
+
+{% macro searchField(id='', label='Search', name='search', value='', placeholder='', disabled=false, quiet=false) -%}
+{%- set fieldId = id | trim -%}
+{%- if fieldId %}
+<div class="uif-search-field"{% if quiet %} data-quiet{% endif %}>
+  <label class="uif-search-field-label" for="{{ fieldId | escape }}">{{ label | escape }}</label>
+  <div class="uif-search-field-control">
+    <span class="uif-icon uif-search-field-icon" style="--uif-icon-src: url('/assets/icons/search.svg')" aria-hidden="true"></span>
+    <input class="uif-search-field-input" id="{{ fieldId | escape }}" type="search" name="{{ name | escape }}"{% if value %} value="{{ value | escape }}"{% endif %}{% if placeholder %} placeholder="{{ placeholder | escape }}"{% endif %}{% if disabled %} disabled{% endif %}>
+    <button class="uif-search-field-clear" type="button" aria-label="Clear {{ label | escape }}"{% if disabled or not value %} disabled{% endif %}><span class="uif-icon" style="--uif-icon-src: url('/assets/icons/cross-circled.svg')" aria-hidden="true"></span></button>
+  </div>
+</div>
+{%- else %}<!-- uif.searchField requires a non-empty id -->{% endif %}
+{%- endmacro %}
+
+{% macro numberField(id='', label='Number', name='number', value=0, min='', max='', step=1, disabled=false, readonly=false, invalid=false, error='', format='decimal', currency='EUR', locale='en') -%}
+{%- set fieldId = id | trim -%}
+{%- if fieldId %}
+{%- set valueNumber = value | float -%}
+{%- set hasValue = valueNumber is number and valueNumber == valueNumber and valueNumber - valueNumber == 0 -%}
+{%- set minNumber = min | float -%}
+{%- set hasMin = min !== '' and min !== none and minNumber is number and minNumber == minNumber and minNumber - minNumber == 0 -%}
+{%- set maxNumber = max | float -%}
+{%- set hasMax = max !== '' and max !== none and maxNumber is number and maxNumber == maxNumber and maxNumber - maxNumber == 0 -%}
+{%- set stepNumber = step | float -%}
+{%- set hasStep = stepNumber is number and stepNumber == stepNumber and stepNumber - stepNumber == 0 and stepNumber > 0 -%}
+{%- set stepNumber = stepNumber if hasStep else 1 -%}
+{%- set resolvedFormat = format if format in ['currency', 'percent'] else 'decimal' -%}
+{%- set resolvedCurrency = currency | trim | upper -%}
+{%- set resolvedCurrency = resolvedCurrency if r/^[A-Z]{3}$/.test(resolvedCurrency) else 'EUR' -%}
+{%- set localeValue = locale | trim -%}
+{%- set resolvedLocale = localeValue if r/^[A-Za-z]{2,3}(?:-[A-Za-z]{4})?(?:-(?:[A-Za-z]{2}|[0-9]{3}))?$/.test(localeValue) else 'en' -%}
+{%- set displayValue = 'No value' -%}
+{%- if hasValue and resolvedFormat == 'currency' -%}
+  {%- set displayValue = valueNumber.toLocaleString(resolvedLocale, { style: 'currency', currency: resolvedCurrency }) -%}
+{%- elif hasValue and resolvedFormat == 'percent' -%}
+  {%- set displayValue = (valueNumber / 100).toLocaleString(resolvedLocale, { style: 'percent' }) -%}
+{%- elif hasValue -%}
+  {%- set displayValue = valueNumber.toLocaleString(resolvedLocale) -%}
+{%- endif -%}
+<div class="uif-number-field" data-format="{{ resolvedFormat }}" data-currency="{{ resolvedCurrency }}" data-locale="{{ resolvedLocale }}"{% if invalid %} data-invalid{% endif %}>
+  <label class="uif-number-field-label" for="{{ fieldId | escape }}">{{ label | escape }}</label>
+  <div class="uif-number-field-control">
+    <button class="uif-number-field-step uif-number-field-step-down" type="button" aria-label="Decrease {{ label | escape }}"{% if disabled or readonly %} disabled{% endif %}>−</button>
+    <input class="uif-number-field-input" id="{{ fieldId | escape }}" type="number" name="{{ name | escape }}" value="{{ valueNumber if hasValue else '' }}"{% if hasMin %} min="{{ minNumber }}"{% endif %}{% if hasMax %} max="{{ maxNumber }}"{% endif %} step="{{ stepNumber }}" aria-valuetext="{{ displayValue | escape }}"{% if error %} aria-describedby="{{ fieldId | escape }}-error"{% endif %}{% if invalid %} aria-invalid="true"{% endif %}{% if disabled %} disabled{% endif %}{% if readonly %} readonly{% endif %}>
+    <button class="uif-number-field-step uif-number-field-step-up" type="button" aria-label="Increase {{ label | escape }}"{% if disabled or readonly %} disabled{% endif %}>+</button>
+  </div>
+  <span class="uif-number-field-formatted" id="{{ fieldId | escape }}-formatted">{{ displayValue | escape }}</span>
+  {%- if error %}<p class="uif-number-field-error" id="{{ fieldId | escape }}-error">{{ error | escape }}</p>{% endif %}
+</div>
+{%- else %}<!-- uif.numberField requires a non-empty id -->{% endif %}
+{%- endmacro %}
+
+{% macro segmentedControl(label='Options', name='', value='', options=[], size='md', disabled=false) -%}
+{%- set groupName = name | trim -%}
+{%- if groupName -%}
+{%- set selectedIndex = -1 -%}
+{%- for option in options -%}
+  {%- if selectedIndex < 0 and not option.disabled and option.value == value -%}{%- set selectedIndex = loop.index0 -%}{%- endif -%}
+{%- endfor -%}
+{%- if selectedIndex < 0 -%}
+  {%- for option in options -%}
+    {%- if selectedIndex < 0 and not option.disabled -%}{%- set selectedIndex = loop.index0 -%}{%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
+<fieldset class="uif-segmented-control {{ size if size in ['sm', 'lg'] else 'md' }}"{% if disabled %} disabled{% endif %}>
+  <legend class="uif-segmented-control-label">{{ label | escape }}</legend>
+  <div class="uif-segmented-control-options">
+    {%- for option in options %}
+    <label class="uif-segmented-control-option"><input class="uif-segmented-control-input" type="radio" name="{{ groupName | escape }}" value="{{ option.value | escape }}"{% if loop.index0 == selectedIndex %} checked{% endif %}{% if option.disabled %} disabled{% endif %}><span class="uif-segmented-control-content">{% if option.icon %}<span class="uif-icon" style="--uif-icon-src: url('/assets/icons/{{ option.icon | escape }}.svg')" aria-hidden="true"></span>{% endif %}<span>{{ option.label | escape }}</span></span></label>
+    {%- endfor %}
+  </div>
+</fieldset>
+{%- else -%}<!-- uif.segmentedControl requires a non-empty name -->{%- endif -%}
+{%- endmacro %}
+
+{% macro rangeSlider(id='', label='Range', min=0, max=100, step=1, lower=25, upper=75, minLabel='Minimum', maxLabel='Maximum', disabled=false, invalid=false, error='') -%}
+{%- set fieldId = id | trim -%}
+{%- if fieldId %}
+{%- set minNumber = min | float -%}
+{%- set hasMin = min !== '' and min !== none and minNumber is number and minNumber == minNumber and minNumber - minNumber == 0 -%}
+{%- set minNumber = minNumber if hasMin else 0 -%}
+{%- set maxNumber = max | float -%}
+{%- set hasMax = max !== '' and max !== none and maxNumber is number and maxNumber == maxNumber and maxNumber - maxNumber == 0 -%}
+{%- set maxNumber = maxNumber if hasMax else 100 -%}
+{%- set maxNumber = minNumber if maxNumber < minNumber else maxNumber -%}
+{%- set stepNumber = step | float -%}
+{%- set hasStep = stepNumber is number and stepNumber == stepNumber and stepNumber - stepNumber == 0 and stepNumber > 0 -%}
+{%- set stepNumber = stepNumber if hasStep else 1 -%}
+{%- set lowerNumber = lower | float -%}
+{%- set hasLower = lower !== '' and lower !== none and lowerNumber is number and lowerNumber == lowerNumber and lowerNumber - lowerNumber == 0 -%}
+{%- set lowerNumber = lowerNumber if hasLower else minNumber -%}
+{%- set lowerNumber = minNumber if lowerNumber < minNumber else (maxNumber if lowerNumber > maxNumber else lowerNumber) -%}
+{%- set upperNumber = upper | float -%}
+{%- set hasUpper = upper !== '' and upper !== none and upperNumber is number and upperNumber == upperNumber and upperNumber - upperNumber == 0 -%}
+{%- set upperNumber = upperNumber if hasUpper else maxNumber -%}
+{%- set upperNumber = lowerNumber if upperNumber < lowerNumber else (maxNumber if upperNumber > maxNumber else upperNumber) -%}
+{%- set span = (maxNumber - minNumber) if maxNumber > minNumber else 1 -%}
+<fieldset class="uif-range-slider" data-active-thumb="{{ 'lower' if lowerNumber == upperNumber and lowerNumber == maxNumber else 'upper' }}" style="--uif-range-slider-lower: {{ (lowerNumber - minNumber) / span * 100 }}%; --uif-range-slider-upper: {{ (upperNumber - minNumber) / span * 100 }}%;"{% if disabled %} disabled{% endif %}{% if invalid %} data-invalid{% endif %}>
+  <legend class="uif-range-slider-label">{{ label | escape }}</legend>
+  <div class="uif-range-slider-values"><span class="uif-range-slider-value"><label for="{{ fieldId | escape }}-lower">{{ minLabel | escape }}</label><span class="uif-range-slider-output uif-range-slider-output-lower">{{ lowerNumber }}</span></span><span class="uif-range-slider-value"><label for="{{ fieldId | escape }}-upper">{{ maxLabel | escape }}</label><span class="uif-range-slider-output uif-range-slider-output-upper">{{ upperNumber }}</span></span></div>
+  <div class="uif-range-slider-track"><span class="uif-range-slider-fill" aria-hidden="true"></span><input class="uif-range-slider-input uif-range-slider-input-lower" id="{{ fieldId | escape }}-lower" type="range" name="min" min="{{ minNumber }}" max="{{ upperNumber }}" step="{{ stepNumber }}" value="{{ lowerNumber }}" aria-valuetext="{{ minLabel | escape }}: {{ lowerNumber }}"{% if invalid %} aria-invalid="true"{% endif %}{% if error %} aria-describedby="{{ fieldId | escape }}-error"{% endif %}><input class="uif-range-slider-input uif-range-slider-input-upper" id="{{ fieldId | escape }}-upper" type="range" name="max" min="{{ lowerNumber }}" max="{{ maxNumber }}" step="{{ stepNumber }}" value="{{ upperNumber }}" aria-valuetext="{{ maxLabel | escape }}: {{ upperNumber }}"{% if invalid %} aria-invalid="true"{% endif %}{% if error %} aria-describedby="{{ fieldId | escape }}-error"{% endif %}></div>
+  {%- if error %}<p class="uif-range-slider-error" id="{{ fieldId | escape }}-error">{{ error | escape }}</p>{% endif %}
+</fieldset>
+{%- else %}<!-- uif.rangeSlider requires a non-empty id -->{% endif %}
+{%- endmacro %}
+
+{% macro comboBox(id='', label='Choose an option', name='', value='', placeholder='', options=[], freeform=false, loading=false, disabled=false, readonly=false, invalid=false, error='') -%}
+{%- set fieldId = id | trim -%}
+{%- if fieldId %}
+<uif-combo-box id="{{ fieldId | escape }}" label="{{ label | escape }}"{% if name %} name="{{ name | escape }}"{% endif %}{% if value %} value="{{ value | escape }}"{% endif %}{% if placeholder %} placeholder="{{ placeholder | escape }}"{% endif %}{% if freeform %} freeform{% endif %}{% if loading %} loading{% endif %}{% if disabled %} disabled{% endif %}{% if readonly %} readonly{% endif %}{% if invalid %} invalid{% endif %}{% if error %} error="{{ error | escape }}"{% endif %}>
+  {%- for option in options %}
+  <uif-combo-box-option value="{{ option.value | escape }}" text-value="{{ (option.textValue or option.label or option.value) | escape }}"{% if option.disabled %} disabled{% endif %}>{{ (option.label or option.textValue or option.value) | escape }}</uif-combo-box-option>
+  {%- endfor %}
+</uif-combo-box>
+{%- else %}<!-- uif.comboBox requires a non-empty id -->{% endif %}
+{%- endmacro %}
+
+{% macro dropZone(id='', label='Choose files', description='Choose files with the button or drag and drop them here.', buttonLabel='Choose files', name='', accept='', multiple=false, disabled=false, invalid=false, error='', loading=false, loadingMessage='Processing files…') -%}
+{%- set fieldId = id | trim -%}
+{%- if fieldId %}
+{%- set fieldLabel = label | trim -%}
+{%- set actionLabel = buttonLabel | trim or 'Choose files' -%}
+{%- set hasError = invalid or error -%}
+{%- set status = loadingMessage if loading else error -%}
+{%- if invalid and not status -%}{%- set status = 'Choose supported files.' -%}{%- endif -%}
+<div class="uif-drop-zone"{% if hasError %} data-invalid{% endif %}{% if disabled or loading %} data-disabled{% endif %}>
+  <p class="uif-drop-zone-label" id="{{ fieldId | escape }}-label">{{ fieldLabel | escape }}</p>
+  <p class="uif-drop-zone-description" id="{{ fieldId | escape }}-description">{{ description | escape }}</p>
+  <div class="uif-drop-zone-target" role="group" aria-labelledby="{{ fieldId | escape }}-label" aria-describedby="{{ fieldId | escape }}-description" aria-busy="{{ 'true' if loading else 'false' }}" aria-disabled="{{ 'true' if disabled or loading else 'false' }}"{% if hasError %} data-invalid{% endif %}{% if loading %} data-loading{% endif %}>
+    <input class="uif-drop-zone-input" id="{{ fieldId | escape }}-input" type="file" aria-labelledby="{{ fieldId | escape }}-label{% if fieldLabel | lower != actionLabel | lower %} {{ fieldId | escape }}-button-label{% endif %}" aria-describedby="{{ fieldId | escape }}-description {{ fieldId | escape }}-status" aria-invalid="{{ 'true' if hasError else 'false' }}"{% if name %} name="{{ name | escape }}"{% endif %}{% if accept %} accept="{{ accept | escape }}"{% endif %}{% if multiple %} multiple{% endif %}{% if disabled or loading %} disabled{% endif %}>
+    <label class="uif-button outline uif-drop-zone-button" id="{{ fieldId | escape }}-button-label" for="{{ fieldId | escape }}-input">{{ actionLabel | escape }}</label>
+    <span class="uif-drop-zone-hint" aria-hidden="true">or drag and drop files here</span>
+  </div>
+  <ul class="uif-drop-zone-files" aria-label="Selected files" hidden></ul>
+  <p class="uif-drop-zone-status" id="{{ fieldId | escape }}-status" role="status" aria-live="polite" aria-atomic="true"{% if hasError and not loading %} data-error{% endif %}>{{ status | escape }}</p>
+</div>
+{%- else %}<!-- uif.dropZone requires a non-empty id -->{% endif %}
+{%- endmacro %}
+
+{% macro treeItems(items=[]) -%}
+{%- for item in items %}
+<uif-tree-item value="{{ (item.value or item.label) | escape }}" label="{{ (item.label or item.value) | escape }}"{% if item.expanded %} expanded{% endif %}{% if item.selected %} selected{% endif %}{% if item.lazy %} lazy{% endif %}><span class="uif-tree-item-label">{{ (item.label or item.value) | escape }}</span>{% if item.children %}{{ treeItems(item.children) }}{% endif %}</uif-tree-item>
+{%- endfor %}
+{%- endmacro %}
+
+{% macro treeView(id='', label='Tree', items=[], selection='single', reorderable=false) -%}
+{%- set resolvedSelection = selection if selection in ['single', 'multiple', 'none'] else 'single' -%}
+<uif-tree-view{% if id | trim %} id="{{ id | trim | escape }}"{% endif %} label="{{ label | escape }}" selection="{{ resolvedSelection }}"{% if reorderable %} reorderable{% endif %}>{{ treeItems(items) }}</uif-tree-view>
+{%- endmacro %}
+
+{% macro colorPicker(id='', label='Color', name='', value='#0066CC', swatches='', disabled=false, readonly=false, invalid=false, error='') -%}
+{%- set fieldId = id | trim -%}
+{%- if fieldId %}
+<uif-color-picker id="{{ fieldId | escape }}" label="{{ label | escape }}"{% if name %} name="{{ name | escape }}"{% endif %}{% if value %} value="{{ value | escape }}"{% endif %}{% if swatches %} swatches="{{ swatches | escape }}"{% endif %}{% if disabled %} disabled{% endif %}{% if readonly %} readonly{% endif %}{% if invalid %} invalid{% endif %}{% if error %} error="{{ error | escape }}"{% endif %}></uif-color-picker>
+{%- else %}<!-- uif.colorPicker requires a non-empty id -->{% endif %}
+{%- endmacro %}
+
 {% macro illustratedMessage(preset='empty', heading='', description='', illustrationIcon='', actionLabel='', actionHref='', actionVariant='solid', size='md') -%}
 {%- if actionHref and not r/^(?:https?:|mailto:|tel:|\/|#)/.test(actionHref) -%}{%- set actionHref = '#' -%}{%- endif -%}
 {%- set presets = {

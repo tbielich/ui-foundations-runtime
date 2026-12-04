@@ -1365,6 +1365,111 @@
     container.append(element);
     return { element: container, code: container.outerHTML };
   };
+  const renderVanillaToast = ({ props }) => {
+    const region = document.createElement("uif-toast-region");
+    region.setAttribute("label", "Notifications");
+    region.setAttribute("position", String(props.position || "top-end"));
+    const toast = document.createElement("uif-toast");
+    toast.setAttribute("message", String(props.message || "Your booking was saved."));
+    toast.setAttribute("variant", String(props.variant || "info"));
+    toast.setAttribute("duration", String(props.duration ?? "0"));
+    if (props.urgency && props.urgency !== "auto") toast.setAttribute("urgency", String(props.urgency));
+    if (props.actionLabel) toast.setAttribute("action-label", String(props.actionLabel));
+    region.append(toast);
+    const container = document.createElement("div");
+    container.style.position = "relative";
+    container.style.minBlockSize = "14rem";
+    container.style.inlineSize = "100%";
+    container.append(region);
+    return { element: container, code: container.innerHTML };
+  };
+
+  const renderVanillaPopover = ({ props }) => {
+    const wrapper = document.createElement("div");
+    wrapper.style.minBlockSize = "12rem";
+    wrapper.style.inlineSize = "100%";
+    wrapper.style.minInlineSize = "0";
+    const trigger = document.createElement("button");
+    trigger.id = "popover-playground-trigger";
+    trigger.className = "uif-button outline uif-popover-trigger";
+    trigger.type = "button";
+    trigger.textContent = String(props.triggerLabel || "Show booking details");
+    const popover = document.createElement("uif-popover");
+    popover.setAttribute("trigger", trigger.id);
+    popover.setAttribute("label", String(props.label || "Booking details"));
+    popover.setAttribute("placement", String(props.placement || "bottom"));
+    const content = document.createElement("p");
+    content.textContent = String(props.content || "Your fare can be changed before departure.");
+    const link = document.createElement("a");
+    link.href = "#popover-playground-controls";
+    link.textContent = "Review fare conditions";
+    popover.append(content, link);
+    wrapper.append(trigger, popover);
+    return { element: wrapper, code: wrapper.innerHTML };
+  };
+
+  const renderVanillaBreadcrumbs = ({ props }) => {
+    const element = document.createElement("uif-breadcrumbs");
+    element.setAttribute("label", String(props.label || "Breadcrumb"));
+    element.setAttribute("separator", String(props.separator || "/"));
+    element.setAttribute("collapse-at", String(props.collapseAt || 4));
+    ["Home", "Holidays", "Spain", "Mallorca", "Booking"].forEach((label, index, labels) => {
+      const item = document.createElement(index === labels.length - 1 ? "span" : "a");
+      if (item instanceof HTMLAnchorElement) item.href = `#${label.toLowerCase()}`;
+      if (index === labels.length - 1) item.setAttribute("aria-current", "page");
+      item.textContent = label;
+      element.append(item);
+    });
+    return { element, code: element.outerHTML };
+  };
+
+  const renderVanillaCard = ({ props }) => {
+    const element = document.createElement("uif-card");
+    element.setAttribute("title", String(props.title || "Mallorca escape"));
+    element.setAttribute("layout", String(props.layout || "vertical"));
+    element.setAttribute("action-label", String(props.actionLabel || "View Mallorca escape"));
+    if (asBoolean(props.selectable)) element.setAttribute("selectable", "");
+    else element.setAttribute("href", "#mallorca");
+    if (asBoolean(props.selected)) element.setAttribute("selected", "");
+    const media = document.createElement("div");
+    media.setAttribute("slot", "media");
+    media.textContent = "Coastal holiday";
+    const body = document.createElement("p");
+    body.setAttribute("slot", "body");
+    body.textContent = "Seven nights with breakfast and direct flights.";
+    const footer = document.createElement("strong");
+    footer.setAttribute("slot", "footer");
+    footer.textContent = "From €499";
+    element.append(media, body, footer);
+    return { element, code: element.outerHTML };
+  };
+
+  const renderVanillaTag = ({ props }) => {
+    const group = document.createElement("uif-tag-group");
+    group.setAttribute("label", "Selected filters");
+    group.setAttribute("overflow", String(props.overflow || "wrap"));
+    [String(props.label || "Family"), "Beach", "Breakfast included"].forEach((label, index) => {
+      const tag = document.createElement("uif-tag");
+      tag.setAttribute("label", label);
+      tag.setAttribute("size", String(props.size || "md"));
+      if (index === 0 && props.icon) tag.setAttribute("icon", String(props.icon));
+      if (asBoolean(props.removable)) tag.setAttribute("removable", "");
+      group.append(tag);
+    });
+    return { element: group, code: group.outerHTML };
+  };
+
+  const renderVanillaSkeleton = ({ props }) => {
+    const region = document.createElement("section");
+    region.setAttribute("aria-busy", "true");
+    region.setAttribute("aria-label", "Loading holiday details");
+    const element = document.createElement("uif-skeleton");
+    element.setAttribute("shape", String(props.shape || "text"));
+    element.setAttribute("lines", String(props.lines || 3));
+    region.append(element);
+    return { element: region, code: region.outerHTML };
+  };
+
   const renderVanillaIllustratedMessage = ({ props }) => {
     const element = document.createElement("uif-illustrated-message");
     if (props.preset !== undefined) element.setAttribute("preset", String(props.preset));
@@ -1380,6 +1485,131 @@
     container.dataset.scale = ["small", "medium", "large"].includes(props.scale) ? props.scale : "medium";
     container.append(element);
     return { element: container, code: container.outerHTML };
+  };
+
+  const renderVanillaInputControl = ({ props }, kind) => {
+    const element = document.createElement(`uif-${kind}`);
+    const attributes = {
+      label: "label",
+      name: "name",
+      value: "value",
+      placeholder: "placeholder",
+      min: "min",
+      max: "max",
+      step: "step",
+      format: "format",
+      currency: "currency",
+      locale: "locale",
+      size: "size",
+      lower: "lower",
+      upper: "upper",
+      minLabel: "min-label",
+      maxLabel: "max-label",
+      error: "error",
+    };
+    Object.entries(attributes).forEach(([property, attribute]) => {
+      if (props[property] !== undefined && String(props[property]) !== "") {
+        element.setAttribute(attribute, String(props[property]));
+      }
+    });
+    ["disabled", "readonly", "invalid", "quiet"].forEach((property) => {
+      if (asBoolean(props[property])) element.setAttribute(property, "");
+    });
+    if (kind === "segmented-control") {
+      [
+        ["list", "List", "list"],
+        ["grid", "Grid", "view"],
+        ["map", "Map", "location"],
+      ].forEach(([value, label, icon], index) => {
+        const option = document.createElement("span");
+        option.dataset.value = value;
+        option.dataset.label = label;
+        option.dataset.icon = icon;
+        if (index === 2 && asBoolean(props.disableLast)) option.dataset.disabled = "";
+        element.append(option);
+      });
+    }
+    return { element, code: element.outerHTML };
+  };
+
+  const renderVanillaComboBox = ({ props }) => {
+    const element = document.createElement("uif-combo-box");
+    element.setAttribute("label", String(props.label || "Destination"));
+    element.setAttribute("name", "destination");
+    element.setAttribute("placeholder", String(props.placeholder || "Search destinations"));
+    ["freeform", "loading", "readonly", "disabled", "invalid"].forEach((property) => {
+      if (asBoolean(props[property])) element.setAttribute(property, "");
+    });
+    if (props.error) element.setAttribute("error", String(props.error));
+    [
+      ["pmi", "Palma de Mallorca", "Palma de Mallorca — PMI"],
+      ["tfs", "Tenerife", "Tenerife — TFS"],
+      ["lpa", "Gran Canaria", "Gran Canaria — LPA"],
+      ["fao", "Faro", "Faro — FAO"],
+    ].forEach(([value, textValue, label]) => {
+      const option = document.createElement("uif-combo-box-option");
+      option.setAttribute("value", value);
+      option.setAttribute("text-value", textValue);
+      const name = document.createElement("strong");
+      name.textContent = label;
+      option.append(name);
+      element.append(option);
+    });
+    return { element, code: element.outerHTML };
+  };
+
+  const renderVanillaDropZone = ({ props }) => {
+    const element = document.createElement("uif-drop-zone");
+    element.setAttribute("label", String(props.label || "Travel documents"));
+    element.setAttribute("description", String(props.description || "PDF or image files"));
+    element.setAttribute("name", "documents");
+    element.setAttribute("accept", String(props.accept || ".pdf,image/*"));
+    ["multiple", "loading", "disabled", "invalid"].forEach((property) => {
+      if (asBoolean(props[property])) element.setAttribute(property, "");
+    });
+    if (props.error) element.setAttribute("error", String(props.error));
+    return { element, code: element.outerHTML };
+  };
+
+  const renderVanillaTreeView = ({ props }) => {
+    const element = document.createElement("uif-tree-view");
+    element.setAttribute("label", String(props.label || "Destinations"));
+    element.setAttribute("selection", ["single", "multiple", "none"].includes(props.selection) ? props.selection : "multiple");
+    if (asBoolean(props.reorderable)) element.setAttribute("reorderable", "");
+
+    const item = (value, label, attributes = {}, children = []) => {
+      const node = document.createElement("uif-tree-item");
+      node.setAttribute("value", value);
+      node.setAttribute("label", label);
+      Object.entries(attributes).forEach(([name, enabled]) => {
+        if (enabled) node.setAttribute(name, "");
+      });
+      node.append(...children);
+      return node;
+    };
+    element.append(
+      item("europe", "Europe", { expanded: true }, [item("spain", "Spain"), item("greece", "Greece")]),
+      item("americas", "Americas", {}, [item("mexico", "Mexico"), item("canada", "Canada")]),
+    );
+    if (asBoolean(props.lazy)) {
+      element.append(item("islands", "Islands", { lazy: true }));
+      element.addEventListener("uif-load", (event) => {
+        if (event.detail.value === "islands") event.detail.resolve([{ value: "crete", label: "Crete" }]);
+      });
+    }
+    return { element, code: element.outerHTML };
+  };
+
+  const renderVanillaColorPicker = ({ props }) => {
+    const element = document.createElement("uif-color-picker");
+    element.setAttribute("label", String(props.label || "Brand color"));
+    element.setAttribute("name", "brandColor");
+    element.setAttribute("value", String(props.value || "#0066CC"));
+    ["readonly", "disabled", "invalid"].forEach((property) => {
+      if (asBoolean(props[property])) element.setAttribute(property, "");
+    });
+    if (props.error) element.setAttribute("error", String(props.error));
+    return { element, code: element.outerHTML };
   };
 
   global.UIPlaygroundRenderers = {
@@ -1412,6 +1642,20 @@
       "progress-bar": renderVanillaProgressBar,
       "inline-alert": renderVanillaInlineAlert,
       "illustrated-message": renderVanillaIllustratedMessage,
+      "toast": renderVanillaToast,
+      "popover": renderVanillaPopover,
+      "breadcrumbs": renderVanillaBreadcrumbs,
+      "card": renderVanillaCard,
+      "tag": renderVanillaTag,
+      "skeleton": renderVanillaSkeleton,
+      "search-field": (state) => renderVanillaInputControl(state, "search-field"),
+      "number-field": (state) => renderVanillaInputControl(state, "number-field"),
+      "segmented-control": (state) => renderVanillaInputControl(state, "segmented-control"),
+      "range-slider": (state) => renderVanillaInputControl(state, "range-slider"),
+      "combo-box": renderVanillaComboBox,
+      "color-picker": renderVanillaColorPicker,
+      "drop-zone": renderVanillaDropZone,
+      "tree-view": renderVanillaTreeView,
 
     },
   };

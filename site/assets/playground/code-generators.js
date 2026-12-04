@@ -386,6 +386,217 @@
     return withContainerScale("<uif-" + kind + (parts.length ? " " + parts.join(" ") : "") + "></uif-" + kind + ">", p);
   }
 
+  function toastCode(state, format) {
+    var p = state.props;
+    var message = String(p.message || "Your booking was saved.");
+    var variant = ["info", "success", "warning", "error"].includes(p.variant) ? p.variant : "info";
+    var duration = p.duration === undefined || p.duration === "" ? 0 : Number(p.duration);
+    if (!Number.isFinite(duration) || duration < 0) duration = 0;
+    var urgency = ["polite", "assertive"].includes(p.urgency) ? p.urgency : "";
+    var actionLabel = String(p.actionLabel || "");
+    var position = ["top-start", "top-end", "bottom-start", "bottom-end"].includes(p.position) ? p.position : "top-end";
+    if (format === "njk") {
+      var args = ["message=" + JSON.stringify(message), "variant=" + JSON.stringify(variant), "duration=" + duration];
+      if (urgency) args.push("urgency=" + JSON.stringify(urgency));
+      if (actionLabel) args.push("actionLabel=" + JSON.stringify(actionLabel));
+      return "{% call uif.toastRegion(label=\"Notifications\", position=" + JSON.stringify(position) + ") %}{{ uif.toast(" + args.join(", ") + ") }}{% endcall %}";
+    }
+    var attrs = [
+      'variant="' + quoteAttr(variant) + '"',
+      'message="' + quoteAttr(message) + '"',
+      'duration="' + duration + '"',
+    ];
+    if (urgency) attrs.push('urgency="' + quoteAttr(urgency) + '"');
+    if (actionLabel) attrs.push('action-label="' + quoteAttr(actionLabel) + '"');
+    return '<uif-toast-region label="Notifications" position="' + quoteAttr(position) + '">\n  <uif-toast ' + attrs.join(" ") + '></uif-toast>\n</uif-toast-region>';
+  }
+
+  function popoverCode(state, format) {
+    var p = state.props;
+    var triggerLabel = String(p.triggerLabel || "Show booking details");
+    var label = String(p.label || "Booking details");
+    var content = String(p.content || "Your fare can be changed before departure.");
+    var placement = ["top", "bottom", "left", "right"].includes(p.placement) ? p.placement : "bottom";
+    if (format === "njk") {
+      return '{% call uif.popover(triggerId="popover-example-trigger", triggerLabel=' + JSON.stringify(triggerLabel) + ', label=' + JSON.stringify(label) + ', placement=' + JSON.stringify(placement) + ') %}<p>' + quoteAttr(content) + '</p><a href="#fare-conditions">Review fare conditions</a>{% endcall %}';
+    }
+    return '<button id="popover-example-trigger" type="button" aria-haspopup="dialog" aria-controls="popover-example" aria-expanded="false">' + quoteAttr(triggerLabel) + '</button>\n<uif-popover trigger="popover-example-trigger" label="' + quoteAttr(label) + '" placement="' + quoteAttr(placement) + '">\n  <p>' + quoteAttr(content) + '</p>\n  <a href="#fare-conditions">Review fare conditions</a>\n</uif-popover>';
+  }
+
+  function contentPrimitiveCode(state, kind, format) {
+    var p = state.props;
+    if (kind === "breadcrumbs") {
+      if (format === "njk") return '{{ uif.breadcrumbs(items=[{label: "Home", href: "/"}, {label: "Holidays", href: "/holidays"}, {label: "Spain", href: "/spain"}, {label: "Mallorca", href: "/mallorca"}, {label: "Booking", current: true}], label=' + JSON.stringify(String(p.label || "Breadcrumb")) + ', separator=' + JSON.stringify(String(p.separator || "/")) + ', collapseAt=' + Number(p.collapseAt || 4) + ') }}';
+      return '<uif-breadcrumbs label="' + quoteAttr(String(p.label || "Breadcrumb")) + '" separator="' + quoteAttr(String(p.separator || "/")) + '" collapse-at="' + Number(p.collapseAt || 4) + '">\n  <a href="/">Home</a>\n  <a href="/holidays">Holidays</a>\n  <a href="/spain">Spain</a>\n  <a href="/mallorca">Mallorca</a>\n  <span aria-current="page">Booking</span>\n</uif-breadcrumbs>';
+    }
+    if (kind === "card") {
+      var title = String(p.title || "Mallorca escape");
+      var layout = p.layout === "horizontal" ? "horizontal" : "vertical";
+      var selectable = p.selectable === true || p.selectable === "true";
+      var selected = p.selected === true || p.selected === "true";
+      if (format === "njk") return '{% call uif.card(id="card-example", title=' + JSON.stringify(title) + ', layout=' + JSON.stringify(layout) + (selectable ? ', selectable=true, selected=' + selected : ', href="#mallorca"') + ') %}<p>Seven nights with breakfast and direct flights.</p>{% endcall %}';
+      return '<uif-card title="' + quoteAttr(title) + '" layout="' + layout + '"' + (selectable ? ' selectable' + (selected ? ' selected' : '') : ' href="#mallorca"') + '>\n  <p slot="body">Seven nights with breakfast and direct flights.</p>\n  <strong slot="footer">From €499</strong>\n</uif-card>';
+    }
+    if (kind === "tag") {
+      var label = String(p.label || "Family");
+      var size = p.size === "sm" ? "sm" : "md";
+      var removable = p.removable === true || p.removable === "true";
+      if (format === "njk") return '{% call uif.tagGroup(label="Selected filters") %}{{ uif.tag(label=' + JSON.stringify(label) + ', size="' + size + '", removable=' + removable + ') }}{{ uif.tag(label="Beach", size="' + size + '", removable=' + removable + ') }}{% endcall %}';
+      return '<uif-tag-group label="Selected filters">\n  <uif-tag label="' + quoteAttr(label) + '" size="' + size + '"' + (removable ? ' removable' : '') + '></uif-tag>\n  <uif-tag label="Beach" size="' + size + '"' + (removable ? ' removable' : '') + '></uif-tag>\n</uif-tag-group>';
+    }
+    var shape = ["text", "circle", "rectangle"].includes(p.shape) ? p.shape : "text";
+    var lines = Math.max(1, Number(p.lines || 3));
+    if (format === "njk") return '<section aria-busy="true" aria-label="Loading holiday details">{{ uif.skeleton(shape="' + shape + '", lines=' + lines + ') }}</section>';
+    return '<section aria-busy="true" aria-label="Loading holiday details">\n  <uif-skeleton shape="' + shape + '" lines="' + lines + '"></uif-skeleton>\n</section>';
+  }
+
+  function inputControlCode(state, kind, format) {
+    var p = state.props;
+    var macro = {
+      "search-field": "searchField",
+      "number-field": "numberField",
+      "segmented-control": "segmentedControl",
+      "range-slider": "rangeSlider",
+    }[kind];
+    var fields = {
+      "search-field": ["label", "name", "value", "placeholder", "disabled", "quiet"],
+      "number-field": ["label", "name", "value", "min", "max", "step", "disabled", "readonly", "invalid", "error", "format", "currency", "locale"],
+      "segmented-control": ["label", "name", "value", "size", "disabled"],
+      "range-slider": ["label", "min", "max", "step", "lower", "upper", "minLabel", "maxLabel", "disabled", "invalid", "error"],
+    }[kind];
+    var booleans = ["disabled", "readonly", "invalid", "quiet"];
+    var numbers = ["value", "min", "max", "step", "lower", "upper"];
+    var attributes = { minLabel: "min-label", maxLabel: "max-label" };
+    var parts = [];
+    if (format === "njk" && kind !== "segmented-control") parts.push('id="' + kind + '-example"');
+    if (format === "njk" && kind === "segmented-control" && !String(p.name || "").trim()) {
+      parts.push('name="segmented-control-example"');
+    }
+    fields.forEach(function (field) {
+      var value = p[field];
+      if (value === undefined || value === "" || value === false) return;
+      if (format === "njk") {
+        if (booleans.includes(field)) {
+          if (value === true || value === "true") parts.push(field + "=true");
+        }
+        else if (numbers.includes(field) && Number.isFinite(Number(value))) parts.push(field + "=" + Number(value));
+        else parts.push(field + "=" + JSON.stringify(String(value)));
+      } else if (booleans.includes(field)) {
+        if (value === true || value === "true") parts.push(attributes[field] || field);
+      } else {
+        parts.push((attributes[field] || field) + '="' + quoteAttr(String(value)) + '"');
+      }
+    });
+    if (kind === "segmented-control") {
+      if (format === "njk") {
+        parts.push('options=[{value: "list", label: "List", icon: "list"}, {value: "grid", label: "Grid", icon: "view"}, {value: "map", label: "Map", icon: "location"}]');
+        return "{{ uif." + macro + "(" + parts.join(", ") + ") }}";
+      }
+      return "<uif-segmented-control" + (parts.length ? " " + parts.join(" ") : "") + ">\n  <span data-value=\"list\" data-label=\"List\" data-icon=\"list\"></span>\n  <span data-value=\"grid\" data-label=\"Grid\" data-icon=\"view\"></span>\n  <span data-value=\"map\" data-label=\"Map\" data-icon=\"location\"></span>\n</uif-segmented-control>";
+    }
+    if (format === "njk") return "{{ uif." + macro + "(" + parts.join(", ") + ") }}";
+    return "<uif-" + kind + (parts.length ? " " + parts.join(" ") : "") + "></uif-" + kind + ">";
+  }
+
+  function dropZoneCode(state, format) {
+    var p = state.props;
+    var attributes = [];
+    var label = String(p.label || "Travel documents");
+    var description = String(p.description || "PDF or image files");
+    var accept = String(p.accept || ".pdf,image/*");
+    if (format === "njk") {
+      attributes.push('id="drop-zone-example"');
+      attributes.push("label=" + JSON.stringify(label));
+      attributes.push("description=" + JSON.stringify(description));
+      attributes.push('name="documents"');
+      attributes.push("accept=" + JSON.stringify(accept));
+      ["multiple", "loading", "disabled", "invalid"].forEach(function (name) {
+        if (p[name] === true || p[name] === "true") attributes.push(name + "=true");
+      });
+      if (p.error) attributes.push("error=" + JSON.stringify(String(p.error)));
+      return "{{ uif.dropZone(" + attributes.join(", ") + ") }}";
+    }
+    attributes.push('label="' + quoteAttr(label) + '"');
+    attributes.push('description="' + quoteAttr(description) + '"');
+    attributes.push('name="documents"');
+    attributes.push('accept="' + quoteAttr(accept) + '"');
+    ["multiple", "loading", "disabled", "invalid"].forEach(function (name) {
+      if (p[name] === true || p[name] === "true") attributes.push(name);
+    });
+    if (p.error) attributes.push('error="' + quoteAttr(String(p.error)) + '"');
+    return "<uif-drop-zone " + attributes.join(" ") + "></uif-drop-zone>";
+  }
+
+  function treeViewCode(state, format) {
+    var p = state.props;
+    var label = String(p.label || "Destinations");
+    var selection = ["single", "multiple", "none"].includes(p.selection) ? p.selection : "multiple";
+    var reorderable = p.reorderable === true || p.reorderable === "true";
+    var lazy = p.lazy === true || p.lazy === "true";
+    if (format === "njk") {
+      var items = '[{value: "europe", label: "Europe", expanded: true, children: [{value: "spain", label: "Spain"}, {value: "greece", label: "Greece"}]}, {value: "americas", label: "Americas", children: [{value: "mexico", label: "Mexico"}, {value: "canada", label: "Canada"}]}' + (lazy ? ', {value: "islands", label: "Islands", lazy: true}' : "") + "]";
+      return "{{ uif.treeView(id=\"tree-view-example\", label=" + JSON.stringify(label) + ", selection=\"" + selection + "\", reorderable=" + (reorderable ? "true" : "false") + ", items=" + items + ") }}";
+    }
+    return '<uif-tree-view label="' + quoteAttr(label) + '" selection="' + selection + '"' + (reorderable ? " reorderable" : "") + '>\n' +
+      '  <uif-tree-item value="europe" label="Europe" expanded>\n    <uif-tree-item value="spain" label="Spain"></uif-tree-item>\n    <uif-tree-item value="greece" label="Greece"></uif-tree-item>\n  </uif-tree-item>\n' +
+      '  <uif-tree-item value="americas" label="Americas">\n    <uif-tree-item value="mexico" label="Mexico"></uif-tree-item>\n    <uif-tree-item value="canada" label="Canada"></uif-tree-item>\n  </uif-tree-item>' +
+      (lazy ? '\n  <uif-tree-item value="islands" label="Islands" lazy></uif-tree-item>' : "") +
+      "\n</uif-tree-view>";
+  }
+
+  function colorPickerCode(state, format) {
+    var p = state.props;
+    var attributes = [];
+    var label = String(p.label || "Brand color");
+    var value = String(p.value || "#0066CC");
+    if (format === "njk") {
+      attributes.push('id="color-picker-example"');
+      attributes.push("label=" + JSON.stringify(label));
+      attributes.push('name="brandColor"');
+      attributes.push("value=" + JSON.stringify(value));
+      ["readonly", "disabled", "invalid"].forEach(function (name) {
+        if (p[name] === true || p[name] === "true") attributes.push(name + "=true");
+      });
+      if (p.error) attributes.push("error=" + JSON.stringify(String(p.error)));
+      return "{{ uif.colorPicker(" + attributes.join(", ") + ") }}";
+    }
+    attributes.push('label="' + quoteAttr(label) + '"');
+    attributes.push('name="brandColor"');
+    attributes.push('value="' + quoteAttr(value) + '"');
+    ["readonly", "disabled", "invalid"].forEach(function (name) {
+      if (p[name] === true || p[name] === "true") attributes.push(name);
+    });
+    if (p.error) attributes.push('error="' + quoteAttr(String(p.error)) + '"');
+    return "<uif-color-picker " + attributes.join(" ") + "></uif-color-picker>";
+  }
+
+  function comboBoxCode(state, format) {
+    var p = state.props;
+    var attributes = [];
+    var label = String(p.label || "Destination");
+    var placeholder = String(p.placeholder || "Search destinations");
+    if (format === "njk") {
+      attributes.push('id="combo-box-example"');
+      attributes.push("label=" + JSON.stringify(label));
+      attributes.push('name="destination"');
+      attributes.push("placeholder=" + JSON.stringify(placeholder));
+      ["freeform", "loading", "readonly", "disabled", "invalid"].forEach(function (name) {
+        if (p[name] === true || p[name] === "true") attributes.push(name + "=true");
+      });
+      if (p.error) attributes.push("error=" + JSON.stringify(String(p.error)));
+      attributes.push('options=[{value: "pmi", textValue: "Palma de Mallorca", label: "Palma de Mallorca — PMI"}, {value: "tfs", textValue: "Tenerife", label: "Tenerife — TFS"}, {value: "lpa", textValue: "Gran Canaria", label: "Gran Canaria — LPA"}]');
+      return "{{ uif.comboBox(" + attributes.join(", ") + ") }}";
+    }
+    attributes.push('label="' + quoteAttr(label) + '"');
+    attributes.push('name="destination"');
+    attributes.push('placeholder="' + quoteAttr(placeholder) + '"');
+    ["freeform", "loading", "readonly", "disabled", "invalid"].forEach(function (name) {
+      if (p[name] === true || p[name] === "true") attributes.push(name);
+    });
+    if (p.error) attributes.push('error="' + quoteAttr(String(p.error)) + '"');
+    return '<uif-combo-box ' + attributes.join(" ") + '>\n  <uif-combo-box-option value="pmi" text-value="Palma de Mallorca"><strong>Palma de Mallorca — PMI</strong></uif-combo-box-option>\n  <uif-combo-box-option value="tfs" text-value="Tenerife"><strong>Tenerife — TFS</strong></uif-combo-box-option>\n  <uif-combo-box-option value="lpa" text-value="Gran Canaria"><strong>Gran Canaria — LPA</strong></uif-combo-box-option>\n</uif-combo-box>';
+  }
+
   global.UIPlaygroundCodeGenerators = {
     njk: {
       "status-light": function (state) { return indicatorArgs(state, "status-light", "njk"); },
@@ -393,6 +604,20 @@
       "progress-bar": function (state) { return indicatorArgs(state, "progress-bar", "njk"); },
       "inline-alert": function (state) { return messageArgs(state, "inline-alert", "njk"); },
       "illustrated-message": function (state) { return messageArgs(state, "illustrated-message", "njk"); },
+      "toast": function (state) { return toastCode(state, "njk"); },
+      "popover": function (state) { return popoverCode(state, "njk"); },
+      "breadcrumbs": function (state) { return contentPrimitiveCode(state, "breadcrumbs", "njk"); },
+      "card": function (state) { return contentPrimitiveCode(state, "card", "njk"); },
+      "tag": function (state) { return contentPrimitiveCode(state, "tag", "njk"); },
+      "skeleton": function (state) { return contentPrimitiveCode(state, "skeleton", "njk"); },
+      "search-field": function (state) { return inputControlCode(state, "search-field", "njk"); },
+      "number-field": function (state) { return inputControlCode(state, "number-field", "njk"); },
+      "segmented-control": function (state) { return inputControlCode(state, "segmented-control", "njk"); },
+      "range-slider": function (state) { return inputControlCode(state, "range-slider", "njk"); },
+      "combo-box": function (state) { return comboBoxCode(state, "njk"); },
+      "color-picker": function (state) { return colorPickerCode(state, "njk"); },
+      "drop-zone": function (state) { return dropZoneCode(state, "njk"); },
+      "tree-view": function (state) { return treeViewCode(state, "njk"); },
 
       dialog: njkDialog,
       button: njkButton, input: njkInput, checkbox: njkCheckbox,
@@ -461,6 +686,20 @@
       "progress-bar": function (state) { return indicatorArgs(state, "progress-bar", "wc"); },
       "inline-alert": function (state) { return messageArgs(state, "inline-alert", "wc"); },
       "illustrated-message": function (state) { return messageArgs(state, "illustrated-message", "wc"); },
+      "toast": function (state) { return toastCode(state, "wc"); },
+      "popover": function (state) { return popoverCode(state, "wc"); },
+      "breadcrumbs": function (state) { return contentPrimitiveCode(state, "breadcrumbs", "wc"); },
+      "card": function (state) { return contentPrimitiveCode(state, "card", "wc"); },
+      "tag": function (state) { return contentPrimitiveCode(state, "tag", "wc"); },
+      "skeleton": function (state) { return contentPrimitiveCode(state, "skeleton", "wc"); },
+      "search-field": function (state) { return inputControlCode(state, "search-field", "wc"); },
+      "number-field": function (state) { return inputControlCode(state, "number-field", "wc"); },
+      "segmented-control": function (state) { return inputControlCode(state, "segmented-control", "wc"); },
+      "range-slider": function (state) { return inputControlCode(state, "range-slider", "wc"); },
+      "combo-box": function (state) { return comboBoxCode(state, "wc"); },
+      "color-picker": function (state) { return colorPickerCode(state, "wc"); },
+      "drop-zone": function (state) { return dropZoneCode(state, "wc"); },
+      "tree-view": function (state) { return treeViewCode(state, "wc"); },
 
       dialog: wcDialog,
       button: wcButton, input: wcInput, checkbox: wcCheckbox,
