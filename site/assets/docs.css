@@ -24,7 +24,7 @@
   /* Headline face for docs chrome only (Inter stays the text/UI face). */
   --docs-font-display: "UIF Studio Roboto Slab", "Roboto Slab", Georgia, serif;
   --docs-code-font:
-    var(--font-family-mono, "SFMono-Regular"), Menlo, Monaco, Consolas,
+    var(--uif-semantic-scale-font-family-mono, var(--font-family-mono, "SFMono-Regular")), Menlo, Monaco, Consolas,
     "Liberation Mono", "Courier New", monospace;
   --docs-surface-white: #ffffff;
   --docs-surface-0: #f1f3ed;
@@ -51,7 +51,7 @@ body {
 
 .docs-shell {
   display: grid;
-  grid-template-columns: var(--docs-sidebar-width) minmax(0, 1fr);
+  grid-template-columns: max-content minmax(0, 1fr);
   min-height: 100vh;
 }
 
@@ -86,6 +86,18 @@ body {
 .docs-nav {
   display: grid;
   gap: 20px;
+}
+
+/* Let navigation labels determine the desktop sidebar width. */
+@media (min-width: 761px) {
+  .docs-sidebar .docs-nav {
+    white-space: nowrap;
+  }
+
+  .docs-sidebar .docs-search {
+    contain: inline-size;
+    min-inline-size: 0;
+  }
 }
 
 /* ─── Collapsible nav groups ─── */
@@ -195,6 +207,15 @@ details[open] > .docs-nav-group-toggle::before {
   color: var(--docs-text-0);
   box-shadow: var(--docs-shadow-sm);
   font-weight: 700;
+}
+
+.docs-nav-group-toggle > a {
+  flex: 1;
+  padding: 0;
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
 }
 
 .docs-main {
@@ -759,7 +780,7 @@ pre.playground-code[class*="language-"] > code[class*="language-"] {
   background: #0a0f15;
 }
 
-pre {
+pre:not(.uif-code) {
   overflow: auto;
   border-radius: 12px;
   border: 1px solid var(--docs-border);
@@ -2186,6 +2207,7 @@ html[data-brand="c"] .palette-group[data-brand-scope="b"] {
 .docs-search-input {
   width: 100%;
   padding: 8px 12px;
+  padding-inline-start: 36px;
   border: 1px solid var(--docs-border);
   border-radius: 10px;
   background: var(--docs-surface-1);
@@ -2194,6 +2216,17 @@ html[data-brand="c"] .palette-group[data-brand-scope="b"] {
   font-size: 0.88rem;
   outline: none;
   box-sizing: border-box;
+}
+
+.docs-search-icon {
+  position: absolute;
+  inset-inline-start: 12px;
+  top: 10px;
+  inline-size: 16px;
+  block-size: 16px;
+  background: var(--docs-text-1);
+  mask: url("./icons/search.svg") center / contain no-repeat;
+  pointer-events: none;
 }
 
 .docs-search-input::placeholder {
@@ -3524,3 +3557,44 @@ details.color-family > .color-table-wrap {
 
 .docs-overview-grid { color-scheme: light; }
 .docs-hero-preview-stage[data-mode="dark"] .docs-overview-grid { color-scheme: dark; }
+
+/* Shared preview context: brand left, scheme centred, optional scale right. */
+.docs-hero-preview-controls:not(.docs-content-footer) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+}
+.docs-hero-preview-controls > [data-hero-group="brand"] { grid-column: 1; justify-self: start; }
+.docs-hero-preview-controls > [data-hero-group="mode"] { grid-column: 2; justify-self: center; }
+.docs-hero-preview-controls > [data-hero-group="scale"] { grid-column: 3; justify-self: end; }
+@media (max-width: 600px) {
+  .docs-hero-preview-controls:not(.docs-content-footer) { display: flex; justify-content: space-between; flex-wrap: wrap; }
+}
+
+.docs-hero-preview-controls.docs-content-footer {
+  justify-content: center;
+  border-block-start: 1px solid var(--docs-border);
+  border-block-end: 0;
+  border-radius: 0 0 16px 16px;
+}
+.docs-content-footer .docs-hero-switch { flex-wrap: wrap; justify-content: center; }
+
+.docs-hero-preview-controls.docs-content-footer { flex-direction: column; gap: 8px; }
+.docs-content-footer p { margin: 0; text-align: center; text-transform: none; letter-spacing: normal; }
+.docs-content-preview .docs-hero-preview-stage { border-radius: 0; }
+
+/* Keep the example switch and following documentation stationary. */
+.docs-content-preview .docs-hero-preview-stage {
+  block-size: 36rem;
+  min-block-size: 0;
+  overflow: auto;
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+.docs-content-preview #content-variant-description { min-block-size: 3em; }
+@media (max-width: 600px) {
+  .docs-content-preview .docs-hero-preview-stage { block-size: 30rem; }
+}
+@media (max-width: 600px) {
+  .docs-content-preview #content-variant-description { min-block-size: 4.5em; }
+}

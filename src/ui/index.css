@@ -39,3 +39,5 @@
 @import url("./patterns/color-picker.css") layer(components);
 @import url("./patterns/drop-zone.css") layer(components);
 @import url("./patterns/tree-view.css") layer(components);
+
+@import url("./patterns/content.css") layer(components);

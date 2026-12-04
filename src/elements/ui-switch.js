@@ -28,25 +28,29 @@ class UISwitch extends UIElement {
       this.warnDev("[ui-foundations] <uif-switch> should have a label or aria-label.");
     }
 
-    const inputAttrs = ['type="checkbox"', 'role="switch"', 'class="uif-switch"'];
-    if (checked) inputAttrs.push("checked");
-    if (disabled) inputAttrs.push("disabled");
-    if (name) inputAttrs.push(`name="${name}"`);
-    if (value) inputAttrs.push(`value="${value}"`);
-    if (!label && ariaLabel) inputAttrs.push(`aria-label="${ariaLabel}"`);
+    const input = document.createElement("input");
+    input.type = "checkbox";
+    input.className = "uif-switch";
+    input.setAttribute("role", "switch");
+    input.defaultChecked = checked;
+    input.checked = checked;
+    input.disabled = disabled;
+    if (name) input.name = name;
+    if (value) input.value = value;
+    if (!label && ariaLabel) input.setAttribute("aria-label", ariaLabel);
 
     if (!label) {
-      this.innerHTML = `<input ${inputAttrs.join(" ")} />`;
+      this.replaceChildren(input);
       return;
     }
-
-    const wrapperClasses = ["uif-switch-field"];
-    if (disabled) wrapperClasses.push("is-disabled");
-
-    this.innerHTML = `<label class="${wrapperClasses.join(" ")}">
-  <input ${inputAttrs.join(" ")} />
-  <span class="uif-switch-field-text">${label}</span>
-</label>`;
+    const wrapper = document.createElement("label");
+    wrapper.className = "uif-switch-field";
+    if (disabled) wrapper.classList.add("is-disabled");
+    const text = document.createElement("span");
+    text.className = "uif-switch-field-text";
+    text.textContent = label;
+    wrapper.append(input, text);
+    this.replaceChildren(wrapper);
   }
 }
 

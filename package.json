@@ -1,6 +1,6 @@
 {
   "name": "ui-foundations",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Token-first UI foundations with CSS, tokens, macros, and Web Components.",
   "license": "PolyForm-Noncommercial-1.0.0",
   "repository": {
@@ -20,9 +20,6 @@
     "docs/foundations/**",
     "docs/migrations/react-to-web-components.md",
     "docs/migrations/public-api-namespace-v1.md",
-    "docs/agentic/assistant-behavior-rules.md",
-    "docs/agentic/team-ai-playbook.md",
-    "docs/agentic/skills/**",
     "docs/base.md"
   ],
   "exports": {
@@ -93,12 +90,14 @@
     "./elements/ui-drop-zone": "./dist/elements/ui-drop-zone.js",
     "./elements/ui-tree-view": "./dist/elements/ui-tree-view.js",
     "./base.css": "./dist/base.css",
+    "./legacy.css": "./dist/legacy.css",
     "./behaviors/calendar": "./dist/ui/components/calendar.js",
     "./behaviors/date-input": "./dist/ui/components/date-input.js",
     "./behaviors/input-field": "./dist/ui/components/input-field.js",
     "./behaviors/input-controls": "./dist/ui/components/input-controls.js",
     "./behaviors/table": "./dist/ui/components/table.js",
-    "./elements/ui-progress-circle": "./dist/elements/ui-progress-circle.js"
+    "./elements/ui-progress-circle": "./dist/elements/ui-progress-circle.js",
+    "./behaviors/content": "./dist/ui/components/content.js"
   },
   "scripts": {
     "icons:generate-list": "node scripts/generate-icon-list.mjs",
@@ -134,7 +133,8 @@
     "release:minor": "npm run release:check && npm version minor",
     "release:major": "npm run release:check && npm version major",
     "release:push": "git push origin main --follow-tags",
-    "release:publish": "npm publish",
+    "release:consistency": "node scripts/release-consistency.mjs",
+    "release:publish": "gh workflow run publish.yml --ref main -f operation=stage -f ref=v$npm_package_version",
     "docs:build": "eleventy",
     "docs:site": "npm run build:all && npm run docs:build",
     "docs:dev": "node scripts/build.mjs dev",

@@ -13,7 +13,7 @@ Track modal-related component guidance separately from modal pattern references.
 
 ## Current canonical references
 
-- `.kiro/steering/pattern-rules/modals.md`
+- `docs/patterns/rules/modals.md`
 - `docs/foundations/foundation-009-component-boundaries-and-utility.md`
 - `docs/components/README.md`
 

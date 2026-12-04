@@ -44,8 +44,25 @@ jobs:
       - name: Verify Playwright image version
         run: node -e "require('node:assert/strict').equal(require('@playwright/test/package.json').version, '1.63.0', 'Update the pinned CI image with Playwright')"
 
-      - name: Run CI checks
-        run: npm run ci:check
+      - name: Run CI checks without Kiro workspace configuration
+        shell: bash
+        run: |
+          backup="$(mktemp -d)"
+          restore() {
+            if [ -d "$backup/kiro" ]; then
+              mv "$backup/kiro" .kiro
+            fi
+            rmdir "$backup"
+          }
+          trap restore EXIT
+          if [ -d .kiro ]; then
+            mv .kiro "$backup/kiro"
+          fi
+          test ! -e .kiro
+          echo "Verified: .kiro absent before CI checks"
+          npm run ci:check
+          test ! -e .kiro
+          echo "Verified: full CI passed without .kiro"
 
       - name: Preserve accessibility evidence and failure traces
         if: always()
@@ -58,3 +75,59 @@ jobs:
             _site/patterns/button/index.html
             _site/patterns/checkbox/index.html
             _site/evidence/accessibility/
+
+  # Migration evidence for #394; independent of the Runtime build job.
+  migration-verification:
+    if: github.ref == 'refs/heads/refactor/394-provider-neutral-rule-sources' || github.head_ref == 'refactor/394-provider-neutral-rule-sources'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install and build without Kiro
+        shell: bash
+        run: |
+          test ! -e .kiro
+          npm ci
+          npm run build:all
+          test ! -e .kiro
+      - name: Verify installed Runtime tarball in isolated consumer
+        shell: bash
+        run: |
+          npm run fonts:pack-check
+          tmp="$(mktemp -d)"
+          npm pack --ignore-scripts --pack-destination "$tmp"
+          cd "$tmp"
+          npm init -y
+          npm install --ignore-scripts --no-audit --no-fund ./ui-foundations-*.tgz
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import { createRequire } from 'node:module';
+          const require = createRequire(import.meta.url);
+          const root = path.resolve('node_modules/ui-foundations');
+          const manifest = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
+          assert.ok(!fs.existsSync(path.join(root, '.kiro')));
+          let count = 0;
+          for (const [key, target] of Object.entries(manifest.exports)) {
+            if (key.includes('*')) continue;
+            const resolved = require.resolve('ui-foundations' + key.slice(1));
+            assert.equal(resolved, path.resolve(root, target));
+            assert.ok(fs.statSync(resolved).size > 0, key);
+            count++;
+          }
+          assert.ok(fs.statSync(path.join(root, 'dist/assets')).isDirectory());
+          console.log('PASS: installed tarball; ' + count + ' concrete public exports resolved without repository or Kiro');
+          NODE
+      - name: Verify standalone optional MCP package
+        if: always()
+        working-directory: packages/mcp-server
+        shell: bash
+        run: |
+          test ! -e ../../.kiro
+          npm ci
+          npm run build
+          npm run test:mcp
+          test ! -e ../../.kiro

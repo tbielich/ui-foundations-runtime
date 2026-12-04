@@ -5,6 +5,33 @@ Foundations v1. Migration history does not belong on individual component pages:
 those pages document the current API, while this file owns the release boundary,
 compatibility policy, and old-to-new mappings.
 
+## Security hardening after 1.2.0
+
+The Runtime treats component text and attribute values as data, not HTML.
+This intentionally tightens accepted values at the public Web Component
+boundary. Existing canonical tags, CSS classes, token names and import paths
+remain unchanged by the security fixes.
+
+| Surface | Revised behavior | Consumer migration |
+|---|---|---|
+| Icon / Avatar `src` | HTTP(S), including relative URLs resolved against the document; rejects data:, blob: and other schemes | Use a trusted HTTP(S) asset or the Avatar initials fallback. A local file: document is not a supported source for this URL policy. |
+| Link `href` | HTTP(S), mailto and tel; invalid or disallowed URLs produce an inert link | Supply an allowed destination. |
+| InlineAlert / IllustratedMessage action URL | Documented URL prefixes plus parsed protocol validation; invalid URLs retain the existing # fallback | Use a valid HTTP(S), mailto, tel, root-relative or fragment destination. |
+| Icon names / folders | Restricted asset path segments | Use documented icon names and asset folders. |
+| Variant values | Documented values only for hardened components | Replace undocumented variant strings with supported values; use consumer-owned CSS for custom styling. |
+| Text / authored children | Text remains literal; supported composition moves existing nodes without reparsing | Use DOM text APIs for data and trusted authored nodes for composition. |
+
+These changes deliberately reject some inputs that previous versions
+accepted. External consumer usage of data/blob URLs has not been verified.
+The owner accepted the stricter policy as a security correction; this is not
+a claim of unconditional backward compatibility.
+
+The Runtime is not an HTML sanitizer or action authorization boundary.
+Integrators must independently validate agent-supplied component IDs,
+properties, URL origins, resource access and actions. Do not pass arbitrary
+agent-generated HTML, CSS, native input types, IDs or authored slots through
+to the Runtime. Trusted authored nodes are not sanitized.
+
 ## Public naming in v1
 
 All UIF-owned public APIs use the canonical `uif` namespace unless a separately

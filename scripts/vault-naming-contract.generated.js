@@ -95,6 +95,7 @@ const VAULT_NAMING_CONTRACT = Object.freeze({
       "checkbox",
       "color-picker",
       "combo-box",
+      "content",
       "date-input",
       "dialog",
       "divider",

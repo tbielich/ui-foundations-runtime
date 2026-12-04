@@ -33,7 +33,7 @@ test("Link-owned emitters produce the canonical class and shared Icon class", as
     assert.match(source, /uif-icon/);
   }
 
-  assert.match(sources[0], /const classes = \["uif-link"\]/);
+  assert.match(sources[0], /link\.className = "uif-link"/);
   assert.match(sources[1], /set classes = "uif-link"/);
   assert.match(sources[2], /const classes = \["uif-link"\]/);
 });

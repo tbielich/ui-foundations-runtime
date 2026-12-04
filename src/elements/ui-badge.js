@@ -20,19 +20,24 @@ class UIBadge extends UIElement {
     const startIcon = this.getAttr("start-icon");
     const text = this.textContent.trim();
 
-    const classes = ["uif-badge"];
-    if (variant && variant !== "default") classes.push(variant);
-    if (size === "sm") classes.push("sm");
-
-    let inner = "";
-    if (startIcon) {
-      inner += `<span class="uif-icon" style="--uif-icon-src: url('/assets/icons/${startIcon}.svg')" aria-hidden="true"></span>`;
+    const root = document.createElement("span");
+    root.className = "uif-badge";
+    if (["success", "danger", "warning", "info", "brand"].includes(variant)) root.classList.add(variant);
+    if (size === "sm") root.classList.add("sm");
+    if (/^[a-zA-Z0-9_-]+$/.test(startIcon)) {
+      const icon = document.createElement("span");
+      icon.className = "uif-icon";
+      icon.style.setProperty("--uif-icon-src", `url('/assets/icons/${startIcon}.svg')`);
+      icon.setAttribute("aria-hidden", "true");
+      root.append(icon);
     }
     if (text) {
-      inner += `<span class="uif-badge-text">${text}</span>`;
+      const label = document.createElement("span");
+      label.className = "uif-badge-text";
+      label.textContent = text;
+      root.append(label);
     }
-
-    this.innerHTML = `<span class="${classes.join(" ")}">${inner}</span>`;
+    this.replaceChildren(root);
   }
 }
 
