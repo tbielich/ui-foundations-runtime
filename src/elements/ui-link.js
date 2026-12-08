@@ -36,20 +36,21 @@ class UILink extends UIElement {
       link.setAttribute("aria-disabled", "true");
       link.tabIndex = -1;
     }
-    const appendIcon = (name) => {
+    const appendIcon = (name, slot) => {
       if (!/^[a-zA-Z0-9_-]+$/.test(name)) return false;
       const icon = document.createElement("span");
       icon.className = "uif-icon";
+      icon.dataset.slot = slot;
       icon.style.setProperty("--uif-icon-src", `url('/assets/icons/${name}.svg')`);
       icon.setAttribute("aria-hidden", "true");
       link.append(icon);
       return true;
     };
-    if (appendIcon(startIcon)) link.append(" ");
+    if (appendIcon(startIcon, "start")) link.append(" ");
     link.append(text);
     if (/^[a-zA-Z0-9_-]+$/.test(endIcon)) {
       link.append(" ");
-      appendIcon(endIcon);
+      appendIcon(endIcon, "end");
     }
     this.replaceChildren(link);
   }

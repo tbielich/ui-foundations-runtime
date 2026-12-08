@@ -38,6 +38,9 @@ class UIAccordionItem extends UIElement {
     if (!this._details) {
       this._details = document.createElement("details");
       this._summary = document.createElement("summary");
+      this._summary.addEventListener("click", (event) => {
+        if (this.getBool("disabled")) event.preventDefault();
+      });
       this._content = document.createElement("div");
       this._content.className = "uif-accordion-item-content";
       this._content.append(...Array.from(this.childNodes));
@@ -46,6 +49,13 @@ class UIAccordionItem extends UIElement {
     }
     this._details.className = "uif-accordion-item";
     this._details.classList.toggle("is-disabled", disabled);
+    if (disabled) {
+      this._summary.setAttribute("aria-disabled", "true");
+      this._summary.tabIndex = -1;
+    } else {
+      this._summary.removeAttribute("aria-disabled");
+      this._summary.removeAttribute("tabindex");
+    }
     this._details.open = open;
     this._summary.textContent = title;
   }

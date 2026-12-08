@@ -1,39 +1,26 @@
 import figma, { html } from "@figma/code-connect/html";
-import { FormProps } from "./web-form";
 
 figma.connect(
   "https://www.figma.com/design/uqMsy8fV1fPbQdAzgwlmBA/UI-Foundations?node-id=2070-474&m=dev",
   {
     props: {
-      state: figma.enum("State", {
-        Default: "default",
-        Invalid: "invalid",
-        Valid: "valid",
-      }),
+      className: figma.className(["uif-form-field", figma.enum("State", { Invalid: "is-invalid" })]),
+      label: figma.nestedProps("Label Content", { text: figma.string("Text") }),
+      invalid: figma.enum("State", { Invalid: "true" }),
+      helperId: figma.boolean("Has Helper Text", { true: "form-field-helper", false: undefined }),
+      hideHelper: figma.boolean("Has Helper Text", { true: false, false: true }),
       helperText: figma.enum("State", {
         Default: "Helper text",
         Invalid: "Please enter a valid value",
         Valid: "Looks good",
       }),
     },
-    example: ({ state, helperText }: FormProps) => html`<div
-      class="uif-form-field"
-      data-state="${state}"
-    >
-      <label class="uif-field-label" for="form-field-input" style="line-height: 24px;">
-        <span class="uif-label-content">
-          <span class="uif-label-content-text">Field label</span>
-        </span>
+    example: ({ className, label, invalid, helperId, hideHelper, helperText }) => html`<div class="${className}">
+      <label class="uif-field-label" for="form-field-input">
+        <span class="uif-label-content"><span class="uif-label-content-text">${label.text}</span></span>
       </label>
-      <input
-        class="uif-input"
-        id="form-field-input"
-        type="text"
-        placeholder="Enter value"
-      />
-      <p class="uif-form-field-helper">
-        ${helperText}
-      </p>
+      <input class="uif-input" id="form-field-input" type="text" aria-invalid=${invalid} aria-describedby=${helperId} />
+      <p id="form-field-helper" class="uif-form-field-helper" hidden=${hideHelper}>${helperText}</p>
     </div>`,
   },
 );

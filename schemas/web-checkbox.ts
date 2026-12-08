@@ -1,9 +1,7 @@
 export interface CheckboxProps {
   className: string;
-  checked: string;
+  checked: boolean;
   disabled: boolean;
-  indeterminate: string;
-  ariaChecked: string;
   ariaLabel: string;
 }
 
