@@ -62,8 +62,8 @@
 
   :is(.uif-accordion-item, .accordion-item) > summary:focus-visible,
   :is(.uif-accordion-item, .accordion-item) > summary.is-focus-visible {
-    outline: 2px solid transparent;
-    box-shadow: 0 0 var(--shadow-focus, 0) 0 var(--color-focus, transparent);
+    outline: var(--size-border-200, 2px) solid var(--uif-semantic-color-border-brand-focus, currentColor);
+    outline-offset: calc(-1 * (var(--size-border-200, 2px) + var(--size-spacing-050, 2px)));
   }
 
   :is(.uif-accordion-item-content, .accordion-item-content) {
