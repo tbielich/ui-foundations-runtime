@@ -203,8 +203,13 @@ for (const brand of ["a", "b", "c"]) {
         await expect(target).toHaveCSS("outline-width", "2px");
         await expect(target).toHaveCSS("outline-offset", side === "inset" ? "-4px" : "2px");
         const [surface, ringOuter, ringInner, gapOuter, gapInner] = await sampleRing(page, target, side);
-        expect(ringOuter).toEqual(ringInner);
-        expect([gapOuter, gapInner]).toEqual([surface, surface]);
+        // Fractional control positions can blend an edge pixel in Chromium.
+        // Keep the solid ring sample subject to the full contrast requirement.
+        const maxChannelDifference = (first, second) =>
+          Math.max(...first.map((channel, index) => Math.abs(channel - second[index])));
+        expect(maxChannelDifference(ringOuter, ringInner)).toBeLessThanOrEqual(12);
+        expect(maxChannelDifference(gapOuter, surface)).toBeLessThanOrEqual(12);
+        expect(maxChannelDifference(gapInner, surface)).toBeLessThanOrEqual(12);
         expect(contrast(surface, ringInner)).toBeGreaterThanOrEqual(3);
       }
     });
