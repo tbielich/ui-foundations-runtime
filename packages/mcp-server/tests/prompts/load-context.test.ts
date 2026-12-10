@@ -141,6 +141,67 @@ describe('loadContextHandler', () => {
     assert.ok(text.includes('docs/token-pipeline.md'));
   });
 
+  it('deduplicates aliased directory paths while retaining their purposes for all task types', async () => {
+    const manifest = {
+      ...validManifest,
+      contextDirectories: {
+        ...validManifest.contextDirectories,
+        components: { path: 'docs/patterns/', purpose: 'Component docs' },
+      },
+    };
+    await writeFile(join(testDir, 'docs/context-manifest.json'), JSON.stringify(manifest), 'utf8');
+    for (const taskType of ['implementation', 'audit', 'token-proposal', 'pattern-discovery']) {
+      const result = await loadContextHandler({ task_type: taskType }, testDir);
+      const text = result.messages[0].content.text;
+      const paths = [...text.matchAll(/^- `([^`]+)` — /gm)].map(match => match[1]);
+      assert.equal(paths.length, new Set(paths).size, taskType);
+      if (taskType === 'implementation' || taskType === 'pattern-discovery') {
+        assert.match(text, /- `docs\/patterns\/` — (?:Component docs; Pattern guidance|Pattern guidance; Component docs)/);
+        assert.equal(paths.length, 4);
+      } else {
+        assert.equal(paths.includes('docs/patterns/'), false);
+      }
+    }
+  });
+
+  it('uses a complete readFirst order and retains supplemental guides for every task type', async () => {
+    const readFirst = ['DESIGN.md', 'AGENTS.md', 'docs/playbook.md', 'docs/working-context.md', 'docs/ui-foundations-rules.md', 'docs/agentic/assistant-behavior-rules.md'];
+    await writeFile(join(testDir, 'docs/context-manifest.json'), JSON.stringify({ ...validManifest, readFirst }), 'utf8');
+    for (const taskType of ['implementation', 'audit', 'token-proposal', 'pattern-discovery']) {
+      const result = await loadContextHandler({ task_type: taskType }, testDir);
+      const text = result.messages[0].content.text;
+      const [base, supplemental] = text.split('## Supplemental Context Files');
+      assert.deepEqual([...base.matchAll(/^\d+\. `([^`]+)`/gm)].map(match => match[1]), readFirst);
+      assert.ok(supplemental.includes('IMPLEMENTATION.md'));
+      assert.ok(supplemental.includes('docs/token-pipeline.md'));
+      assert.ok(text.includes('numbered manifest order'));
+      assert.ok(!text.includes('priority 1 first'));
+    }
+  });
+
+  it('retains the full priority-ordered base for the incomplete legacy version-2 readFirst', async () => {
+    const readFirst = ['AGENTS.md', 'docs/playbook.md', 'docs/working-context.md'];
+    await writeFile(join(testDir, 'docs/context-manifest.json'), JSON.stringify({ ...validManifest, readFirst }), 'utf8');
+
+    const result = await loadContextHandler({ task_type: 'audit' }, testDir);
+    const text = result.messages[0].content.text;
+
+    assert.deepEqual(
+      [...text.matchAll(/^\d+\. `([^`]+)`/gm)].map(match => match[1]),
+      [
+        'DESIGN.md',
+        'AGENTS.md',
+        'docs/playbook.md',
+        'docs/working-context.md',
+        'docs/ui-foundations-rules.md',
+        'docs/agentic/assistant-behavior-rules.md',
+        'IMPLEMENTATION.md',
+        'docs/token-pipeline.md',
+      ],
+    );
+    assert.ok(!text.includes('## Supplemental Context Files'));
+  });
+
   // ---------------------------------------------------------------------------
   // Error cases: invalid task_type (Requirement 16.3)
   // ---------------------------------------------------------------------------

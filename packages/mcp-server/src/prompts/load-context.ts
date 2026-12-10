@@ -1,9 +1,10 @@
 /**
  * load_context prompt handler for the UI Foundations MCP Server.
  *
- * Returns a prompt template that lists file paths from `docs/context-manifest.json`
- * ordered by ascending priority. Includes task-type-specific contextDirectories
- * alongside the base contextFiles sequence.
+ * Returns a prompt template that lists file paths from `docs/context-manifest.json`.
+ * A complete `readFirst` sequence defines the base order; legacy or incomplete
+ * sequences retain the full priority-ordered contextFiles list. Task-specific
+ * contextDirectories are included alongside that base sequence.
  *
  * Requirements: 16.1, 16.2, 16.3, 16.4
  */
@@ -25,6 +26,9 @@ type TaskType = (typeof VALID_TASK_TYPES)[number];
 
 /** Relative path to the context manifest from the repository root. */
 const MANIFEST_PATH = 'docs/context-manifest.json';
+
+/** Context files that may be deferred until their rules apply. */
+const CONDITIONAL_CONTEXT_FILE_KEYS = new Set(['implementation', 'tokenPipeline']);
 
 /**
  * Maps each task type to the relevant contextDirectory keys from the manifest.
@@ -53,6 +57,7 @@ interface ContextDirectoryEntry {
 
 /** Expected top-level structure of the context manifest. */
 interface ContextManifest {
+  readFirst?: string[];
   contextFiles: Record<string, ContextFileEntry>;
   contextDirectories: Record<string, ContextDirectoryEntry>;
 }
@@ -96,10 +101,37 @@ export async function loadContextHandler(
     );
   }
 
-  // Sort contextFiles by ascending priority
+  // Sort contextFiles by ascending priority for the compatibility fallback.
   const sortedFiles = Object.entries(manifest.contextFiles)
     .map(([key, entry]) => ({ key, ...entry }))
     .sort((a, b) => a.priority - b.priority);
+
+  const readFirstPaths = manifest.readFirst;
+  if (
+    readFirstPaths !== undefined
+    && (readFirstPaths.length === 0 || new Set(readFirstPaths).size !== readFirstPaths.length)
+  ) {
+    throw new Error('Context manifest unavailable: invalid readFirst sequence');
+  }
+
+  const declaredBaseFiles = readFirstPaths === undefined
+    ? null
+    : readFirstPaths.map(path => {
+        const file = sortedFiles.find(entry => entry.path === path);
+        if (!file) throw new Error(`Context manifest unavailable: unknown readFirst path ${path}`);
+        return file;
+      });
+
+  // Older version-2 manifests declared only a navigation subset in readFirst.
+  // Use progressive loading only when every non-conditional source is present;
+  // otherwise retain the historical full priority-ordered base sequence.
+  const mandatoryBasePaths = sortedFiles
+    .filter(file => !CONDITIONAL_CONTEXT_FILE_KEYS.has(file.key))
+    .map(file => file.path);
+  const hasCompleteMandatoryBase = declaredBaseFiles !== null
+    && mandatoryBasePaths.every(path => readFirstPaths?.includes(path));
+  const baseFiles = hasCompleteMandatoryBase ? declaredBaseFiles : sortedFiles;
+  const supplementalFiles = sortedFiles.filter(file => !baseFiles.some(base => base.path === file.path));
 
   // Get task-type-specific directories
   const directoryKeys = TASK_TYPE_DIRECTORIES[taskType as TaskType];
@@ -116,30 +148,43 @@ export async function loadContextHandler(
     ``,
     `Task type: **${taskType}**`,
     ``,
-    `## Base Context Files (load in this order)`,
+    `## Base Context Files (load in manifest order)`,
     ``,
   ];
 
-  for (const file of sortedFiles) {
-    lines.push(`${file.priority}. \`${file.path}\` — ${file.purpose}`);
+  for (const [index, file] of baseFiles.entries()) {
+    lines.push(`${index + 1}. \`${file.path}\` — ${file.purpose}`);
   }
 
   lines.push('');
+  if (supplementalFiles.length > 0) {
+    lines.push('## Supplemental Context Files (load before applicable work)');
+    for (const file of supplementalFiles) {
+      lines.push(`- \`${file.path}\` — ${file.purpose}`);
+    }
+    lines.push('');
+  }
   lines.push(`## Task-Specific Context Directories`);
   lines.push('');
   lines.push(`The following directories contain additional context relevant to **${taskType}** tasks:`);
   lines.push('');
 
+  const purposesByPath = new Map<string, Set<string>>();
   for (const dir of directories) {
-    lines.push(`- \`${dir.path}\` — ${dir.purpose}`);
+    const purposes = purposesByPath.get(dir.path) ?? new Set<string>();
+    purposes.add(dir.purpose);
+    purposesByPath.set(dir.path, purposes);
+  }
+  for (const [path, purposes] of purposesByPath) {
+    lines.push(`- \`${path}\` — ${[...purposes].join('; ')}`);
   }
 
   lines.push('');
   lines.push(`## Instructions`);
   lines.push('');
-  lines.push(`1. Load the base context files in the numbered order above (priority 1 first).`);
-  lines.push(`2. After loading base context, consult the task-specific directories as needed.`);
-  lines.push(`3. Follow the governance rules and agent behavior guidelines from the loaded context.`);
+  lines.push(`1. Load the base context files in the numbered manifest order above.`);
+  lines.push(`2. Before decisions or changes, consult applicable foundations and task-specific guidance. Load the implementation guide for component, CSS, public API or other work governed by it; load the token pipeline guide for token generation, transformation, format, drift or pipeline work. For audits and discovery, load applicable guides. If uncertain, load the guide.`);
+  lines.push(`3. All normative sources remain binding; progressive loading changes timing, not authority.`);
 
   const text = lines.join('\n');
 
