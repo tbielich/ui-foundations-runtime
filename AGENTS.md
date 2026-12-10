@@ -2,18 +2,11 @@
 
 ## Context Loading Order
 
-Before acting, agents must load context in this order:
+Before acting, agents must load the six base files in the order declared by `readFirst` in `docs/context-manifest.json`.
 
-1. `DESIGN.md` → executive design contract
-2. `AGENTS.md` → this file (behavior rules)
-3. `docs/playbook.md` → documentation hierarchy and operating model
-4. `docs/working-context.md` → current priorities
-5. `docs/ui-foundations-rules.md` → canonical operating rules
-6. `docs/foundations/` → architecture decisions
-7. `IMPLEMENTATION.md` → repo-specific execution guidance and component integration checklist
-8. `docs/agentic/assistant-behavior-rules.md` → agent-specific behavior guidance
+Before making decisions or changes, consult the applicable architecture decisions in `docs/foundations/` and the task-specific guidance in the playbook. Load `IMPLEMENTATION.md` before component, CSS, public API or other implementation work governed by that guide. Load `docs/token-pipeline.md` before token generation, transformation, format, drift or pipeline work. For audits and discovery, load either guide whenever the scope touches its rules. If applicability is uncertain, load the guide before proceeding.
 
-Never contradict these sources.
+Never contradict these sources. Progressive loading changes timing, not normative authority.
 
 ---
 
