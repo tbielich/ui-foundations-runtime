@@ -2,9 +2,12 @@
   "version": 2,
   "description": "Agent context loading manifest for UI Foundations",
   "readFirst": [
+    "DESIGN.md",
     "AGENTS.md",
     "docs/playbook.md",
-    "docs/working-context.md"
+    "docs/working-context.md",
+    "docs/ui-foundations-rules.md",
+    "docs/agentic/assistant-behavior-rules.md"
   ],
   "contextFiles": {
     "design": {
