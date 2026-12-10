@@ -53,6 +53,7 @@ interface ContextDirectoryEntry {
 
 /** Expected top-level structure of the context manifest. */
 interface ContextManifest {
+  readFirst?: string[];
   contextFiles: Record<string, ContextFileEntry>;
   contextDirectories: Record<string, ContextDirectoryEntry>;
 }
@@ -101,6 +102,20 @@ export async function loadContextHandler(
     .map(([key, entry]) => ({ key, ...entry }))
     .sort((a, b) => a.priority - b.priority);
 
+  // Legacy manifests without readFirst retain the full base sequence.
+  const basePaths = manifest.readFirst;
+  const baseFiles = basePaths === undefined
+    ? sortedFiles
+    : basePaths.map(path => {
+        const file = sortedFiles.find(entry => entry.path === path);
+        if (!file) throw new Error(`Context manifest unavailable: unknown readFirst path ${path}`);
+        return file;
+      });
+  if (baseFiles.length === 0 || new Set(baseFiles.map(file => file.path)).size !== baseFiles.length) {
+    throw new Error('Context manifest unavailable: invalid readFirst sequence');
+  }
+  const supplementalFiles = sortedFiles.filter(file => !baseFiles.some(base => base.path === file.path));
+
   // Get task-type-specific directories
   const directoryKeys = TASK_TYPE_DIRECTORIES[taskType as TaskType];
   const directories = directoryKeys
@@ -120,11 +135,18 @@ export async function loadContextHandler(
     ``,
   ];
 
-  for (const file of sortedFiles) {
-    lines.push(`${file.priority}. \`${file.path}\` — ${file.purpose}`);
+  for (const [index, file] of baseFiles.entries()) {
+    lines.push(`${index + 1}. \`${file.path}\` — ${file.purpose}`);
   }
 
   lines.push('');
+  if (supplementalFiles.length > 0) {
+    lines.push('## Supplemental Context Files (load before applicable work)');
+    for (const file of supplementalFiles) {
+      lines.push(`- \`${file.path}\` — ${file.purpose}`);
+    }
+    lines.push('');
+  }
   lines.push(`## Task-Specific Context Directories`);
   lines.push('');
   lines.push(`The following directories contain additional context relevant to **${taskType}** tasks:`);
@@ -144,8 +166,8 @@ export async function loadContextHandler(
   lines.push(`## Instructions`);
   lines.push('');
   lines.push(`1. Load the base context files in the numbered order above (priority 1 first).`);
-  lines.push(`2. After loading base context, consult the task-specific directories as needed.`);
-  lines.push(`3. Follow the governance rules and agent behavior guidelines from the loaded context.`);
+  lines.push(`2. Before decisions or changes, consult applicable foundations and task-specific guidance. Load the implementation guide for component, CSS, public API or other work governed by it; load the token pipeline guide for token generation, transformation, format, drift or pipeline work. For audits and discovery, load applicable guides. If uncertain, load the guide.`);
+  lines.push(`3. All normative sources remain binding; progressive loading changes timing, not authority.`);
 
   const text = lines.join('\n');
 
