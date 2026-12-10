@@ -130,8 +130,14 @@ export async function loadContextHandler(
   lines.push(`The following directories contain additional context relevant to **${taskType}** tasks:`);
   lines.push('');
 
+  const purposesByPath = new Map<string, Set<string>>();
   for (const dir of directories) {
-    lines.push(`- \`${dir.path}\` — ${dir.purpose}`);
+    const purposes = purposesByPath.get(dir.path) ?? new Set<string>();
+    purposes.add(dir.purpose);
+    purposesByPath.set(dir.path, purposes);
+  }
+  for (const [path, purposes] of purposesByPath) {
+    lines.push(`- \`${path}\` — ${[...purposes].join('; ')}`);
   }
 
   lines.push('');
