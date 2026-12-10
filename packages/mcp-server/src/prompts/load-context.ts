@@ -1,9 +1,10 @@
 /**
  * load_context prompt handler for the UI Foundations MCP Server.
  *
- * Returns a prompt template that lists file paths from `docs/context-manifest.json`
- * ordered by ascending priority. Includes task-type-specific contextDirectories
- * alongside the base contextFiles sequence.
+ * Returns a prompt template that lists file paths from `docs/context-manifest.json`.
+ * A complete `readFirst` sequence defines the base order; legacy or incomplete
+ * sequences retain the full priority-ordered contextFiles list. Task-specific
+ * contextDirectories are included alongside that base sequence.
  *
  * Requirements: 16.1, 16.2, 16.3, 16.4
  */
@@ -25,6 +26,9 @@ type TaskType = (typeof VALID_TASK_TYPES)[number];
 
 /** Relative path to the context manifest from the repository root. */
 const MANIFEST_PATH = 'docs/context-manifest.json';
+
+/** Context files that may be deferred until their rules apply. */
+const CONDITIONAL_CONTEXT_FILE_KEYS = new Set(['implementation', 'tokenPipeline']);
 
 /**
  * Maps each task type to the relevant contextDirectory keys from the manifest.
@@ -97,23 +101,36 @@ export async function loadContextHandler(
     );
   }
 
-  // Sort contextFiles by ascending priority
+  // Sort contextFiles by ascending priority for the compatibility fallback.
   const sortedFiles = Object.entries(manifest.contextFiles)
     .map(([key, entry]) => ({ key, ...entry }))
     .sort((a, b) => a.priority - b.priority);
 
-  // Legacy manifests without readFirst retain the full base sequence.
-  const basePaths = manifest.readFirst;
-  const baseFiles = basePaths === undefined
-    ? sortedFiles
-    : basePaths.map(path => {
+  const readFirstPaths = manifest.readFirst;
+  if (
+    readFirstPaths !== undefined
+    && (readFirstPaths.length === 0 || new Set(readFirstPaths).size !== readFirstPaths.length)
+  ) {
+    throw new Error('Context manifest unavailable: invalid readFirst sequence');
+  }
+
+  const declaredBaseFiles = readFirstPaths === undefined
+    ? null
+    : readFirstPaths.map(path => {
         const file = sortedFiles.find(entry => entry.path === path);
         if (!file) throw new Error(`Context manifest unavailable: unknown readFirst path ${path}`);
         return file;
       });
-  if (baseFiles.length === 0 || new Set(baseFiles.map(file => file.path)).size !== baseFiles.length) {
-    throw new Error('Context manifest unavailable: invalid readFirst sequence');
-  }
+
+  // Older version-2 manifests declared only a navigation subset in readFirst.
+  // Use progressive loading only when every non-conditional source is present;
+  // otherwise retain the historical full priority-ordered base sequence.
+  const mandatoryBasePaths = sortedFiles
+    .filter(file => !CONDITIONAL_CONTEXT_FILE_KEYS.has(file.key))
+    .map(file => file.path);
+  const hasCompleteMandatoryBase = declaredBaseFiles !== null
+    && mandatoryBasePaths.every(path => readFirstPaths?.includes(path));
+  const baseFiles = hasCompleteMandatoryBase ? declaredBaseFiles : sortedFiles;
   const supplementalFiles = sortedFiles.filter(file => !baseFiles.some(base => base.path === file.path));
 
   // Get task-type-specific directories
@@ -131,7 +148,7 @@ export async function loadContextHandler(
     ``,
     `Task type: **${taskType}**`,
     ``,
-    `## Base Context Files (load in this order)`,
+    `## Base Context Files (load in manifest order)`,
     ``,
   ];
 
@@ -165,7 +182,7 @@ export async function loadContextHandler(
   lines.push('');
   lines.push(`## Instructions`);
   lines.push('');
-  lines.push(`1. Load the base context files in the numbered order above (priority 1 first).`);
+  lines.push(`1. Load the base context files in the numbered manifest order above.`);
   lines.push(`2. Before decisions or changes, consult applicable foundations and task-specific guidance. Load the implementation guide for component, CSS, public API or other work governed by it; load the token pipeline guide for token generation, transformation, format, drift or pipeline work. For audits and discovery, load applicable guides. If uncertain, load the guide.`);
   lines.push(`3. All normative sources remain binding; progressive loading changes timing, not authority.`);
 

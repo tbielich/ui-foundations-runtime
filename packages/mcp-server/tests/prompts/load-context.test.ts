@@ -164,8 +164,8 @@ describe('loadContextHandler', () => {
     }
   });
 
-  it('uses readFirst order and retains supplemental guides for every task type', async () => {
-    const readFirst = ['AGENTS.md', 'DESIGN.md', 'docs/playbook.md', 'docs/working-context.md', 'docs/ui-foundations-rules.md', 'docs/agentic/assistant-behavior-rules.md'];
+  it('uses a complete readFirst order and retains supplemental guides for every task type', async () => {
+    const readFirst = ['DESIGN.md', 'AGENTS.md', 'docs/playbook.md', 'docs/working-context.md', 'docs/ui-foundations-rules.md', 'docs/agentic/assistant-behavior-rules.md'];
     await writeFile(join(testDir, 'docs/context-manifest.json'), JSON.stringify({ ...validManifest, readFirst }), 'utf8');
     for (const taskType of ['implementation', 'audit', 'token-proposal', 'pattern-discovery']) {
       const result = await loadContextHandler({ task_type: taskType }, testDir);
@@ -174,7 +174,32 @@ describe('loadContextHandler', () => {
       assert.deepEqual([...base.matchAll(/^\d+\. `([^`]+)`/gm)].map(match => match[1]), readFirst);
       assert.ok(supplemental.includes('IMPLEMENTATION.md'));
       assert.ok(supplemental.includes('docs/token-pipeline.md'));
+      assert.ok(text.includes('numbered manifest order'));
+      assert.ok(!text.includes('priority 1 first'));
     }
+  });
+
+  it('retains the full priority-ordered base for the incomplete legacy version-2 readFirst', async () => {
+    const readFirst = ['AGENTS.md', 'docs/playbook.md', 'docs/working-context.md'];
+    await writeFile(join(testDir, 'docs/context-manifest.json'), JSON.stringify({ ...validManifest, readFirst }), 'utf8');
+
+    const result = await loadContextHandler({ task_type: 'audit' }, testDir);
+    const text = result.messages[0].content.text;
+
+    assert.deepEqual(
+      [...text.matchAll(/^\d+\. `([^`]+)`/gm)].map(match => match[1]),
+      [
+        'DESIGN.md',
+        'AGENTS.md',
+        'docs/playbook.md',
+        'docs/working-context.md',
+        'docs/ui-foundations-rules.md',
+        'docs/agentic/assistant-behavior-rules.md',
+        'IMPLEMENTATION.md',
+        'docs/token-pipeline.md',
+      ],
+    );
+    assert.ok(!text.includes('## Supplemental Context Files'));
   });
 
   // ---------------------------------------------------------------------------

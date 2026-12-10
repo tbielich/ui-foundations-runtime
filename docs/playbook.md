@@ -14,8 +14,11 @@ guessing which file owns which rule.
 
 ### Agent/contributor navigation
 
-`AGENTS.md` → `docs/playbook.md` → `docs/foundations/*` →
-`docs/principles/*` → `docs/patterns/*` → `docs/validation/*`
+Follow `readFirst` in `docs/context-manifest.json` exactly, then consult the
+applicable `docs/foundations/` decisions. Load `IMPLEMENTATION.md` before
+component, CSS, public API, or other implementation work, and load
+`docs/token-pipeline.md` before token or pipeline work. For audits and discovery,
+load either guide when its rules may apply; if uncertain, load it.
 
 ### Missing-reference fallback policy
 
@@ -26,13 +29,9 @@ If a Runtime-local reference target is missing:
    pages must be usable without access to private ecosystem repositories.
 3. Do not leave unresolved links or infer canonical ownership from local drafts.
 
-Supplemental context:
+Other task references:
 
-- `DESIGN.md` for the executive design contract
-- `IMPLEMENTATION.md` for repo-specific execution guidance
 - `docs/uif-governance.md` for governance consumption state
-- `docs/ui-foundations-rules.md` for canonical operating rules
-- `docs/token-pipeline.md` for token generation and DTCG format details
 - `docs/terminology.md` for canonical terminology baseline
 - `docs/canonical-reference-matrix.md` for topic-to-source traceability
 

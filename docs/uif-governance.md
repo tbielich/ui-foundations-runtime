@@ -69,21 +69,15 @@ Pack versions are tracked in `.uif/registry/source.yml`. A pack may use
 `experimental`. Reviewed consumption should replace experimental branch refs
 with a tag or SHA before the pack is treated as stable governance.
 
-Current version interpretation:
+The [Governance Baseline Reference Matrix](governance-baseline.md) is the
+central Runtime reference for current published, consumed, and planned version
+values and their authority. Use that matrix instead of interpreting version
+numbers in this overview.
 
-- **Published pack version:** `0.6.0` (from consumed Vault pack artifacts under
-  `.uif/packs/governance/`)
-- **Runtime-consumed snapshot/version:** `0.7.0` at SHA
-  `10f78061cd65e6ad6d7304376ead27d44efc01b3` (from `.uif/registry/source.yml`)
-- **Planned/forward reference:** `0.8.0` (decision-aligned target, not yet
-  published or consumed baseline)
-
-Runtime treats `.uif/registry/source.yml` as authoritative for adoption status,
-while Vault pack artifacts remain authoritative for published pack versions.
-
-For the full version conflict resolution and lifecycle policy, see
-[ADR: Governance Baseline Version Policy](adr/adr-governance-baseline-version-policy.md)
-and the [Governance Baseline Reference Matrix](governance-baseline.md).
+The accepted
+[Governance Baseline Version Policy ADR](adr/adr-governance-baseline-version-policy.md)
+records the three-value policy and its historical rationale. Neither reference
+changes the registry, naming contract, or consumed Vault artifacts.
 
 ## Workspace Concept
 
