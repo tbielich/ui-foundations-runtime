@@ -141,6 +141,29 @@ describe('loadContextHandler', () => {
     assert.ok(text.includes('docs/token-pipeline.md'));
   });
 
+  it('deduplicates aliased directory paths while retaining their purposes for all task types', async () => {
+    const manifest = {
+      ...validManifest,
+      contextDirectories: {
+        ...validManifest.contextDirectories,
+        components: { path: 'docs/patterns/', purpose: 'Component docs' },
+      },
+    };
+    await writeFile(join(testDir, 'docs/context-manifest.json'), JSON.stringify(manifest), 'utf8');
+    for (const taskType of ['implementation', 'audit', 'token-proposal', 'pattern-discovery']) {
+      const result = await loadContextHandler({ task_type: taskType }, testDir);
+      const text = result.messages[0].content.text;
+      const paths = [...text.matchAll(/^- `([^`]+)` — /gm)].map(match => match[1]);
+      assert.equal(paths.length, new Set(paths).size, taskType);
+      if (taskType === 'implementation' || taskType === 'pattern-discovery') {
+        assert.match(text, /- `docs\/patterns\/` — (?:Component docs; Pattern guidance|Pattern guidance; Component docs)/);
+        assert.equal(paths.length, 4);
+      } else {
+        assert.equal(paths.includes('docs/patterns/'), false);
+      }
+    }
+  });
+
   // ---------------------------------------------------------------------------
   // Error cases: invalid task_type (Requirement 16.3)
   // ---------------------------------------------------------------------------
