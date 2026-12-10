@@ -164,6 +164,19 @@ describe('loadContextHandler', () => {
     }
   });
 
+  it('uses readFirst order and retains supplemental guides for every task type', async () => {
+    const readFirst = ['AGENTS.md', 'DESIGN.md', 'docs/playbook.md', 'docs/working-context.md', 'docs/ui-foundations-rules.md', 'docs/agentic/assistant-behavior-rules.md'];
+    await writeFile(join(testDir, 'docs/context-manifest.json'), JSON.stringify({ ...validManifest, readFirst }), 'utf8');
+    for (const taskType of ['implementation', 'audit', 'token-proposal', 'pattern-discovery']) {
+      const result = await loadContextHandler({ task_type: taskType }, testDir);
+      const text = result.messages[0].content.text;
+      const [base, supplemental] = text.split('## Supplemental Context Files');
+      assert.deepEqual([...base.matchAll(/^\d+\. `([^`]+)`/gm)].map(match => match[1]), readFirst);
+      assert.ok(supplemental.includes('IMPLEMENTATION.md'));
+      assert.ok(supplemental.includes('docs/token-pipeline.md'));
+    }
+  });
+
   // ---------------------------------------------------------------------------
   // Error cases: invalid task_type (Requirement 16.3)
   // ---------------------------------------------------------------------------
