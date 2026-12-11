@@ -143,8 +143,8 @@
   /* Focus */
   :is(.uif-calendar-cell, .calendar-cell):focus-visible,
   :is(.uif-calendar-cell, .calendar-cell).is-focus-visible {
-    outline: none;
-    box-shadow: 0 0 0 var(--shadow-focus, 0) var(--color-focus, transparent);
+    outline: var(--size-border-200, 2px) solid var(--uif-semantic-color-border-brand-focus, currentColor);
+    outline-offset: var(--size-spacing-050, 2px);
   }
 
   /* Selected (single day) */

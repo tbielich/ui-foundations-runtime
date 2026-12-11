@@ -139,8 +139,8 @@
 
   :is(.uif-table, .table) :is(th.uif-table-th, th.table-th, thead th):focus-visible,
   :is(.uif-table, .table)[data-selection] tbody :is(tr.uif-table-tr, tr.table-tr, tr):focus-visible {
-    outline: 2px solid transparent;
-    box-shadow: inset 0 0 0 var(--brand-size-border-default) var(--color-focus, transparent);
+    outline: var(--size-border-200, 2px) solid var(--uif-semantic-color-border-brand-focus, currentColor);
+    outline-offset: calc(-1 * (var(--size-border-200, 2px) + var(--size-spacing-050, 2px)));
   }
 
   :is(.uif-table-empty, .table-empty) {

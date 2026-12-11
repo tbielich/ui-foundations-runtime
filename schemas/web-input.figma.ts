@@ -19,6 +19,7 @@ figma.connect(
         Text: "text",
         Number: "number",
         Password: "password",
+          Date: "date",
       }),
       readonlyAttr: figma.enum("State", {
         Default: undefined,

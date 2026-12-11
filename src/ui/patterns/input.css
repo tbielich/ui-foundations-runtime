@@ -143,8 +143,8 @@
   :is(.uif-input-field, .input-field).is-focus-visible {
     background: var(--uif-input-container-background-focus);
     border-color: var(--uif-input-border-color-focus);
-    outline: 2px solid transparent;
-    box-shadow: 0 0 var(--shadow-focus, 0) 0 var(--color-focus, transparent);
+    outline: var(--size-border-200, 2px) solid var(--uif-semantic-color-border-brand-focus, currentColor);
+    outline-offset: var(--size-spacing-050, 2px);
   }
 
   /* --- State: active --- */
@@ -175,6 +175,7 @@
     color: var(--uif-input-text-color-disabled);
     background: var(--uif-input-container-background-disabled);
     border-color: var(--uif-input-border-color-disabled);
+    outline: none;
   }
 
   /* --- State: readonly --- */
@@ -204,6 +205,5 @@
   :is(.uif-input-field, .input-field).is-invalid.is-focus-visible,
   :is(.uif-input-field, .input-field):has(:is(.uif-input, .input)[aria-invalid="true"]).is-focus-visible {
     border-color: var(--uif-input-border-color-invalid);
-    box-shadow: 0 0 var(--shadow-focus, 0) 0 var(--uif-input-border-color-invalid);
   }
 }

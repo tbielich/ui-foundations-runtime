@@ -1,6 +1,6 @@
 export interface RadioProps {
   className: string;
-  checked: string;
+  checked: boolean;
   disabled: boolean;
   ariaLabel: string;
 }

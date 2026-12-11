@@ -40,3 +40,58 @@ test("form controls preserve untrusted text and attributes as data", async ({ pa
   }
   await expect(page.locator("img, [data-injected]")).toHaveCount(0);
 });
+
+test("custom elements preserve validation, mixed selection and disabled interaction", async ({ page }) => {
+  const modules = ["base", "ui-input", "ui-checkbox", "ui-accordion", "ui-link"];
+  for (const name of modules) {
+    const body = await readFile(new URL("../../src/elements/" + name + ".js", import.meta.url), "utf8");
+    await page.route("**/__pattern-contract/" + name + ".js", route => route.fulfill({ contentType: "text/javascript", body }));
+  }
+  const imports = modules.slice(1).map(name => `import "./${name}.js";`).join("\n");
+  await page.route("**/__pattern-contract/index.html", route => route.fulfill({
+    contentType: "text/html",
+    body: `<!doctype html>
+      <button id="before">Before</button>
+      <uif-accordion-item title="Disabled section" disabled>Contents</uif-accordion-item>
+      <uif-input type="email" aria-label="Email" required invalid aria-describedby="hint"
+        aria-errormessage="error" autocomplete="email" inputmode="email"></uif-input>
+      <p id="hint">Work address</p><p id="error">Enter an email address</p>
+      <uif-checkbox label="Select all" indeterminate></uif-checkbox>
+      <uif-link href="/help" start-icon="plus" end-icon="arrow">Help</uif-link>
+      <script type="module">${imports}</script>`,
+  }));
+  await page.goto("/__pattern-contract/index.html");
+
+  const input = page.getByRole("textbox", { name: "Email" });
+  await expect(input).toHaveAttribute("required", "");
+  for (const [name, value] of Object.entries({
+    "aria-invalid": "true", "aria-describedby": "hint", "aria-errormessage": "error",
+    autocomplete: "email", inputmode: "email",
+  })) await expect(input).toHaveAttribute(name, value);
+  await input.fill("typed@example.com");
+  await page.locator("uif-input").evaluate(element => element.removeAttribute("invalid"));
+  await expect(input).not.toHaveAttribute("aria-invalid");
+  await expect(input).toHaveValue("typed@example.com");
+  await expect(input).toBeFocused();
+
+  const checkbox = page.getByRole("checkbox", { name: "Select all" });
+  await expect(checkbox).toHaveJSProperty("indeterminate", true);
+  await checkbox.click();
+  await expect(checkbox).toHaveJSProperty("indeterminate", false);
+
+  const summary = page.locator("summary");
+  await expect(summary).toHaveAttribute("aria-disabled", "true");
+  await page.locator("#before").focus();
+  await page.keyboard.press("Tab");
+  await expect(input).toBeFocused();
+  await summary.evaluate(element => element.click());
+  await expect(page.locator("details")).toHaveJSProperty("open", false);
+  await page.locator("uif-accordion-item").evaluate(element => element.removeAttribute("disabled"));
+  await summary.focus();
+  await summary.press("Enter");
+  await expect(page.locator("details")).toHaveJSProperty("open", true);
+
+  const link = page.getByRole("link", { name: "Help" });
+  await expect(link.locator('[data-slot="start"]')).toHaveCount(1);
+  await expect(link.locator('[data-slot="end"]')).toHaveCount(1);
+});

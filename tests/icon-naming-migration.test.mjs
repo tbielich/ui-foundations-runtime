@@ -20,7 +20,6 @@ test("Icon-owned emitters produce only the canonical public API", async () => {
     read("site/_includes/macros/calendar.njk"),
     read("site/assets/playground/renderers.js"),
     read("schemas/web-icon.figma.ts"),
-    read("schemas/web-link.figma.ts"),
     read("packages/mcp-server/src/resources/components.ts"),
   ]);
 
@@ -29,6 +28,12 @@ test("Icon-owned emitters produce only the canonical public API", async () => {
     assert.doesNotMatch(source, /--icon-src/);
     assert.doesNotMatch(source, /class="icon(?:\s|")/);
   }
+});
+
+test("Link Code Connect delegates icons to the connected icon instances", async () => {
+  const source = await read("schemas/web-link.figma.ts");
+  assert.match(source, /figma\.children\("Start Icon"\)/);
+  assert.match(source, /figma\.children\("End Icon"\)/);
 });
 
 test("the MCP pattern generator resolves canonical selectors before legacy aliases", async () => {

@@ -1,6 +1,6 @@
 export interface SwitchProps {
   className: string;
-  checked: string;
+  checked: boolean;
   disabled: boolean;
   ariaChecked: string;
   ariaLabel: string;

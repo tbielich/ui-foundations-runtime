@@ -1,5 +1,5 @@
 import figma, { html } from "@figma/code-connect/html";
-import { RadioProps, RadioFieldProps } from "./web-radio";
+import { RadioProps } from "./web-radio";
 
 figma.connect(
   "https://www.figma.com/design/uqMsy8fV1fPbQdAzgwlmBA/UI-Foundations?node-id=2329-241&m=dev",
@@ -14,8 +14,8 @@ figma.connect(
         figma.boolean("Disabled", { true: "is-disabled", false: undefined }),
       ]),
       checked: figma.enum("Checked", {
-        Unchecked: "false",
-        Checked: "true",
+        Unchecked: false,
+        Checked: true,
       }),
       disabled: figma.boolean("Disabled"),
       ariaLabel: figma.enum("Checked", {
@@ -25,9 +25,11 @@ figma.connect(
     },
     example: ({ className, checked, disabled, ariaLabel }: RadioProps) => html`<input
       type="radio"
+      name="choice"
+      value="option"
       class="${className}"
-      checked="${checked}"
-      disabled="${disabled}"
+      checked=${checked}
+      disabled=${disabled}
       aria-label="${ariaLabel}"
     />`,
   },
@@ -37,34 +39,17 @@ figma.connect(
   "https://www.figma.com/design/uqMsy8fV1fPbQdAzgwlmBA/UI-Foundations?node-id=2329-250&m=dev",
   {
     props: {
-      wrapperClassName: figma.className([
+      className: figma.className([
         "uif-radio-field",
         figma.boolean("Is Disabled", { true: "is-disabled", false: undefined }),
       ]),
-      className: figma.className([
-        "uif-radio",
-        figma.boolean("Is Disabled", { true: "is-disabled", false: undefined }),
-        "is-checked",
-      ]),
-      checked: figma.enum("Is Disabled", {
-        False: "true",
-        True: "true",
-        false: "true",
-        true: "true",
-      }),
       disabled: figma.boolean("Is Disabled"),
-      text: figma.string("Text"),
+      control: figma.nestedProps("Radio", { checked: figma.enum("Checked", { Checked: true, Unchecked: false }) }),
+      label: figma.string("Text"),
     },
-    example: ({ wrapperClassName, className, checked, disabled, text }: RadioFieldProps) => html`<label
-      class="${wrapperClassName}"
-    >
-      <input
-        type="radio"
-        class="${className}"
-        checked="${checked}"
-        disabled="${disabled}"
-      />
-      <span class="uif-radio-field-text">${text}</span>
+    example: ({ className, control, disabled, label }) => html`<label class="${className}">
+      <input class="uif-radio" type="radio" name="choice" value="option" checked=${control.checked} disabled=${disabled} />
+      <span class="uif-radio-field-text">${label}</span>
     </label>`,
   },
 );

@@ -81,8 +81,8 @@
     background: var(--uif-button-solid-container-background-focus);
     border-color: var(--uif-button-solid-border-color-focus);
     color: var(--uif-button-solid-text-color-default);
-    outline: 2px solid transparent;
-    box-shadow: 0 0 var(--shadow-focus, 0) 0 var(--color-focus, transparent);
+    outline: var(--size-border-200, 2px) solid var(--uif-semantic-color-border-brand-focus, currentColor);
+    outline-offset: var(--size-spacing-050, 2px);
   }
 
   :is(.uif-button, .button).outline {
@@ -122,8 +122,6 @@
     background: var(--uif-button-outline-container-background-focus);
     border-color: var(--uif-button-outline-border-color-focus);
     color: var(--uif-button-outline-text-color-default);
-    outline: 2px solid transparent;
-    box-shadow: 0 0 var(--shadow-focus, 0) 0 var(--color-focus, transparent);
   }
 
   :is(.uif-button, .button).ghost {
@@ -163,8 +161,6 @@
     background: var(--uif-button-ghost-container-background-focus);
     border-color: var(--uif-button-ghost-border-color-focus);
     color: var(--uif-button-ghost-text-color-default);
-    outline: 2px solid transparent;
-    box-shadow: 0 0 var(--shadow-focus, 0) 0 var(--color-focus, transparent);
   }
 
   :is(.uif-button, .button):disabled,
@@ -175,6 +171,7 @@
     background: var(--uif-button-container-background-disabled);
     border-color: var(--uif-button-border-color-disabled);
     color: var(--uif-button-text-color-disabled);
+    outline: none;
     pointer-events: none;
   }
 
@@ -210,6 +207,13 @@
   :is(.uif-button-group, .button-group)[data-attached="true"]
     > :is(.uif-button, .button) {
     border-radius: var(--size-radius-000);
+  }
+
+  /* At an attached seam the adjacent button covers the page surface. */
+  :is(.uif-button-group, .button-group)[data-attached="true"]
+    > :is(.uif-button, .button):is(:focus-visible, .is-focus-visible):not(:disabled, [disabled], .is-disabled) {
+    z-index: 1;
+    box-shadow: 0 0 0 var(--size-spacing-050, 2px) var(--uif-semantic-color-surface-default, Canvas);
   }
 
   :is(.uif-button-group, .button-group)[data-attached="true"]:not(

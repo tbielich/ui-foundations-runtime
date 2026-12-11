@@ -12,6 +12,6 @@ figma.connect(
       }),
     },
     example: ({ className, orientation }: DividerProps & { orientation?: string }) =>
-      html`<hr class="${className}"${orientation ? ` aria-orientation="vertical"` : ""} />`,
+      html`<hr class="${className}" aria-orientation=${orientation} />`,
   },
 );

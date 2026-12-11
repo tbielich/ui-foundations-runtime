@@ -14,7 +14,7 @@ import { UIElement, define } from "./base.js";
  */
 class UICheckbox extends UIElement {
   static get observedAttributes() {
-    return ["label", "checked", "disabled", "name", "value", "aria-label"];
+    return ["label", "checked", "indeterminate", "disabled", "name", "value", "aria-label"];
   }
 
   render() {
@@ -34,6 +34,7 @@ class UICheckbox extends UIElement {
     input.className = "uif-checkbox";
     input.defaultChecked = checked;
     input.checked = checked;
+    input.indeterminate = this.getBool("indeterminate");
     input.disabled = disabled;
     if (name) input.name = name;
     if (value) input.value = value;
