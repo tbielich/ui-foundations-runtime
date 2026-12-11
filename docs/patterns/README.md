@@ -28,10 +28,23 @@ Runtime pattern/component docs use three explicit statuses:
 | `forms.md` | Pattern guidance | Active | `docs/patterns/rules/forms.md` |
 | `navigation.md` | Pattern guidance | Active | `docs/patterns/rules/navigation.md` |
 | `cards.md` | Pattern guidance | Active | `docs/patterns/rules/cards.md` |
+| `card` | Implemented pattern | Active | `site/patterns/card.md`, `src/ui/patterns/card.css`, `src/elements/ui-card.js` |
+| `breadcrumbs` | Implemented pattern | Active | `site/patterns/breadcrumbs.md`, `src/ui/patterns/breadcrumbs.css`, `src/elements/ui-breadcrumbs.js` |
+| `tag` | Implemented pattern | Active | `site/patterns/tag.md`, `src/ui/patterns/tag.css`, `src/elements/ui-tag.js` |
+| `skeleton` | Implemented pattern | Active | `site/patterns/skeleton.md`, `src/ui/patterns/skeleton.css`, `src/elements/ui-skeleton.js` |
+| `search-field` | Implemented pattern | Active | `site/patterns/search-field.md`, `src/ui/patterns/search-field.css`, `src/elements/ui-search-field.js` |
+| `number-field` | Implemented pattern | Active | `site/patterns/number-field.md`, `src/ui/patterns/number-field.css`, `src/elements/ui-number-field.js` |
+| `segmented-control` | Implemented pattern | Active | `site/patterns/segmented-control.md`, `src/ui/patterns/segmented-control.css`, `src/elements/ui-segmented-control.js` |
+| `range-slider` | Implemented pattern | Active | `site/patterns/range-slider.md`, `src/ui/patterns/range-slider.css`, `src/elements/ui-range-slider.js` |
+| `combo-box` | Implemented pattern | Active | `site/patterns/combo-box.md`, `src/ui/patterns/combo-box.css`, `src/elements/ui-combo-box.js` |
+| `color-picker` | Implemented pattern | Active | `site/patterns/color-picker.md`, `src/ui/patterns/color-picker.css`, `src/elements/ui-color-picker.js` |
+| `drop-zone` | Implemented pattern | Active | `site/patterns/drop-zone.md`, `src/ui/patterns/drop-zone.css`, `src/elements/ui-drop-zone.js` |
+| `tree-view` | Implemented pattern | Active | `site/patterns/tree-view.md`, `src/ui/patterns/tree-view.css`, `src/elements/ui-tree-view.js` |
 | `feedback.md` | Pattern guidance | Placeholder summary | See TODO in page; no standalone feedback rule yet |
 | `layout.md` | Pattern guidance | Placeholder summary | Foundations references only; no standalone layout pattern rule |
 | `modal.md` | Component placeholder | Placeholder | No runtime component documentation yet |
-| `notification.md` | Component placeholder | Placeholder | No runtime component documentation yet |
+| `notification.md` | Implemented pattern | Active | `site/patterns/toast.md`, `src/ui/patterns/toast.css`, `src/elements/ui-toast.js` |
+| `popover` | Implemented pattern | Active | `site/patterns/popover.md`, `src/ui/patterns/popover.css`, `src/elements/ui-popover.js` |
 | `select.md` | Component placeholder | Placeholder | No standalone select component documentation yet |
 
 ## Canonical rules

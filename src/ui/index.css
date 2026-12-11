@@ -25,5 +25,19 @@
 @import url("./patterns/progress-bar.css") layer(components);
 @import url("./patterns/inline-alert.css") layer(components);
 @import url("./patterns/illustrated-message.css") layer(components);
+@import url("./patterns/toast.css") layer(components);
+@import url("./patterns/popover.css") layer(components);
+@import url("./patterns/breadcrumbs.css") layer(components);
+@import url("./patterns/card.css") layer(components);
+@import url("./patterns/tag.css") layer(components);
+@import url("./patterns/skeleton.css") layer(components);
+@import url("./patterns/search-field.css") layer(components);
+@import url("./patterns/number-field.css") layer(components);
+@import url("./patterns/segmented-control.css") layer(components);
+@import url("./patterns/range-slider.css") layer(components);
+@import url("./patterns/combo-box.css") layer(components);
+@import url("./patterns/color-picker.css") layer(components);
+@import url("./patterns/drop-zone.css") layer(components);
+@import url("./patterns/tree-view.css") layer(components);
 
 @import url("./patterns/content.css") layer(components);
