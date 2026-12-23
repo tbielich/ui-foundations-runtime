@@ -223,13 +223,14 @@ function buildAssetsBundle() {
 }
 
 function buildMacrosBundle() {
-  const src = path.join(REPO_ROOT, "site", "_includes", "macros", "ui.njk");
+  const src = path.join(REPO_ROOT, "site", "_includes", "macros");
   const dest = path.join(DIST_DIR, "macros");
-  if (fs.existsSync(src)) {
-    fs.mkdirSync(dest, { recursive: true });
-    fs.copyFileSync(src, path.join(dest, "ui.njk"));
-    console.log("✅ Macros copied to dist/macros/");
+  fs.mkdirSync(dest, { recursive: true });
+  // ui.njk eagerly imports calendar.njk. Ship both, not the docs-only macros.
+  for (const name of ["ui.njk", "calendar.njk"]) {
+    fs.copyFileSync(path.join(src, name), path.join(dest, name));
   }
+  console.log("✅ Macros copied to dist/macros/");
 }
 
 function buildDocs() {

@@ -96,6 +96,7 @@ function run() {
   });
   ensureFile("dist/elements/index.js", { nonEmpty: true });
   ensureFile("dist/macros/ui.njk", { nonEmpty: true, mustInclude: "macro" });
+  ensureFile("dist/macros/calendar.njk", { nonEmpty: true, mustInclude: "macro calendar" });
   ensureFile("dist/ui/index.css", {
     nonEmpty: true,
     mustInclude: "layer(components)",
